@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0d25">
+<title>Demo · Imperio de los Dulces · Repostería brasilera en Santa Cruz</title>
+<meta name="description" content="Cuchareables, flan felicidad, quesillo y tortas hechas en casa. Armá tu pedido y envialo por WhatsApp.">
+<link rel="icon" href="fotos/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#2a0d25;--ciruela:#4d2145;--oro:#f1d058;--rosa:#d41c75;--crema:#fff6e2;--t:"Caprasimo",Georgia,serif;--s:"Figtree",system-ui,sans-serif;--sale:cubic-bezier(.2,.8,.2,1);--m:clamp(18px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:108px;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 var(--s);background:var(--noche);color:var(--crema);overflow-x:clip}
+img,video{display:block;max-width:100%}
+video{width:100%;height:100%;object-fit:cover;background:var(--ciruela)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+h1,h2,h3{font-family:var(--t);font-weight:400;line-height:1.02;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(38px,6.4vw,84px)}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:14px;background:var(--oro);color:var(--noche);font-weight:800;text-decoration:none;transition:background .2s,transform .2s var(--sale)}
+.btn:hover{background:#ffe27a}.btn:active{transform:scale(.97)}
+
+/* cabecera */
+#top{position:fixed;inset:0 0 auto;z-index:20;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:0 var(--m) 12px;transition:background .3s}
+.demo{flex:0 0 calc(100% + 2*var(--m));margin:0 calc(-1*var(--m)) 10px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;background:var(--oro);color:var(--noche);text-align:center;font-size:14px;font-weight:600;line-height:1.4}
+.demo b{font-weight:800;margin-right:4px}.demo b::after{content:":"}
+#top.fondo{background:var(--noche)}
+#top img{width:112px;height:auto}
+#carro{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:14px;background:var(--crema);color:var(--noche);font-weight:800}
+#redes{position:relative;margin-left:auto;margin-right:8px}
+#redes summary{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:14px;background:var(--rosa);color:#fff;font-weight:800;cursor:pointer;list-style:none}
+#redes summary::-webkit-details-marker{display:none}#redes summary:hover,#redes[open] summary{background:#b01460}
+#redes nav{position:absolute;right:0;top:54px;width:190px;padding:6px;border-radius:14px;background:var(--crema);color:var(--noche);box-shadow:0 10px 30px #0006}
+#redes nav a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;font-weight:800;text-decoration:none}#redes nav a:hover{background:var(--oro)}
+#nc{min-width:24px;padding:0 7px;border-radius:8px;background:var(--rosa);color:#fff;text-align:center}
+#carro.bump{animation:bump .4s var(--sale)}@keyframes bump{40%{transform:scale(1.12)}}
+
+.ir{display:flex;flex-wrap:wrap;gap:10px}
+.linea-b{background:none;color:var(--crema);box-shadow:inset 0 0 0 2px var(--crema)}.linea-b:hover{background:#ffffff26}
+
+/* portada */
+.portada{position:relative;min-height:100svh;display:grid;align-items:end}
+.portada .cine{position:absolute;inset:0}
+.portada .cine::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0d2566 0,#2a0d2500 24%,#2a0d2599 50%,#2a0d25f2 74%,var(--noche))}
+.portada .txt{position:relative;padding:0 var(--m) 40px;max-width:760px}
+h1{font-size:clamp(46px,12.6vw,118px);line-height:.94}
+h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+h1 i{display:block;font-style:normal;animation:sube .9s var(--sale) both}
+h1 span:nth-child(2) i{animation-delay:.09s}h1 span:nth-child(3) i{animation-delay:.18s;color:var(--oro)}
+h1.ya i{animation:none}
+@keyframes sube{from{transform:translateY(105%)}}
+.portada p{margin:18px 0 22px;max-width:36ch;font-size:18px}
+.abierto{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:20px;font-size:15px;font-weight:600}
+.abierto::before{content:"";width:10px;height:10px;border-radius:50%;background:#ffb3a7}
+.abierto.si::before{background:#7ddf8f}
+
+.pausa{min-height:44px;margin-top:4px;padding:0;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+/* el flan capa por capa */
+#flan{position:relative;height:340vh;background:var(--noche)}
+.fijo{position:sticky;top:0;height:100svh;overflow:hidden}
+.capa{position:absolute;inset:0;opacity:0;transition:opacity .45s}
+.capa.on{opacity:1}
+.fijo::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0d25d9 0,#2a0d2500 30%,#2a0d2500 48%,#2a0d25f0 82%);pointer-events:none}
+.fijo header{position:absolute;z-index:2;top:122px;left:var(--m);right:var(--m)}
+.fijo header h2{font-size:clamp(32px,5vw,68px)}
+.pasos{position:absolute;z-index:2;left:var(--m);right:var(--m);bottom:34px;display:grid}
+.paso-t{grid-area:1/1;align-self:end;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .5s var(--sale);pointer-events:none}
+.paso-t.on{opacity:1;transform:none;pointer-events:auto}
+.paso-t h3{font-size:clamp(36px,9vw,92px);margin-bottom:8px}
+.paso-t p{max-width:34ch;font-size:18px}
+.paso-t .btn{margin-top:16px}
+.nivel{position:absolute;z-index:2;right:var(--m);top:50%;translate:0 -50%;width:34px;display:flex;flex-direction:column-reverse;gap:4px}
+.nivel i{height:30px;border-radius:7px;background:var(--c);transform:scaleX(.24);transform-origin:right;opacity:.55;transition:transform .5s var(--sale),opacity .3s}
+.nivel i.on{transform:none;opacity:1}
+
+/* arma tu trio */
+.trio{background:var(--rosa);color:#fff;padding:clamp(72px,11vw,140px) var(--m)}
+.trio .caja,.carta .caja,.casa .caja,.datos .caja{max-width:1240px;margin:auto}
+.trio .caja{display:grid;gap:34px}
+.trio .guia{font-size:19px;max-width:38ch;margin-top:14px}
+.vasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px;margin-top:26px}
+.vaso{text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.vaso svg{width:100%;height:auto;overflow:visible}
+.vaso rect{transform:translateY(130px);transition:transform .6s var(--sale)}
+.vaso.lleno rect{transform:none}
+.vaso.lleno rect:nth-child(2){transition-delay:.07s}.vaso.lleno rect:nth-child(3){transition-delay:.14s}.vaso.lleno rect:nth-child(4){transition-delay:.21s}
+.estado{margin-top:20px;font-weight:800;font-size:20px;min-height:30px}
+.sabores{display:grid}
+.sabor{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;min-height:68px;padding:8px 0;border-top:1px solid #ffffff59}
+.sabor:last-child{border-bottom:1px solid #ffffff59}
+.sabor span{font-weight:800;font-size:18px;line-height:1.2}
+
+.add{min-height:46px;padding:0 20px;border-radius:12px;background:var(--oro);color:var(--noche);font-weight:800;transition:background .2s,transform .2s}
+.add:hover{background:#ffe27a}.add:active{transform:scale(.95)}
+.cta{display:inline-flex;align-items:center;border-radius:12px;background:var(--crema);color:var(--noche);font-weight:800}
+.cta button{width:46px;height:46px;font-size:22px;border-radius:12px}.cta button:hover{background:#0000001a}
+.cta output{min-width:22px;text-align:center}
+
+/* carta */
+.carta{background:var(--crema);color:var(--noche);padding:clamp(72px,11vw,140px) var(--m)}
+.carta .sub{margin:14px 0 30px;font-size:19px;max-width:44ch}
+.vitrina{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(290px,76vw);gap:10px}
+.pieza{position:relative;overflow:hidden;border-radius:18px;color:#fff;background:var(--ciruela);display:grid;align-items:end}
+.pieza.g{grid-column:span 2}
+.pieza video{position:absolute;inset:0;transition:transform .8s var(--sale)}
+.pieza:hover video{transform:scale(1.04)}
+.pieza::after{content:"";position:absolute;inset:0;background:linear-gradient(#2a0d2500 18%,#2a0d25d1 50%,#2a0d25fa 78%);pointer-events:none}
+.pieza .p{position:relative;z-index:1;padding:14px}
+.pieza h3{font-size:22px}
+.pieza.g h3{font-size:clamp(34px,4vw,54px)}
+.pieza p{font-size:15px;line-height:1.35;margin-top:6px;display:none}
+.pieza.g p{display:block;max-width:36ch}
+.pieza .pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.pieza .precio{font-weight:800;font-size:20px;line-height:1.1}
+.pieza .precio small{font-weight:600;font-size:14px;display:block}
+.pieza .add{padding:0 14px}
+.estrella{position:absolute;z-index:1;top:14px;left:14px;background:var(--oro);color:var(--noche);font-weight:800;font-size:14px;padding:5px 11px;border-radius:9px}
+.aclara{margin-top:20px;font-size:14px;max-width:70ch}
+
+/* la casa */
+.casa{padding:clamp(72px,11vw,140px) var(--m)}
+.casa .caja{display:grid;gap:32px}
+.casa .v{border-radius:22px;overflow:hidden;aspect-ratio:4/5}
+.casa q{display:block;quotes:none;font:400 clamp(34px,5.6vw,72px)/1.04 var(--t);text-wrap:balance}
+.casa q b{font-weight:400;color:var(--oro)}
+.casa p{margin-top:20px;max-width:44ch;font-size:18px}
+
+/* chorreado entre secciones: crece con el scroll */
+.trio,.carta,.casa{position:relative;padding-top:clamp(150px,17vw,260px)}
+.gota{position:absolute;top:-1px;left:0;width:100%;height:clamp(120px,13.2vw,190px);transform:scaleY(var(--g,.2));transform-origin:top;pointer-events:none}
+
+/* sus videos con voz */
+.voces{padding-bottom:clamp(72px,11vw,140px)}
+.voces .caja{max-width:calc(1240px + 2*var(--m));margin:auto}
+.voces h2{padding:0 var(--m)}
+.rollo{display:flex;gap:12px;margin-top:28px;padding:0 var(--m);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);scrollbar-width:none}
+.rollo::-webkit-scrollbar{display:none}
+.rollo article{position:relative;flex:0 0 min(68vw,290px);scroll-snap-align:start}
+.rollo video{aspect-ratio:9/16;height:auto;border-radius:18px}
+.rollo button{position:absolute;inset:0 0 auto;aspect-ratio:9/16;width:100%;display:grid;place-items:center}
+.rollo button::before{content:"";width:76px;height:76px;border-radius:50%;background:var(--oro);transition:transform .25s var(--sale)}
+.rollo button::after{content:"";position:absolute;left:50%;top:50%;translate:-40% -50%;border-left:24px solid var(--noche);border-block:15px solid transparent}
+.rollo button:hover::before{transform:scale(1.1)}
+.rollo .va button{display:none}
+.rollo h3{font-size:22px;margin-top:12px}
+@media(min-width:860px){.rollo{gap:22px}.rollo article{flex:1 1 0;max-width:340px}.rollo h3{font-size:26px}}
+
+/* datos */
+.datos{background:var(--oro);color:var(--noche);padding:clamp(64px,9vw,110px) var(--m)}
+.datos dl{margin-top:26px;display:grid}
+.datos dl div{display:grid;align-content:start;gap:4px;padding:18px 0;border-top:2px solid #2a0d2533}
+.datos dt{font-family:var(--t);font-size:24px}
+.datos dd{margin:0;max-width:52ch}
+footer{padding:56px var(--m) 130px;display:grid;gap:12px;justify-items:start}
+footer img{width:190px;height:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px;font-weight:800}
+footer small{font-size:14px;opacity:.85}
+
+.datos .mapa{margin:28px 0 18px;border-radius:18px;overflow:hidden;background:#2a0d2522}
+.mapa iframe{display:block;width:100%;height:clamp(280px,40vw,420px);border:0}
+.osc{background:var(--noche);color:var(--crema)}.osc:hover{background:var(--ciruela)}
+.atajos{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:12px;font-size:16px}
+.atajos a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-decoration-color:var(--oro);text-decoration-thickness:2px;text-underline-offset:5px}
+.redes{display:grid;gap:12px;margin:34px var(--m) 0}
+.redes a{display:grid;gap:2px;padding:20px 22px;border-radius:18px;background:var(--rosa);color:#fff;text-decoration:none;transition:background .2s}
+.redes a:hover{background:#b01460}.redes b{font:400 clamp(28px,4vw,44px)/1.05 var(--t)}.redes span{font-weight:600}
+.todo{font-size:clamp(32px,4.6vw,60px);margin:56px 0 8px}
+.listas{display:grid;gap:6px 60px}
+.listas h4{font:400 25px var(--t);margin:24px 0 8px}
+.fila{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;min-height:70px;padding:10px 0;border-top:1px solid #2a0d2533}
+.fila b{display:block;font-size:18px;line-height:1.25}.fila small{display:block;font-size:15px;line-height:1.35}.fila i{font-style:normal;font-weight:800;color:#a80f58}
+.enteras{background:var(--ciruela);padding:clamp(72px,10vw,130px) var(--m)}
+.enteras .caja{max-width:1240px;margin:auto}.enteras .sub{margin:14px 0 28px;font-size:19px;max-width:46ch}
+.grandes{display:grid;gap:14px;margin-bottom:26px}
+.grande{border-radius:18px;overflow:hidden;background:var(--crema);color:var(--noche);display:flex;flex-direction:column}
+.grande img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.grande>div{padding:18px;display:grid;gap:10px;flex:1;align-content:start}
+.grande h3{font-size:27px}.grande .val{font-weight:800;font-size:24px}
+.grande .op{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:800}
+.no{display:inline-flex;align-items:center;min-height:46px;padding:0 14px;border-radius:12px;background:var(--noche);color:var(--crema);font-weight:800}
+.quedan{display:block;font-size:14px;font-weight:800;margin-top:4px}
+.pieza:has(.no) video{filter:grayscale(1) brightness(.7)}
+.cta button:disabled{opacity:.35;cursor:default}
+.qr{margin-top:16px;padding:12px 14px;border-radius:12px;background:var(--oro);font-size:16px}
+
+/* barra y pedido */
+#barra{position:fixed;z-index:19;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:0 20px;border-radius:16px;background:var(--oro);color:var(--noche);font-weight:800;box-shadow:0 10px 30px #0006;animation:entra .4s var(--sale)}
+@keyframes entra{from{transform:translateY(90px)}}
+dialog{margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;overflow:auto;border:0;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--crema);color:var(--noche);overscroll-behavior:contain}
+dialog[open]{animation:entra .35s var(--sale)}
+dialog::backdrop{background:#1a0617cc}
+dialog h2{font-size:34px;display:flex;justify-content:space-between;align-items:center}
+.cerrar{width:46px;height:46px;font-size:30px;line-height:1}
+.linea{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid #2a0d2526}
+.linea small{display:block;font-size:14px}.linea b{white-space:nowrap}.linea.menos{color:#a80f58}
+.total{display:flex;justify-content:space-between;font:400 30px var(--t);padding:14px 0 4px}
+.gratis{font-size:15px;font-weight:600}
+label{display:block;font-weight:800;font-size:15px;margin:14px 0 5px}
+input,select,textarea{width:100%;min-height:50px;padding:11px 13px;border:2px solid #4d214566;border-radius:12px;background:#fff;font-size:16px}
+dialog :focus-visible{outline-color:var(--rosa)}
+.error{color:#a3123f;font-size:15px;font-weight:600;margin-top:5px}.error:empty{display:none}[aria-invalid=true]{border-color:#a3123f}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dos>*{min-width:0}
+.enviar{width:100%;min-height:58px;margin-top:20px;border-radius:14px;background:#0b7a3b;color:#fff;font-weight:800;font-size:18px}.enviar:hover{background:#096631}
+.nota{font-size:14px;margin-top:10px}
+
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .8s var(--sale)}
+.js .rv.in{opacity:1;transform:none}
+
+@media(min-width:860px){
+  .portada{grid-template-columns:1.25fr 1fr;align-items:center}
+  .portada .cine{position:relative;inset:auto;order:2;height:100svh}
+  .portada .cine::after{left:-2px;background:linear-gradient(90deg,var(--noche) 1%,#2a0d2500 30%)}
+  .portada .txt{padding:90px 0 40px var(--m);max-width:none;z-index:1}
+  h1{font-size:clamp(64px,8.2vw,132px);margin-right:-12vw}
+  .portada p{font-size:20px}
+  .capa{left:auto;width:46vw}
+  .fijo::after{background:linear-gradient(90deg,var(--noche) 54%,#2a0d2500 72%)}
+  .fijo header{top:max(130px,17vh);right:50vw}
+  .pasos{right:50vw;bottom:14vh}
+  .nivel{right:calc(46vw - 21px);width:42px}.nivel i{height:44px}
+  .trio .caja{grid-template-columns:1fr 1fr;gap:80px}
+  .trio .izq{position:sticky;top:140px;align-self:start}
+  .vitrina{grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(330px,30vw,410px);gap:14px}
+  .pieza .p{padding:20px}.pieza p{display:block}.pieza h3{font-size:25px}
+  .pieza.xl{grid-row:span 2}.pieza.xl::after{background:linear-gradient(#2a0d2500 48%,#2a0d25d9 76%,#2a0d25fa 92%)}
+  .casa .caja{grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+  .datos dl{grid-template-columns:1fr 1fr;column-gap:60px}
+  .listas,.redes{grid-template-columns:1fr 1fr}.grandes{grid-template-columns:repeat(3,1fr)}
+  #barra{left:auto;right:var(--m);width:360px;bottom:24px}
+  dialog{margin:auto;border-radius:24px;padding:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+@media(max-width:374px){#top img{width:72px}#redes{margin-right:6px}#redes summary,#carro{padding:0 9px;font-size:15px;gap:6px}#redes nav{right:-60px}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <p class="demo"><b>Demo</b> Página de muestra, todavía no es la oficial</p>
+  <a href="#inicio" aria-label="Imperio de los Dulces, ir al inicio"><img src="fotos/logo.png" alt="" width="510" height="251"></a>
+  <details id="redes"><summary>Redes</summary><nav aria-label="Redes de Imperio de los Dulces"><a href="https://www.instagram.com/imperio_delosdulces/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@imperiodelosdulces" target="_blank" rel="noopener">TikTok</a><a href="https://wa.me/59179022255" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.pedidosya.com.bo/restaurantes/santa-cruz-de-la-sierra/imperio-de-los-dulces-3017925a-7729-4b69-8516-78e0bb4af227-menu" target="_blank" rel="noopener">PedidosYa</a></nav></details>
+  <button id="carro" aria-haspopup="dialog">Mi pedido <b id="nc">0</b></button>
+</header>
+
+<section class="portada" id="inicio">
+  <div class="cine"><video data-v="hero" muted loop playsinline preload="auto" poster="video/hero.jpg" aria-hidden="true"></video></div>
+  <div class="txt">
+    <h1><span><i>Lo mejor de</i></span><span><i>la repostería</i></span><span><i>brasilera</i></span></h1>
+    <p>Hecha en casa, en Santa Cruz. Elegí tus postres acá y el pedido nos llega escrito por WhatsApp.</p>
+    <div class="ir"><a class="btn" href="#carta">Ver la carta</a><a class="btn linea-b" href="#trio">Armar un trío</a></div>
+    <nav class="atajos" aria-label="Redes, ubicación y PedidosYa"><a href="https://www.instagram.com/imperio_delosdulces/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@imperiodelosdulces" target="_blank" rel="noopener">TikTok</a><a href="https://www.google.com/maps?cid=6468530997386709401" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.pedidosya.com.bo/restaurantes/santa-cruz-de-la-sierra/imperio-de-los-dulces-3017925a-7729-4b69-8516-78e0bb4af227-menu" target="_blank" rel="noopener">PedidosYa</a></nav>
+    <div class="abierto" id="abierto">Todos los días de 10:00 a 23:30</div>
+    <button class="pausa" id="pausa" type="button">Pausar los videos</button>
+  </div>
+</section>
+
+<section id="flan" aria-label="Cómo se arma el flan felicidad">
+  <div class="fijo">
+    <div class="capa on"><video data-v="capa1" muted loop playsinline preload="none" poster="video/capa1.jpg" aria-hidden="true"></video></div>
+    <div class="capa"><video data-v="capa2" muted loop playsinline preload="none" poster="video/capa2.jpg" aria-hidden="true"></video></div>
+    <div class="capa"><video data-v="capa3" muted loop playsinline preload="none" poster="video/capa3.jpg" aria-hidden="true"></video></div>
+    <div class="capa"><video data-v="capa4" muted loop playsinline preload="none" poster="video/capa4.jpg" aria-hidden="true"></video></div>
+    <header><h2>Así se arma un flan felicidad</h2></header>
+    <div class="nivel" aria-hidden="true"><i class="on" style="--c:#e0314b"></i><i style="--c:#f6dc92"></i><i style="--c:#8a4a2f"></i><i style="--c:#f39a2b"></i></div>
+    <div class="pasos">
+      <div class="paso-t on"><h3>Frutilla</h3><p>Madura, rojita y bien jugosa.</p></div>
+      <div class="paso-t"><h3>Brigadeiro de Nido</h3><p>Cremoso, hecho con leche Nido.</p></div>
+      <div class="paso-t"><h3>Brigadeiro de chocolate</h3><p>Espeso y brilloso, hasta el borde del vaso.</p></div>
+      <div class="paso-t"><h3>Y el flan arriba</h3><p>Entero, con su caramelo. Bs 35 el vaso.</p><button class="btn" data-p="fla">Agregar flan felicidad</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="trio" id="trio"><svg class="gota" style="color:var(--noche)" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V34C1412 34 1406 60 1404 84C1402 112 1366 112 1364 84C1362 56 1350 40 1322 40C1290 40 1284 70 1282 118C1280 160 1236 160 1234 118C1232 70 1222 38 1190 38C1160 38 1156 52 1152 66C1146 88 1116 88 1110 66C1104 44 1092 36 1062 36C1026 36 1020 72 1018 136C1016 184 966 184 964 136C962 80 952 42 920 42C892 42 888 62 886 82C884 108 850 108 848 82C846 58 834 38 806 38C772 38 768 66 766 104C764 142 722 142 720 104C718 66 708 36 676 36C648 36 644 50 640 62C632 82 606 82 598 62C592 46 582 40 556 40C520 40 516 78 514 146C512 192 464 192 462 146C460 84 450 38 418 38C388 38 384 58 382 80C380 106 344 106 342 80C340 56 328 36 300 36C266 36 262 70 260 116C258 156 214 156 212 116C210 70 200 40 168 40C140 40 136 54 132 68C126 90 96 90 90 68C84 46 70 34 40 34H0Z"/></svg>
+  <div class="caja">
+    <div class="izq">
+      <h2 class="rv">Armá tu trío de cuchareables</h2>
+      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, de Bs 28 a Bs 30.</p>
+      <div class="vasos" id="vasos" aria-hidden="true"></div>
+      <p class="estado" id="estado" aria-live="polite"></p>
+    </div>
+    <div class="sabores" id="sabores"></div>
+  </div>
+</section>
+
+<main class="carta" id="carta"><svg class="gota" style="color:var(--rosa)" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V34C1412 34 1406 60 1404 84C1402 112 1366 112 1364 84C1362 56 1350 40 1322 40C1290 40 1284 70 1282 118C1280 160 1236 160 1234 118C1232 70 1222 38 1190 38C1160 38 1156 52 1152 66C1146 88 1116 88 1110 66C1104 44 1092 36 1062 36C1026 36 1020 72 1018 136C1016 184 966 184 964 136C962 80 952 42 920 42C892 42 888 62 886 82C884 108 850 108 848 82C846 58 834 38 806 38C772 38 768 66 766 104C764 142 722 142 720 104C718 66 708 36 676 36C648 36 644 50 640 62C632 82 606 82 598 62C592 46 582 40 556 40C520 40 516 78 514 146C512 192 464 192 462 146C460 84 450 38 418 38C388 38 384 58 382 80C380 106 344 106 342 80C340 56 328 36 300 36C266 36 262 70 260 116C258 156 214 156 212 116C210 70 200 40 168 40C140 40 136 54 132 68C126 90 96 90 90 68C84 46 70 34 40 34H0Z"/></svg>
+  <div class="caja">
+    <h2 class="rv">La vitrina</h2>
+    <p class="sub">Lo que más sale. Más abajo está el menú completo.</p>
+    <div class="vitrina" id="vitrina"></div>
+    <h3 class="todo" id="menu">Todo el menú</h3>
+    <div class="listas" id="listas"></div>
+    <p class="aclara">Precios del catálogo de WhatsApp de Imperio, 23 de diciembre de 2026. El que lleva * está por confirmar.</p>
+  </div>
+</main>
+
+<section class="enteras" id="enteras">
+  <div class="caja">
+    <h2 class="rv">Tortas enteras</h2>
+    <p class="sub">Para cumpleaños y reuniones. Elegí la fecha al hacer el pedido y te confirmamos por WhatsApp.</p>
+    <div class="grandes" id="grandes"></div>
+    <a class="btn linea-b" href="https://wa.me/59179022255?text=Hola%2C%20quiero%20consultar%20por%20la%20mesa%20de%20dulces" target="_blank" rel="noopener">Consultar por mesa de dulces</a>
+  </div>
+</section>
+
+<section class="casa"><svg class="gota" style="color:var(--crema)" viewBox="0 0 1440 190" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path fill="currentColor" d="M0 0H1440V34C1412 34 1406 60 1404 84C1402 112 1366 112 1364 84C1362 56 1350 40 1322 40C1290 40 1284 70 1282 118C1280 160 1236 160 1234 118C1232 70 1222 38 1190 38C1160 38 1156 52 1152 66C1146 88 1116 88 1110 66C1104 44 1092 36 1062 36C1026 36 1020 72 1018 136C1016 184 966 184 964 136C962 80 952 42 920 42C892 42 888 62 886 82C884 108 850 108 848 82C846 58 834 38 806 38C772 38 768 66 766 104C764 142 722 142 720 104C718 66 708 36 676 36C648 36 644 50 640 62C632 82 606 82 598 62C592 46 582 40 556 40C520 40 516 78 514 146C512 192 464 192 462 146C460 84 450 38 418 38C388 38 384 58 382 80C380 106 344 106 342 80C340 56 328 36 300 36C266 36 262 70 260 116C258 156 214 156 212 116C210 70 200 40 168 40C140 40 136 54 132 68C126 90 96 90 90 68C84 46 70 34 40 34H0Z"/></svg>
+  <div class="caja">
+    <div class="v rv"><video data-v="prueba" muted loop playsinline preload="none" poster="video/prueba.jpg" aria-label="La repostera de Imperio de los Dulces probando un flan felicidad"></video></div>
+    <div class="rv">
+      <q>De vender 5 postres al día a <b>90 pedidos por semana.</b></q>
+      <p>Lo cuenta ella misma en sus redes, donde también muestra cómo prepara cada postre en su cocina de la Zona Norte.</p>
+    </div>
+  </div>
+</section>
+
+<section class="voces">
+  <div class="caja">
+    <h2 class="rv">Dale play, con sonido</h2>
+    <div class="rollo" tabindex="0" role="group" aria-label="Videos de Imperio de los Dulces">
+      <article><video src="video/voz1.mp4" poster="video/voz1.jpg" preload="none" playsinline aria-label="Más de 22 sabores"></video><button aria-label="Reproducir: Más de 22 sabores"></button><h3>Más de 22 sabores</h3></article>
+      <article><video src="video/voz2.mp4" poster="video/voz2.jpg" preload="none" playsinline aria-label="Si estás a dieta, no es para vos"></video><button aria-label="Reproducir: Si estás a dieta, no es para vos"></button><h3>Si estás a dieta, no es para vos</h3></article>
+      <article><video src="video/voz3.mp4" poster="video/voz3.jpg" preload="none" playsinline aria-label="El postre más polémico"></video><button aria-label="Reproducir: El postre más polémico"></button><h3>El postre más polémico</h3></article>
+    </div>
+    <div class="redes"><a href="https://www.instagram.com/imperio_delosdulces/" target="_blank" rel="noopener"><b>Instagram</b><span>@imperio_delosdulces</span></a><a href="https://www.tiktok.com/@imperiodelosdulces" target="_blank" rel="noopener"><b>TikTok</b><span>@imperiodelosdulces</span></a></div>
+  </div>
+</section>
+
+<section class="datos" id="ubicacion">
+  <div class="caja">
+    <h2 class="rv">Para que te llegue</h2>
+    <dl>
+      <div><dt>Envío gratis desde Bs 70</dt><dd>Dentro del perímetro de la zona. Escribí tu dirección en el pedido y te confirmamos si entra.</dd></div>
+      <div><dt>Recoger en el local</dt><dd>Zona Norte, 7º anillo entre Beni y Banzer.</dd></div>
+      <div><dt>Pago por QR</dt><dd>Te mandamos el QR por WhatsApp cuando confirmamos tu pedido.</dd></div>
+      <div><dt>Tortas enteras</dt><dd>Poné la fecha y la hora en tu pedido y coordinamos por WhatsApp.</dd></div>
+    </dl>
+    <div class="mapa"><iframe title="Mapa: Imperio de los Dulces, 7º anillo y Av. Beni" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?cid=6468530997386709401&amp;z=16&amp;hl=es&amp;output=embed"></iframe></div>
+    <div class="ir"><a class="btn osc" href="https://www.google.com/maps?cid=6468530997386709401" target="_blank" rel="noopener">Cómo llegar</a><a class="btn osc" href="https://www.pedidosya.com.bo/restaurantes/santa-cruz-de-la-sierra/imperio-de-los-dulces-3017925a-7729-4b69-8516-78e0bb4af227-menu" target="_blank" rel="noopener">Pedir por PedidosYa</a></div>
+  </div>
+</section>
+
+<footer>
+  <img src="fotos/logo.png" alt="Imperio de los Dulces" width="510" height="251" loading="lazy">
+  <p>Zona Norte, 7º anillo, Beni y Banzer. Santa Cruz, Bolivia.<br>Todos los días de 10:00 a 23:30.</p>
+  <div><a href="https://wa.me/59179022255">WhatsApp 790-22255</a><a href="https://www.instagram.com/imperio_delosdulces/" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@imperiodelosdulces" rel="noopener">TikTok</a></div>
+  <small>Muestra armada por Brandwave con videos y datos de sus redes públicas.</small>
+</footer>
+
+<button id="barra" aria-haspopup="dialog" hidden><span id="cant"></span><span id="sub"></span></button>
+
+<dialog id="hoja" aria-labelledby="th">
+  <h2 id="th">Tu pedido <button class="cerrar" id="x" aria-label="Cerrar">×</button></h2>
+  <div id="lineas"></div>
+  <div class="total"><span>Total</span><span id="tot">Bs 0</span></div>
+  <p class="gratis" id="gratis"></p>
+  <form id="f" novalidate>
+    <label for="n">Tu nombre</label><input id="n" required autocomplete="name" aria-describedby="n-e"><p class="error" id="n-e"></p>
+    <label for="e">¿Cómo lo recibís?</label>
+    <select id="e"><option>Recojo en el local</option><option>Envío a domicilio</option></select>
+    <div id="dir" hidden><label for="d">Zona o dirección</label><input id="d" autocomplete="street-address" aria-describedby="d-e"><p class="error" id="d-e"></p></div>
+    <div class="dos"><div><label for="fe">Fecha</label><input id="fe" type="date" required aria-describedby="fe-e"><p class="error" id="fe-e"></p></div><div><label for="ho">Hora</label><input id="ho" type="time" min="10:00" max="23:30" aria-describedby="ho-e"><p class="error" id="ho-e"></p></div></div>
+    <label for="o">Algo más (opcional)</label><textarea id="o" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
+    <p class="qr"><b>Pago por QR.</b> Te lo mandamos por WhatsApp cuando confirmamos el pedido.</p>
+    <button class="enviar" type="submit">Enviar pedido por WhatsApp</button>
+    <p class="nota">Se abre WhatsApp con el pedido escrito. No se manda nada hasta que vos toques enviar.</p>
+  </form>
+</dialog>
+
+<script src="menu.js"></script>
+<script>
+document.documentElement.classList.add("js");
+const WA = "59179022255", TRIO = 70, GRATIS = 70;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n;
+const cart = {}, cant = k => cart[k] || 0; let stock = leerStock();
+const tope = k => stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
+try { const g = JSON.parse(localStorage.imperio || "{}");
+  if (Date.now() - g.t < 864e5) for (const k in g.c) if (PROD(k) && Number.isInteger(g.c[k]) && g.c[k] > 0) cart[k] = Math.min(99, g.c[k]);
+} catch {}
+
+const hueco = p => `<span data-slot="${p.id}"></span>`, de = c => MENU.filter(p => p.cat === c);
+$("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || ""}">
+  <video data-v="${p.v}" muted loop playsinline preload="none" poster="video/${p.v}.jpg" aria-hidden="true"></video>
+  ${p.tag ? `<span class="estrella">${p.tag}</span>` : ""}
+  <div class="p"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${bs(p.p)}<small>${p.u}</small></span>${hueco(p)}</div></div></article>`).join("")
+  + [["chupchup", "Chupchup gourmet", "Ocho sabores", 11], ["empanada", "Empanadas fritas", "Pizza, pollo o charque", 8]].map(([v, n, d, p]) => `<article class="pieza rv">
+  <video data-v="${v}" muted loop playsinline preload="none" poster="video/${v}.jpg" aria-hidden="true"></video>
+  <div class="p"><h3>${n}</h3><p>${d}</p><div class="pie"><span class="precio">${v === "chupchup" ? "Desde " : ""}${bs(p)}<small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
+const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${bs(p.p)}${p.duda ? "*" : ""}</i></span>${hueco(p)}</div>`;
+$("#listas").innerHTML = [["vaso", "brow"], ["chup", "emp"]].map(g => `<div>${g.map(c => `<h4 id="l-${c.slice(0, 3)}">${CATS[c]}</h4>${de(c).map(fila).join("")}`).join("")}</div>`).join("");
+$("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${bs(p.p)}</small></span>${hueco(p)}</div>`).join("");
+$("#grandes").innerHTML = [["Torta merengue", "video/merengue.jpg", [["De frutilla", "e-mf"], ["De durazno", "e-md"]]], ["Pie de limón premium", "fotos/limon.jpg", [["Entero", "e-lim"]]], ["Quesillo venezolano", "fotos/quesillo.jpg", [["Entero", "e-que"]]]].map(([n, f, op]) => { const p = PROD(op[0][1]);
+  return `<article class="grande rv"><img src="${f}" alt="${n}" loading="lazy"><div><h3>${n}</h3><p>${p.d}</p><span class="val">${bs(p.p)}</span>${op.map(([t, id]) => `<div class="op"><span>${t}</span>${hueco(PROD(id))}</div>`).join("")}</div></article>`; }).join("");
+$("#vasos").innerHTML = [0,1,2].map(i => `<div class="vaso"><svg viewBox="0 0 100 126"><defs><clipPath id="k${i}"><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z"/></clipPath></defs><g clip-path="url(#k${i})"><rect x="0" y="94" width="100" height="32"/><rect x="0" y="68" width="100" height="27"/><rect x="0" y="42" width="100" height="27"/><rect x="0" y="18" width="100" height="25"/></g><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z" fill="#ffffff1f" stroke="#fff" stroke-width="3"/><path d="M5 8h90" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span></span></div>`).join("");
+
+function calcular() {
+  const lineas = [], cu = []; let total = 0, n = 0;
+  for (const k in cart) { const q = cart[k], p = PROD(k); n += q; total += q * p.p;
+    if (esC(k)) cu.push(...Array(q).fill(p.p));
+    lineas.push({t: `${q} × ${esC(k) ? "Cuchareable " : ""}${p.n}`, s: bs(p.p) + " cada uno" + (p.duda ? " (por confirmar)" : ""), v: q * p.p}); }
+  const nc = cu.length, packs = Math.floor(nc / 3), ahorro = cu.sort((a, b) => b - a).slice(0, packs * 3).reduce((a, b) => a + b, 0) - packs * TRIO;
+  if (packs) { lineas.push({t: `Promo 3 por ${bs(TRIO)} × ${packs}`, s: "Descuento en cuchareables", v: -ahorro}); total -= ahorro; }
+  return {lineas, total, n, nc};
+}
+function pintar() {
+  for (const k in cart) { cart[k] = Math.min(cart[k], tope(k)); if (!cart[k]) delete cart[k]; }
+  $$("[data-slot]").forEach(e => { const k = e.dataset.slot, q = cant(k), t = tope(k), n = PROD(k).n; if (e.dataset.q === q + "/" + t) return;
+    const foco = e.contains(document.activeElement); e.dataset.q = q + "/" + t;
+    e.innerHTML = !t ? `<span class="no">Sin stock</span>` : (q ? `<span class="cta"><button data-m="${k}" aria-label="Quitar ${n}">−</button><output>${q}</output><button data-p="${k}" ${q >= t ? "disabled" : ""} aria-label="Agregar otro ${n}">+</button></span>` : `<button class="add" data-p="${k}" aria-label="Agregar ${n}">Agregar</button>`) + (t <= 5 ? `<span class="quedan">${t === 1 ? "Queda 1" : "Quedan " + t}</span>` : "");
+    if (foco) e.querySelector("button:not(:disabled)")?.focus({preventScroll: true}); });
+  $$('.paso-t [data-p="fla"]').forEach(b => { b.disabled = cant("fla") >= tope("fla"); b.textContent = tope("fla") ? "Agregar flan felicidad" : "Sin stock por hoy"; });
+  const {lineas, total, n, nc} = calcular();
+  // los vasos muestran el trío que se está armando
+  const elegidos = Object.keys(cart).filter(esC).flatMap(k => Array(cart[k]).fill(PROD(k)));
+  const trio = elegidos.slice(nc ? Math.floor((nc - 1) / 3) * 3 : 0);
+  $$(".vaso").forEach((v, i) => { const s = trio[i]; v.classList.toggle("lleno", !!s); v.lastElementChild.textContent = s ? s.n : "";
+    if (s) v.querySelectorAll("rect").forEach((r, j) => r.setAttribute("fill", s.k[j])); });
+  const f = nc % 3;
+  $("#estado").textContent = !nc ? "Tocá un sabor para empezar." : f ? `Te ${f === 2 ? "falta 1" : "faltan 2"} para pagar ${bs(TRIO)} el trío.` : `¡Trío listo! ${bs(TRIO)} los tres.`;
+  $("#nc").textContent = n; $("#barra").hidden = !n;
+  $("#cant").textContent = n + (n === 1 ? " producto" : " productos"); $("#sub").textContent = "Ver pedido, " + bs(total);
+  $("#tot").textContent = bs(total);
+  $("#gratis").textContent = !n ? "" : total >= GRATIS ? "Ya tenés envío gratis dentro de la zona." : `Te faltan ${bs(GRATIS - total)} para el envío gratis dentro de la zona.`;
+  $("#lineas").innerHTML = lineas.map(l => `<div class="linea ${l.v < 0 ? "menos" : ""}"><span>${l.t}<small>${l.s}</small></span><b>${l.v < 0 ? "−" : ""}${bs(Math.abs(l.v))}</b></div>`).join("") || '<p style="margin:14px 0">Todavía no elegiste nada.</p><a class="btn" href="#carta" data-cerrar>Ver la carta</a>';
+  $("#f").hidden = $(".total").hidden = !n; document.documentElement.style.scrollPaddingBottom = n ? "90px" : "";
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-p],[data-m]"); if (!b) return;
+  const k = b.dataset.p || b.dataset.m; cart[k] = Math.max(0, Math.min(tope(k), cant(k) + (b.dataset.p ? 1 : -1))); if (!cart[k]) delete cart[k]; try { localStorage.imperio = JSON.stringify({t: Date.now(), c: cart}); } catch {} pintar();
+  if (b.dataset.p) { const c = $("#carro"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } });
+addEventListener("storage", e => { if (e.key === "imperioStock") { stock = leerStock(); pintar(); } }); // el panel cambia el stock y acá se ve al momento
+const redes = $("#redes"); // se cierra al tocar afuera, al elegir una red o con Escape
+document.addEventListener("click", e => { if (!e.target.closest("#redes summary")) redes.open = false; });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && redes.open) { redes.open = false; redes.firstElementChild.focus(); } });
+const hoja = $("#hoja"); $("#carro").onclick = $("#barra").onclick = () => hoja.showModal();
+$("#x").onclick = () => hoja.close(); hoja.onclick = e => { if (e.target === hoja || e.target.closest("[data-cerrar]")) hoja.close(); };
+$("#e").onchange = () => { const env = $("#e").selectedIndex === 1; $("#dir").hidden = !env; $("#d").required = env; $("#d-e").textContent = ""; };
+$("#fe").min = new Date().toLocaleDateString("sv", {timeZone: "America/La_Paz"});
+const REGLAS = {
+  n: v => v.trim() ? "" : "Escribí tu nombre.",
+  d: v => $("#dir").hidden || v.trim() ? "" : "Escribí tu zona o dirección.",
+  fe: v => !v ? "Elegí una fecha." : v < $("#fe").min ? "Elegí de hoy en adelante." : "",
+  ho: v => v && (v < "10:00" || v > "23:30") ? "Atendemos de 10:00 a 23:30." : ""
+};
+const revisar = id => { const c = $("#" + id), m = REGLAS[id](c.value); $("#" + id + "-e").textContent = m; c.setAttribute("aria-invalid", !!m); return !m; };
+for (const id in REGLAS) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
+$("#f").onsubmit = e => { e.preventDefault(); const {lineas, total, n} = calcular(); if (!n) return;
+  const mal = Object.keys(REGLAS).filter(id => !revisar(id)); if (mal.length) return $("#" + mal[0]).focus();
+  const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", "Total: " + bs(total), "Nombre: " + $("#n").value.trim(), "Entrega: " + $("#e").value, "Pago: QR"];
+  if (!$("#dir").hidden) l.push("Zona: " + $("#d").value.trim());
+  l.push("Fecha: " + $("#fe").value.split("-").reverse().join("/") + ($("#ho").value ? " a las " + $("#ho").value : ""));
+  if ($("#o").value.trim()) l.push("Nota: " + $("#o").value.trim());
+  location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")); };
+pintar();
+
+setTimeout(() => $("h1").classList.add("ya"), 1500); // el título queda visible aunque el navegador pause la animación
+
+// abierto o cerrado, con la hora de Santa Cruz
+{ const [h, m] = new Date().toLocaleTimeString("en-GB", {timeZone: "America/La_Paz"}).split(":").map(Number), t = h * 60 + m, si = t >= 600 && t < 1410;
+  $("#abierto").classList.toggle("si", si); $("#abierto").textContent = si ? "Abierto ahora, hasta las 23:30" : "Cerrado ahora. Abrimos a las 10:00"; }
+
+// los videos cargan y corren solo mientras se ven
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let pausado = quieto || !!navigator.connection?.saveData; // también respeta el ahorro de datos
+const vio = new IntersectionObserver(es => es.forEach(({target: v, isIntersecting: si}) => { v.dataset.ve = si ? 1 : ""; if (pausado) return;
+  if (si) { if (!v.src) v.src = `video/${v.dataset.v}.mp4`; if (!v.closest(".capa:not(.on)")) v.play().catch(() => {}); } else v.pause(); }), {rootMargin: "120px"});
+$$("video[data-v]").forEach(v => vio.observe(v));
+const boton = () => $("#pausa").textContent = pausado ? "Reproducir los videos" : "Pausar los videos";
+$("#pausa").onclick = () => { pausado = !pausado; boton();
+  $$("video[data-v]").forEach(v => { if (pausado) v.pause(); else if (v.dataset.ve) { if (!v.src) v.src = `video/${v.dataset.v}.mp4`; if (!v.closest(".capa:not(.on)")) v.play().catch(() => {}); } }); };
+boton();
+// videos con voz: suena uno a la vez
+const voces = $$(".rollo video");
+voces.forEach(v => { const a = v.parentElement;
+  a.querySelector("button").onclick = () => { v.controls = true; v.play().catch(() => {}); v.focus(); };
+  v.onplay = () => { a.classList.add("va"); voces.forEach(o => o !== v && o.pause()); };
+  v.onended = () => { a.classList.remove("va"); v.controls = false; v.load(); }; });
+new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) voces.forEach(v => v.pause()); })).observe($(".rollo"));
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), {threshold: .1});
+$$(".rv").forEach(e => rio.observe(e));
+
+// el flan se arma con el scroll
+const flan = $("#flan"), capas = $$(".capa"), textos = $$(".paso-t"), nivel = $$(".nivel i"); let paso = 0;
+textos.forEach((t, j) => t.inert = j > 0);
+const gotas = $$(".gota");
+function alBajar() {
+  gotas.forEach(g => { const y = g.parentElement.getBoundingClientRect().top; if (y < innerHeight && y > -300) g.style.setProperty("--g", quieto ? 1 : (.2 + .8 * Math.min(1, (innerHeight - y) / (innerHeight * .85))).toFixed(3)); });
+  $("#top").classList.toggle("fondo", scrollY > innerHeight * .8 && !(flan.getBoundingClientRect().top < 60 && flan.getBoundingClientRect().bottom >= innerHeight));
+  const r = flan.getBoundingClientRect(), i = Math.max(0, Math.min(3, Math.floor(-r.top / (r.height - innerHeight) * 4)));
+  if (i === paso) return; paso = i;
+  capas.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.firstElementChild; if (j === i && v.src && !pausado) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); });
+  textos.forEach((t, j) => { t.classList.toggle("on", j === i); t.inert = j !== i; }); nivel.forEach((n, j) => n.classList.toggle("on", j <= i)); }
+addEventListener("scroll", alBajar, {passive: true}); alBajar();
+</script>
+</body>
+</html>

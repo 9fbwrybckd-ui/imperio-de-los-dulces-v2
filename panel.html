@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stock de hoy · Imperio de los Dulces</title><link rel="icon" href="fotos/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.45 Figtree,system-ui,sans-serif;background:#fff6e2;color:#2a0d25;padding-bottom:60px}
+header{background:#2a0d25;color:#fff6e2;padding:20px 18px}header>*,main{max-width:720px;margin:auto}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:36px}header p{margin-top:8px}
+.demo{background:#f1d058;padding:9px 18px;text-align:center;font-size:15px;font-weight:600}
+main{padding:0 18px}h2{font-size:26px;margin:32px 0 8px}
+.f{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid #2a0d2533}
+.f b{line-height:1.25}.f small{display:block;font-size:15px;font-weight:600}.f.cero small{color:#a3123f}
+.n{display:flex;gap:6px}button,input{font:800 18px Figtree,system-ui,sans-serif;height:48px;border-radius:12px;color:inherit}
+.n button{width:48px;border:0;background:#f1d058;font-size:24px;cursor:pointer}.n input{width:68px;text-align:center;border:2px solid #4d214588;background:#fff}
+button:active{transform:scale(.95)}:focus-visible{outline:3px solid #d41c75;outline-offset:2px}
+#todo{margin-top:20px;padding:0 18px;border:2px solid #2a0d25;background:none;font-size:16px;cursor:pointer}
+</style></head><body>
+<p class="demo">Muestra: por ahora el stock se guarda solo en este equipo.</p>
+<header><h1>Stock de hoy</h1><p>Poné cuántos quedan. En 0, la página muestra "Sin stock" y no deja pedirlo. Vacío, se vende sin límite.</p></header>
+<main><button id="todo" type="button">Vaciar todos los números</button><div id="l"></div></main>
+<script src="menu.js"></script>
+<script>
+let s = leerStock(); const l = document.getElementById("l");
+l.innerHTML = Object.entries(CATS).map(([c, t]) => `<h2>${t}</h2>` + MENU.filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><span><b>${p.n}</b><small aria-live="polite"></small></span><span class="n"><button data-d="-1" aria-label="Uno menos de ${p.n}">−</button><input type="number" min="0" max="999" inputmode="numeric" aria-label="Cuántos quedan de ${p.n}"><button data-d="1" aria-label="Uno más de ${p.n}">+</button></span></div>`).join("")).join("");
+const ver = f => { const v = s[f.dataset.id], i = f.querySelector("input"); if (document.activeElement !== i) i.value = v ?? ""; f.classList.toggle("cero", v === 0); f.querySelector("small").textContent = v === undefined ? "Sin límite" : v === 0 ? "Sin stock en la página" : v === 1 ? "Queda 1" : "Quedan " + v; };
+const todos = () => document.querySelectorAll(".f").forEach(ver);
+const poner = (f, v) => { if (v === undefined) delete s[f.dataset.id]; else s[f.dataset.id] = Math.max(0, Math.min(999, v)); guardarStock(s); ver(f); };
+l.onclick = e => { const b = e.target.closest("button"); if (b) { const f = b.closest(".f"); if (s[f.dataset.id] === undefined && b.dataset.d < 0) return; poner(f, (s[f.dataset.id] ?? 0) + +b.dataset.d); } };
+l.oninput = e => { const v = e.target.value; poner(e.target.closest(".f"), v === "" ? undefined : Math.trunc(+v) || 0); };
+document.getElementById("todo").onclick = () => { if (confirm("¿Vaciar todos los números? Todo queda a la venta sin límite.")) { s = {}; guardarStock(s); todos(); } };
+todos();
+</script></body></html>
