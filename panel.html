@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Stock de hoy · Imperio de los Dulces</title><link rel="icon" href="fotos/logo.png">
+<title>Panel · Imperio de los Dulces</title><link rel="icon" href="fotos/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}body{font:400 17px/1.45 Figtree,system-ui,sans-serif;background:#fff6e2;color:#2a0d25;padding-bottom:60px}
@@ -13,20 +13,70 @@ main{padding:0 18px}h2{font-size:26px;margin:32px 0 8px}
 .n{display:flex;gap:6px}button,input{font:800 18px Figtree,system-ui,sans-serif;height:48px;border-radius:12px;color:inherit}
 .n button{width:48px;border:0;background:#f1d058;font-size:24px;cursor:pointer}.n input{width:68px;text-align:center;border:2px solid #4d214588;background:#fff}
 button:active{transform:scale(.95)}:focus-visible{outline:3px solid #d41c75;outline-offset:2px}
-#todo{margin-top:20px;padding:0 18px;border:2px solid #2a0d25;background:none;font-size:16px;cursor:pointer}
+.qr{margin-top:24px;padding:18px;border-radius:16px;background:#f1d058}.qr h2{margin:0 0 6px}
+.qr img{display:block;width:min(100%,260px);margin:14px 0;border-radius:12px;background:#fff}
+.qr label,.qr button{display:inline-flex;align-items:center;min-height:50px;margin:12px 8px 0 0;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
+.qr label{background:#2a0d25;color:#fff6e2}.qr label:focus-within{outline:3px solid #d41c75;outline-offset:2px}.qr button{border:2px solid #2a0d25;background:none}
+.qr input{position:absolute;opacity:0;width:1px;height:1px}#qe{margin-top:10px;font-weight:600}#qe:empty,[hidden]{display:none!important}
+#entrar{display:grid;gap:8px;margin-top:28px;max-width:420px}#entrar label{font-weight:800;margin-top:8px}#entrar input{padding:0 14px;border:2px solid #4d214588;background:#fff;font-weight:600}
+#entrar button{margin-top:14px;border:0;background:#2a0d25;color:#fff6e2;cursor:pointer}button:disabled{opacity:.5}
+#av{position:sticky;top:0;z-index:2;margin-top:14px;padding:12px 14px;border-radius:12px;background:#a3123f;color:#fff;font-weight:600}#av:empty{display:none}#salir{margin-top:32px}
+#todo,#salir{margin-top:20px;padding:0 18px;border:2px solid #2a0d25;background:none;font-size:16px;cursor:pointer}
 </style></head><body>
-<p class="demo">Muestra: por ahora el stock se guarda solo en este equipo.</p>
-<header><h1>Stock de hoy</h1><p>Poné cuántos quedan. En 0, la página muestra "Sin stock" y no deja pedirlo. Vacío, se vende sin límite.</p></header>
-<main><button id="todo" type="button">Vaciar todos los números</button><div id="l"></div></main>
-<script src="menu.js"></script>
+<header><h1>Tu panel</h1><p>Poné cuántos quedan. En 0, la página muestra "Sin stock" y no deja pedirlo. Vacío, se vende sin límite.</p></header>
+<main><form id="entrar" hidden><h2>Entrar</h2>
+<label for="co">Correo</label><input id="co" type="email" autocomplete="username" required>
+<label for="cl">Clave</label><input id="cl" type="password" autocomplete="current-password" required>
+<button>Entrar</button></form>
+<p id="av" role="status"></p>
+<div id="dentro" hidden><section class="qr"><h2>Tu QR de cobro</h2><p>Subí la imagen del QR de tu banco. El cliente la ve al hacer el pedido.</p>
+<img id="qi" alt="Tu QR de cobro actual" hidden><label><span id="qt">Subir mi QR</span><input type="file" id="qf" accept="image/*"></label><button id="qx" type="button" hidden>Quitar</button><p id="qe" role="status"></p></section>
+<button id="todo" type="button">Vaciar todos los números</button><div id="l"></div><button id="salir" type="button">Salir</button></div></main>
+<script src="menu.js"></script><script src="base.js"></script>
 <script>
-let s = leerStock(); const l = document.getElementById("l");
+const $ = id => document.getElementById(id), l = $("l"); let s = {}, qr = "";
 l.innerHTML = Object.entries(CATS).map(([c, t]) => `<h2>${t}</h2>` + MENU.filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><span><b>${p.n}</b><small aria-live="polite"></small></span><span class="n"><button data-d="-1" aria-label="Uno menos de ${p.n}">−</button><input type="number" min="0" max="999" inputmode="numeric" aria-label="Cuántos quedan de ${p.n}"><button data-d="1" aria-label="Uno más de ${p.n}">+</button></span></div>`).join("")).join("");
 const ver = f => { const v = s[f.dataset.id], i = f.querySelector("input"); if (document.activeElement !== i) i.value = v ?? ""; f.classList.toggle("cero", v === 0); f.querySelector("small").textContent = v === undefined ? "Sin límite" : v === 0 ? "Sin stock en la página" : v === 1 ? "Queda 1" : "Quedan " + v; };
 const todos = () => document.querySelectorAll(".f").forEach(ver);
-const poner = (f, v) => { if (v === undefined) delete s[f.dataset.id]; else s[f.dataset.id] = Math.max(0, Math.min(999, v)); guardarStock(s); ver(f); };
-l.onclick = e => { const b = e.target.closest("button"); if (b) { const f = b.closest(".f"); if (s[f.dataset.id] === undefined && b.dataset.d < 0) return; poner(f, (s[f.dataset.id] ?? 0) + +b.dataset.d); } };
-l.oninput = e => { const v = e.target.value; poner(e.target.closest(".f"), v === "" ? undefined : Math.trunc(+v) || 0); };
-document.getElementById("todo").onclick = () => { if (confirm("¿Vaciar todos los números? Todo queda a la venta sin límite.")) { s = {}; guardarStock(s); todos(); } };
-todos();
+const verQR = () => { $("qi").hidden = $("qx").hidden = !qr; if (qr) $("qi").src = qr; else $("qi").removeAttribute("src"); $("qt").textContent = qr ? "Cambiar mi QR" : "Subir mi QR"; };
+const pantalla = d => { $("entrar").hidden = d; $("dentro").hidden = !d; };
+const error = e => { if (!sesion) { pantalla(false); $("av").textContent = "Tu sesión venció. Entrá de nuevo."; } else $("av").textContent = "No se guardó. Revisá tu internet y probá otra vez."; };
+
+async function cargar() { // solo pasa quien está anotado como dueño en la base
+  if (!sesion) return pantalla(false);
+  try {
+    if (!(await pedir("/rest/v1/duenos?select=usuario")).length) { guardarSesion(null); pantalla(false); $("av").textContent = "Este usuario no tiene permiso para el panel."; return; }
+    [s, qr] = await Promise.all([traerStock({}), traerQR({})]); todos(); verQR(); pantalla(true); $("av").textContent = "";
+  } catch (e) { pantalla(!$("dentro").hidden); $("av").textContent = sesion ? "No se pudo conectar. Revisá tu internet y recargá." : "Tu sesión venció. Entrá de nuevo."; }
+}
+$("entrar").onsubmit = async e => { e.preventDefault(); const b = e.target.querySelector("button"); b.disabled = true; $("av").textContent = "";
+  try { guardarSesion(await pedir("/auth/v1/token?grant_type=password", {metodo: "POST", cuerpo: {email: $("co").value.trim(), password: $("cl").value}, conSesion: false})); $("cl").value = ""; await cargar(); }
+  catch (x) { $("av").textContent = x.message === "400" ? "Correo o clave incorrectos." : x.message === "429" ? "Demasiados intentos. Esperá unos minutos." : "No se pudo conectar. Probá otra vez."; }
+  b.disabled = false; };
+$("salir").onclick = async () => { try { await pedir("/auth/v1/logout?scope=local", {metodo: "POST"}); } catch {} guardarSesion(null); location.reload(); };
+
+// los cambios van uno atrás del otro; si alguno falla se avisa y se vuelve a mostrar lo que dice la base
+let cola = Promise.resolve(), faltan = 0;
+const encolar = tarea => { faltan++; cola = cola.then(tarea).then(() => { $("av").textContent = ""; }).catch(async e => { error(e); if (sesion) try { s = await traerStock({}); todos(); } catch {} }).finally(() => faltan--); return cola; };
+const fijar = (id, v) => v === undefined ? pedir("/rest/v1/stock?id=eq." + id, {metodo: "DELETE"}) : pedir("/rest/v1/stock?on_conflict=id", {metodo: "POST", cuerpo: {id, cantidad: v}, prefer: "resolution=merge-duplicates"});
+l.onclick = e => { const b = e.target.closest("button"); if (!b) return; const f = b.closest(".f"), id = f.dataset.id, d = +b.dataset.d, v = s[id];
+  if (v === undefined) { if (d > 0) { s[id] = 1; ver(f); encolar(() => fijar(id, 1)); } return; }
+  s[id] = Math.max(0, Math.min(999, v + d)); ver(f);
+  encolar(async () => { const r = await pedir("/rest/v1/rpc/mover_stock", {metodo: "POST", cuerpo: {producto: id, cuanto: d}}); if (!Number.isInteger(r)) throw new Error("fila"); if (faltan === 1) { s[id] = r; ver(f); } }); };
+l.oninput = e => { const f = e.target.closest(".f"), t = e.target.value, v = t === "" ? undefined : Math.max(0, Math.min(999, Math.trunc(+t) || 0)); if (v === undefined) delete s[f.dataset.id]; else s[f.dataset.id] = v; ver(f); };
+l.onchange = e => { const id = e.target.closest(".f").dataset.id, v = s[id]; encolar(() => fijar(id, v)); }; // guarda al salir del casillero
+$("todo").onclick = () => { if (confirm("¿Vaciar todos los números? Todo queda a la venta sin límite.")) { s = {}; todos(); encolar(() => pedir("/rest/v1/stock?cantidad=gte.0", {metodo: "DELETE"})); } };
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !faltan && sesion && !$("dentro").hidden && !l.contains(document.activeElement)) cargar(); });
+
+const subirQR = async q => { const r = await pedir("/rest/v1/ajustes?id=eq.true&select=id", {metodo: "PATCH", cuerpo: {qr: q || null}, prefer: "return=representation"}); if (r?.length !== 1) throw new Error("fila"); qr = q; verQR(); };
+$("qf").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("qe").textContent = "Subiendo…"; let q;
+  try { // se achica a 800 px y se guarda en PNG para que el QR no pierda nitidez
+    const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode();
+    const k = Math.min(1, 800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); q = c.toDataURL("image/png");
+  } catch { $("qe").textContent = "No se pudo abrir esa imagen. Probá con una captura del QR en JPG o PNG."; return; }
+  if (q.length >= 2000000) { $("qe").textContent = "Esa foto es muy pesada. Usá una captura de pantalla del QR."; return; }
+  try { await subirQR(q); $("qe").textContent = "Listo. Escanealo desde la página con otro celular y revisá que salga tu nombre."; } catch (x) { $("qe").textContent = "No se guardó el QR."; error(x); } };
+$("qx").onclick = async () => { if (!confirm("¿Quitar tu QR de la página?")) return; try { await subirQR(""); $("qe").textContent = "QR quitado."; } catch (x) { $("qe").textContent = "No se quitó el QR."; error(x); } };
+verQR(); cargar();
 </script></body></html>

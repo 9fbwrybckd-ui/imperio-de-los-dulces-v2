@@ -1,5 +1,5 @@
 // Menú de Imperio de los Dulces, leído de su catálogo de WhatsApp el 23/12/2026.
-// Lo usan la página y el panel. "duda:1" = precio por confirmar con ellos.
+// Lo usan la página y el panel.
 const CATS = {cuch: "Cuchareables", vit: "Tortas por porción y postres", vaso: "Vasos y conos", brow: "Brownies", chup: "Chupchup gourmet", emp: "Empanadas fritas", ent: "Tortas enteras"};
 const MENU = [
  {id:"c-choc",cat:"cuch",n:"Chocolate, Nido y brigadeiro",p:30,k:["#4a2216","#f8e6b4","#4a2216","#6d3622"]},
@@ -22,7 +22,7 @@ const MENU = [
  {id:"v-esc",cat:"vaso",n:"Escondidinho de brownie",d:"Mini brownie, frutilla y brigadeiro de Nido y de chocolate",p:50},
  {id:"v-cono",cat:"vaso",n:"Cono brownie",d:"Relleno de brigadeiro de Nido con mini brownie",p:25},
  {id:"v-cap",cat:"vaso",n:"Capuchino con chocolate",d:"Mousse de capuchino con brigadeiro de chocolate",p:25},
- {id:"b-per",cat:"brow",n:"Brownie personal premium",d:"6 × 6 cm, con topping a elección",p:15,duda:1},
+ {id:"b-per",cat:"brow",n:"Brownie personal premium",d:"6 × 6 cm, con topping a elección",p:15},
  {id:"b-pack",cat:"brow",n:"Pack brownie",d:"Topping a elección",p:45},
  {id:"b-sup",cat:"brow",n:"Brownie supremo",d:"Dos discos de brownie",p:60},
  {id:"b-36",cat:"brow",n:"Pack de 36 mini brownies",d:"Toppings a elección",p:135},
@@ -43,6 +43,3 @@ const MENU = [
  {id:"e-que",cat:"ent",n:"Quesillo venezolano entero",d:"Molde de 18 cm, rinde 15 porciones",p:120}
 ];
 const PROD = id => MENU.find(p => p.id === id);
-// ponytail: en la muestra el stock vive en este navegador; para la versión final cambiar solo estas dos funciones por la base de datos.
-const leerStock = () => { try { const s = JSON.parse(localStorage.imperioStock || "{}"), r = {}; for (const k in s) if (PROD(k) && Number.isInteger(s[k]) && s[k] >= 0) r[k] = s[k]; return r; } catch { return {}; } };
-const guardarStock = s => { localStorage.imperioStock = JSON.stringify(s); };
