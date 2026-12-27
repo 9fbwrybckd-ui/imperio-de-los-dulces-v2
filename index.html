@@ -245,6 +245,7 @@ dialog :focus-visible{outline-color:var(--rosa)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 @media(max-width:430px){#top img{width:88px}#redes summary,#carro{padding:0 12px}}
 @media(max-width:374px){#top img{width:72px}#redes{margin-right:6px}#redes summary,#carro{padding:0 9px;font-size:15px;gap:6px}#redes nav{right:-60px}}
+data[data-pr]{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -280,7 +281,7 @@ dialog :focus-visible{outline-color:var(--rosa)}
       <div class="paso-t on"><h3>Frutilla</h3><p>Madura, rojita y bien jugosa.</p></div>
       <div class="paso-t"><h3>Brigadeiro de Nido</h3><p>Cremoso, hecho con leche Nido.</p></div>
       <div class="paso-t"><h3>Brigadeiro de chocolate</h3><p>Espeso y brilloso, hasta el borde del vaso.</p></div>
-      <div class="paso-t"><h3>Y el flan arriba</h3><p>Entero, con su caramelo. Bs 35 el vaso.</p><button class="btn" data-p="fla">Agregar flan felicidad</button></div>
+      <div class="paso-t"><h3>Y el flan arriba</h3><p>Entero, con su caramelo. <data data-pr="fla">Bs 35</data> el vaso.</p><button class="btn" data-p="fla">Agregar flan felicidad</button></div>
     </div>
   </div>
 </section>
@@ -289,7 +290,7 @@ dialog :focus-visible{outline-color:var(--rosa)}
   <div class="caja">
     <div class="izq">
       <h2 class="rv">Armá tu trío de cuchareables</h2>
-      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, de Bs 28 a Bs 30.</p>
+      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, <data data-rango="cuch">de Bs 28 a Bs 30</data>.</p>
       <div class="vasos" id="vasos" aria-hidden="true"></div>
       <p class="estado" id="estado" aria-live="polite"></p>
     </div>
@@ -387,7 +388,7 @@ dialog :focus-visible{outline-color:var(--rosa)}
 <script>
 document.documentElement.classList.add("js");
 const WA = "59179022255", TRIO = 70;
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n, pr = p => `<data data-pr="${p.id}">${bs(p.p)}</data>`;
 const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "";
 const tope = k => stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
 try { const g = JSON.parse(localStorage.imperio || "{}");
@@ -398,15 +399,15 @@ const hueco = p => `<span data-slot="${p.id}"></span>`, de = c => MENU.filter(p 
 $("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || ""}">
   <video data-v="${p.v}" muted loop playsinline preload="none" poster="video/${p.v}.jpg" aria-hidden="true"></video>
   ${p.tag ? `<span class="estrella">${p.tag}</span>` : ""}
-  <div class="p"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${bs(p.p)}<small>${p.u}</small></span>${hueco(p)}</div></div></article>`).join("")
-  + [["chupchup", "Chupchup gourmet", "Ocho sabores", 11], ["empanada", "Empanadas fritas", "Pizza, pollo o charque", 8]].map(([v, n, d, p]) => `<article class="pieza rv">
+  <div class="p"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${pr(p)}<small>${p.u}</small></span>${hueco(p)}</div></div></article>`).join("")
+  + [["chupchup", "Chupchup gourmet", "Ocho sabores", "chup"], ["empanada", "Empanadas fritas", "Pizza, pollo o charque", "emp"]].map(([v, n, d, p]) => `<article class="pieza rv">
   <video data-v="${v}" muted loop playsinline preload="none" poster="video/${v}.jpg" aria-hidden="true"></video>
-  <div class="p"><h3>${n}</h3><p>${d}</p><div class="pie"><span class="precio">${v === "chupchup" ? "Desde " : ""}${bs(p)}<small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
-const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${bs(p.p)}</i></span>${hueco(p)}</div>`;
+  <div class="p"><h3>${n}</h3><p>${d}</p><div class="pie"><span class="precio"><data data-desde="${p}"></data><small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
+const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${pr(p)}</i></span>${hueco(p)}</div>`;
 $("#listas").innerHTML = [["vaso", "brow"], ["chup", "emp"]].map(g => `<div>${g.map(c => `<h4 id="l-${c.slice(0, 3)}">${CATS[c]}</h4>${de(c).map(fila).join("")}`).join("")}</div>`).join("");
-$("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${bs(p.p)}</small></span>${hueco(p)}</div>`).join("");
+$("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${pr(p)}</small></span>${hueco(p)}</div>`).join("");
 $("#grandes").innerHTML = [["Torta merengue", "fotos/torta-merengue.jpg", [["De frutilla", "e-mf"], ["De durazno", "e-md"]]], ["Pie de limón premium", "fotos/limon.jpg", [["Entero", "e-lim"]]], ["Quesillo venezolano", "fotos/quesillo.jpg", [["Entero", "e-que"]]]].map(([n, f, op], i) => { const p = PROD(op[0][1]);
-  return `<article class="grande rv${i ? "" : " entera-top"}"><img src="${f}" alt="${i ? n : "Torta merengue entera, cubierta de frutillas y salsa de chocolate"}" loading="lazy"><div><h3>${n}</h3><p>${p.d}</p><span class="val">${bs(p.p)}</span>${op.map(([t, id]) => `<div class="op"><span>${t}</span>${hueco(PROD(id))}</div>`).join("")}</div></article>`; }).join("");
+  return `<article class="grande rv${i ? "" : " entera-top"}"><img src="${f}" alt="${i ? n : "Torta merengue entera, cubierta de frutillas y salsa de chocolate"}" loading="lazy"><div><h3>${n}</h3><p>${p.d}</p><span class="val"><data data-desde="${op.map(o => o[1])}"></data></span>${op.map(([t, id]) => `<div class="op"><span>${t}${op[1] ? " " + pr(PROD(id)) : ""}</span>${hueco(PROD(id))}</div>`).join("")}</div></article>`; }).join("");
 $("#vasos").innerHTML = [0,1,2].map(i => `<div class="vaso"><svg viewBox="0 0 100 126"><defs><clipPath id="k${i}"><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z"/></clipPath></defs><g clip-path="url(#k${i})"><rect x="0" y="94" width="100" height="32"/><rect x="0" y="68" width="100" height="27"/><rect x="0" y="42" width="100" height="27"/><rect x="0" y="18" width="100" height="25"/></g><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z" fill="#ffffff1f" stroke="#fff" stroke-width="3"/><path d="M5 8h90" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span></span></div>`).join("");
 
 function calcular() {
@@ -415,7 +416,7 @@ function calcular() {
     if (esC(k)) cu.push(...Array(q).fill(p.p));
     const nom = (esC(k) ? "Cuchareable " : "") + p.n; lineas.push({k, nom, t: `${q} × ${nom}`, s: bs(p.p) + " cada uno", v: q * p.p}); }
   const nc = cu.length, packs = Math.floor(nc / 3), ahorro = cu.sort((a, b) => b - a).slice(0, packs * 3).reduce((a, b) => a + b, 0) - packs * TRIO;
-  if (packs) { lineas.push({t: `Promo 3 por ${bs(TRIO)} × ${packs}`, s: "Descuento en cuchareables", v: -ahorro}); total -= ahorro; }
+  if (packs && ahorro > 0) { lineas.push({t: `Promo 3 por ${bs(TRIO)} × ${packs}`, s: "Descuento en cuchareables", v: -ahorro}); total -= ahorro; }
   return {lineas, total, n, nc};
 }
 function pintar() {
@@ -445,7 +446,16 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-p],[
   const k = b.dataset.p || b.dataset.m; cart[k] = Math.max(0, Math.min(tope(k), cant(k) + (b.dataset.p ? 1 : -1))); if (!cart[k]) delete cart[k]; try { localStorage.imperio = JSON.stringify({t: Date.now(), c: cart}); } catch {} pintar();
   if (b.dataset.p) { const c = $("#carro"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } });
 // el stock se relee al entrar, al volver, al abrir el pedido y cada minuto; si la base no responde, la página sigue vendiendo y el dueño confirma por WhatsApp
-const leerBase = async () => { try { stock = await traerStock(); pintar(); } catch {} };
+const ORIGINAL = Object.fromEntries(MENU.map(p => [p.id, p.p]));
+function ponerPrecios(nuevos) { MENU.forEach(p => p.p = nuevos[p.id] ?? ORIGINAL[p.id]);
+  const lim = x => { const v = (CATS[x] ? de(x) : x.split(",").map(PROD)).map(p => p.p); return [Math.min(...v), Math.max(...v)]; };
+  $$("[data-pr]").forEach(e => e.textContent = bs(PROD(e.dataset.pr).p));
+  $$("[data-desde]").forEach(e => { const [a, b] = lim(e.dataset.desde); e.textContent = (a < b ? "Desde " : "") + bs(a); });
+  $$("[data-rango]").forEach(e => { const [a, b] = lim(e.dataset.rango); e.textContent = a < b ? `de ${bs(a)} a ${bs(b)}` : bs(a); }); }
+ponerPrecios({});
+const leerBase = async () => { const [s, p] = await Promise.allSettled([traerStock(), traerPrecios()]); if (s.value) stock = s.value; if (p.value) ponerPrecios(p.value); pintar(); };
+addEventListener("storage", e => { if (PRUEBA && e.key === "imperioPrueba") { leerBase(); if (hoja.open) abreBase(); } });
+addEventListener("message", e => { if (e.origin === location.origin && e.data === "leer") leerBase(); }); // aviso del panel: hubo cambios
 leerBase(); setInterval(() => document.hidden || leerBase(), 60000); document.addEventListener("visibilitychange", () => document.hidden || leerBase());
 $("#carro").addEventListener("click", abreBase); $("#barra").addEventListener("click", abreBase);
 async function abreBase() { leerBase(); try { qr = await traerQR(); } catch { qr = ""; } pintarQR(); } // el QR nunca se guarda en el equipo: siempre el de la base

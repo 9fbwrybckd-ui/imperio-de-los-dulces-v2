@@ -3,50 +3,70 @@
 <title>Panel · Imperio de los Dulces</title><link rel="icon" href="fotos/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{font:400 17px/1.45 Figtree,system-ui,sans-serif;background:#fff6e2;color:#2a0d25;padding-bottom:60px}
-header{background:#2a0d25;color:#fff6e2;padding:20px 18px}header>*,main{max-width:720px;margin:auto}
-h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:36px}header p{margin-top:8px}
-.demo{background:#f1d058;padding:9px 18px;text-align:center;font-size:15px;font-weight:600}
-main{padding:0 18px}h2{font-size:26px;margin:32px 0 8px}
-.f{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid #2a0d2533}
-.f b{line-height:1.25}.f small{display:block;font-size:15px;font-weight:600}.f.cero small{color:#a3123f}
-.n{display:flex;gap:6px}button,input{font:800 18px Figtree,system-ui,sans-serif;height:48px;border-radius:12px;color:inherit}
-.n button{width:48px;border:0;background:#f1d058;font-size:24px;cursor:pointer}.n input{width:68px;text-align:center;border:2px solid #4d214588;background:#fff}
-button:active{transform:scale(.95)}:focus-visible{outline:3px solid #d41c75;outline-offset:2px}
-.qr{margin-top:24px;padding:18px;border-radius:16px;background:#f1d058}.qr h2{margin:0 0 6px}
-.qr img{display:block;width:min(100%,260px);margin:14px 0;border-radius:12px;background:#fff}
-.qr label,.qr button{display:inline-flex;align-items:center;min-height:50px;margin:12px 8px 0 0;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}
-.qr label{background:#2a0d25;color:#fff6e2}.qr label:focus-within{outline:3px solid #d41c75;outline-offset:2px}.qr button{border:2px solid #2a0d25;background:none}
-.qr input{position:absolute;opacity:0;width:1px;height:1px}#qe{margin-top:10px;font-weight:600}#qe:empty,[hidden]{display:none!important}
-#entrar{display:grid;gap:8px;margin-top:28px;max-width:420px}#entrar label{font-weight:800;margin-top:8px}#entrar input{padding:0 14px;border:2px solid #4d214588;background:#fff;font-weight:600}
-#entrar button{margin-top:14px;border:0;background:#2a0d25;color:#fff6e2;cursor:pointer}button:disabled{opacity:.5}
-#av{position:sticky;top:0;z-index:2;margin-top:14px;padding:12px 14px;border-radius:12px;background:#a3123f;color:#fff;font-weight:600}#av:empty{display:none}#salir{margin-top:32px}
-#todo,#salir{margin-top:20px;padding:0 18px;border:2px solid #2a0d25;background:none;font-size:16px;cursor:pointer}
+*{box-sizing:border-box;margin:0}body{font:400 17px/1.4 Figtree,system-ui,sans-serif;background:#fff6e2;color:#2a0d25;-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+header{background:#2a0d25;color:#fff6e2;padding:max(18px,env(safe-area-inset-top)) 18px 22px}header>*,main{max-width:720px;margin:auto}
+h1,h2{font-family:Caprasimo,Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:38px}header p{margin-top:8px}#res{font-weight:800;font-size:19px;color:#f1d058}
+main{padding:0 18px 120px}h2{font-size:27px;margin:32px 0 8px}
+button,input{font:800 17px Figtree,system-ui,sans-serif;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid #d41c75;outline-offset:2px}button:disabled{opacity:.5}
+.bus{position:sticky;top:0;z-index:2;background:#fff6e2;padding:12px 0}.bus input{width:100%;height:52px;border-radius:26px;border:2px solid #2a0d25;background:#fff;padding:0 20px;font-weight:600}
+.f{border-top:1px solid #2a0d2533}.cab{display:flex;align-items:center;gap:12px;padding:9px 0}
+.abre{flex:1;min-width:0;min-height:54px;border:0;background:none;padding:0;text-align:left;line-height:1.25;display:flex;align-items:center;gap:10px}.abre svg{flex:none;width:14px;transition:transform .2s}.abre[aria-expanded=true] svg{transform:rotate(90deg)}
+.abre small{display:block;font-size:16px;font-weight:600;margin-top:2px}.no .abre{color:#6b5666}
+.sw{position:relative;flex:none;width:124px;height:50px;border:0;border-radius:25px;background:#75606f;color:#fff;padding:0 10px 0 50px;text-align:left;transition:background .2s}.sw::before{content:"";position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:50%;background:#fff;transition:transform .22s cubic-bezier(.16,1,.3,1)}
+.sw[aria-checked=true]{background:#b3155f;padding:0 50px 0 20px}.sw[aria-checked=true]::before{transform:translateX(74px)}
+.det{background:#fbe3ea;border-radius:16px;padding:6px 14px 14px;margin-bottom:14px}.n{display:flex;align-items:center;gap:6px;padding-top:10px}.n>span{flex:1;font-weight:800;line-height:1.2}.n small{display:block;font-weight:600;font-size:15px}
+.n button{width:48px;height:48px;border:0;border-radius:12px;background:#f1d058;font-size:24px}.n input{width:74px;height:48px;text-align:center;border:2px solid #4d2145;border-radius:12px;background:#fff}.n input[aria-invalid=true]{border-color:#a3123f}
+.er{color:#a3123f;font-weight:800;margin-top:8px}.er:empty{display:none}
+.qr{margin-top:36px;padding:18px;border-radius:16px;background:#f1d058}.qr h2{margin:0 0 6px}.qr img{display:block;width:min(100%,260px);margin:14px 0;border-radius:12px;background:#fff}
+.qr label,.qr button{display:inline-flex;align-items:center;min-height:50px;margin:12px 8px 0 0;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}.qr label{background:#2a0d25;color:#fff6e2}.qr label:focus-within{outline:3px solid #d41c75;outline-offset:2px}.qr button,.lin{border:2px solid #2a0d25;background:none}
+.qr input{position:absolute;opacity:0;width:1px;height:1px}#qe{margin-top:10px;font-weight:600}#qe:empty{display:none}
+.lin{min-height:50px;border-radius:12px;padding:0 18px;margin:24px 8px 0 0}
+#entrar{display:grid;gap:8px;margin-top:28px;max-width:420px}#entrar label{font-weight:800;margin-top:8px}#entrar input{height:50px;padding:0 14px;border:2px solid #4d2145;border-radius:12px;background:#fff;font-weight:600}#entrar button{min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#2a0d25;color:#fff6e2}
+#av{position:sticky;top:78px;z-index:3;margin-top:14px;padding:12px 14px;border-radius:12px;background:#a3123f;color:#fff;font-weight:600}#av:empty{display:none}
+#ver{position:fixed;z-index:6;left:14px;right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:58px;border:0;border-radius:29px;background:#2a0d25;color:#fff6e2;box-shadow:0 6px 20px #2a0d2566}
+aside{position:fixed;z-index:5;inset:0;background:#2a0d25;visibility:hidden;transform:translateY(100%);transition:transform .35s cubic-bezier(.16,1,.3,1),visibility 0s .35s}aside iframe{border:0;width:100%;height:calc(100% - 86px)}
+.mira aside{visibility:visible;transform:none;transition:transform .35s cubic-bezier(.16,1,.3,1)}.mira #ver{background:#f1d058;color:#2a0d25}
+@media(max-width:359px){.n button{width:44px}.n input{width:62px}}
+@media(min-width:900px){header{margin-right:470px;padding-left:36px}header>*{margin-left:0}main{margin:0 470px 0 0;padding-left:36px;padding-right:36px}aside,.mira aside{visibility:visible;transform:none;transition:none;inset:0 0 0 auto;width:470px;display:grid;place-items:center}aside iframe{width:390px;height:min(820px,calc(100svh - 40px));border-radius:28px;outline:8px solid #4d2145}#ver{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><h1>Tu panel</h1><p>Poné cuántos quedan. En 0, la página muestra "Sin stock" y no deja pedirlo. Vacío, se vende sin límite.</p></header>
+<header><h1>Tu panel</h1><p id="res" role="status"></p><p id="pru" hidden>Muestra: lo que cambies se ve solo en este teléfono. En la página final lo ven todos y se entra con clave.</p></header>
 <main><form id="entrar" hidden><h2>Entrar</h2>
 <label for="co">Correo</label><input id="co" type="email" autocomplete="username" required>
 <label for="cl">Clave</label><input id="cl" type="password" autocomplete="current-password" required>
 <button>Entrar</button></form>
 <p id="av" role="status"></p>
-<div id="dentro" hidden><section class="qr"><h2>Tu QR de cobro</h2><p>Subí la imagen del QR de tu banco. El cliente la ve al hacer el pedido.</p>
+<div id="dentro" hidden><div class="bus"><input id="b" type="search" placeholder="Buscar un postre" aria-label="Buscar un postre"></div><p id="nada" hidden>No hay ningún producto con ese nombre.</p><div id="l"></div>
+<section class="qr"><h2>Tu QR de cobro</h2><p>Subí la imagen del QR de tu banco. El cliente la ve al hacer el pedido.</p>
 <img id="qi" alt="Tu QR de cobro actual" hidden><label><span id="qt">Subir mi QR</span><input type="file" id="qf" accept="image/*"></label><button id="qx" type="button" hidden>Quitar</button><p id="qe" role="status"></p></section>
-<button id="todo" type="button">Vaciar todos los números</button><div id="l"></div><button id="salir" type="button">Salir</button></div></main>
+<button class="lin" id="todo" type="button">Volver todo como al principio</button><button class="lin" id="salir" type="button">Salir</button></div></main>
+<aside id="vista" hidden aria-label="Así se ve tu página"><iframe id="fr" title="Tu página"></iframe></aside><button id="ver" aria-expanded="false" hidden>Ver cómo queda</button>
 <script src="menu.js"></script><script src="base.js"></script>
 <script>
-const $ = id => document.getElementById(id), l = $("l"); let s = {}, qr = "";
-l.innerHTML = Object.entries(CATS).map(([c, t]) => `<h2>${t}</h2>` + MENU.filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><span><b>${p.n}</b><small aria-live="polite"></small></span><span class="n"><button data-d="-1" aria-label="Uno menos de ${p.n}">−</button><input type="number" min="0" max="999" inputmode="numeric" aria-label="Cuántos quedan de ${p.n}"><button data-d="1" aria-label="Uno más de ${p.n}">+</button></span></div>`).join("")).join("");
-const ver = f => { const v = s[f.dataset.id], i = f.querySelector("input"); if (document.activeElement !== i) i.value = v ?? ""; f.classList.toggle("cero", v === 0); f.querySelector("small").textContent = v === undefined ? "Sin límite" : v === 0 ? "Sin stock en la página" : v === 1 ? "Queda 1" : "Quedan " + v; };
+const $ = id => document.getElementById(id), l = $("l"); let s = {}, pre = {}, qr = "";
+const pasos = (t, c, n, max) => `<div class="n"><span>${t}</span><button data-c="${c}" data-d="-1" aria-label="${n}: uno menos">−</button><input inputmode="numeric" maxlength="${max}" data-c="${c}" aria-label="${n}"><button data-c="${c}" data-d="1" aria-label="${n}: uno más">+</button></div>`;
+l.innerHTML = Object.entries(CATS).map(([c, t]) => `<section><h2>${t}</h2>` + MENU.filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><div class="cab"><button class="abre" aria-expanded="false" aria-controls="d-${p.id}"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${p.n}<small></small></span></button><button class="sw" role="switch" aria-label="${p.n}"></button></div><div class="det" id="d-${p.id}" hidden>${pasos("Precio en Bs", "p", "Precio de " + p.n, 4)}${pasos("Cuántos quedan<small>Vacío: sin límite</small>", "s", "Cuántos quedan de " + p.n, 3)}<p class="er" role="alert"></p></div></div>`).join("") + "</section>").join("");
+const precio = id => pre[id] ?? PROD(id).p;
+const ver = f => { const id = f.dataset.id, v = s[id], on = v !== 0, sw = f.querySelector(".sw");
+  f.classList.toggle("no", !on); sw.setAttribute("aria-checked", on); sw.textContent = on ? "Hay" : "No hay";
+  f.querySelector("small").textContent = `Bs ${precio(id)}, ${!on ? "sin stock" : v === undefined ? "sin límite" : v === 1 ? "queda 1" : "quedan " + v}`;
+  const [ip, is] = f.querySelectorAll("input"); for (const [i, x] of [[ip, precio(id)], [is, v ?? ""]]) if (document.activeElement !== i && i.getAttribute("aria-invalid") !== "true") i.value = x;
+  const n = MENU.filter(p => s[p.id] === 0).length; $("res").textContent = n ? `${MENU.length - n} productos a la venta, ${n} sin stock.` : `Los ${MENU.length} productos están a la venta.`; };
 const todos = () => document.querySelectorAll(".f").forEach(ver);
+const avisar = () => $("fr").contentWindow?.postMessage("leer", location.origin);
 const verQR = () => { $("qi").hidden = $("qx").hidden = !qr; if (qr) $("qi").src = qr; else $("qi").removeAttribute("src"); $("qt").textContent = qr ? "Cambiar mi QR" : "Subir mi QR"; };
-const pantalla = d => { $("entrar").hidden = d; $("dentro").hidden = !d; };
-const error = e => { if (!sesion) { pantalla(false); $("av").textContent = "Tu sesión venció. Entrá de nuevo."; } else $("av").textContent = "No se guardó. Revisá tu internet y probá otra vez."; };
+const ancha = matchMedia("(min-width:900px)"), cargaVista = () => { if (!$("fr").src) $("fr").src = "index.html#carta"; };
+const pantalla = d => { $("entrar").hidden = d; $("dentro").hidden = $("vista").hidden = $("ver").hidden = !d; if (!d) $("res").textContent = ""; else if (ancha.matches) cargaVista(); };
+ancha.onchange = () => { if (ancha.matches && !$("dentro").hidden) cargaVista(); };
+const error = e => { if (!PRUEBA && !sesion) { pantalla(false); $("av").textContent = "Tu sesión venció. Entrá de nuevo."; } else $("av").textContent = PRUEBA ? "No se guardó. El teléfono no tiene lugar o está en modo privado." : "No se guardó. Revisá tu internet y probá otra vez."; };
+const leer = async () => { [s, pre] = await Promise.all([traerStock({}), traerPrecios({})]); todos(); };
+$("pru").hidden = !PRUEBA; $("salir").hidden = PRUEBA;
 
 async function cargar() { // solo pasa quien está anotado como dueño en la base
-  if (!sesion) return pantalla(false);
+  if (!PRUEBA && !sesion) return pantalla(false);
   try {
-    if (!(await pedir("/rest/v1/duenos?select=usuario")).length) { guardarSesion(null); pantalla(false); $("av").textContent = "Este usuario no tiene permiso para el panel."; return; }
-    [s, qr] = await Promise.all([traerStock({}), traerQR({})]); todos(); verQR(); pantalla(true); $("av").textContent = "";
+    if (!PRUEBA && !(await pedir("/rest/v1/duenos?select=usuario")).length) { guardarSesion(null); pantalla(false); $("av").textContent = "Este usuario no tiene permiso para el panel."; return; }
+    await leer(); qr = await traerQR({}); verQR(); pantalla(true); $("av").textContent = "";
   } catch (e) { pantalla(!$("dentro").hidden); $("av").textContent = sesion ? "No se pudo conectar. Revisá tu internet y recargá." : "Tu sesión venció. Entrá de nuevo."; }
 }
 $("entrar").onsubmit = async e => { e.preventDefault(); const b = e.target.querySelector("button"); b.disabled = true; $("av").textContent = "";
@@ -55,20 +75,26 @@ $("entrar").onsubmit = async e => { e.preventDefault(); const b = e.target.query
   b.disabled = false; };
 $("salir").onclick = async () => { try { await pedir("/auth/v1/logout?scope=local", {metodo: "POST"}); } catch {} guardarSesion(null); location.reload(); };
 
-// los cambios van uno atrás del otro; si alguno falla se avisa y se vuelve a mostrar lo que dice la base
+// los cambios van uno atrás del otro; si alguno falla se avisa y se vuelve a mostrar lo que quedó guardado
 let cola = Promise.resolve(), faltan = 0;
-const encolar = tarea => { faltan++; cola = cola.then(tarea).then(() => { $("av").textContent = ""; }).catch(async e => { error(e); if (sesion) try { s = await traerStock({}); todos(); } catch {} }).finally(() => faltan--); return cola; };
-const fijar = (id, v) => v === undefined ? pedir("/rest/v1/stock?id=eq." + id, {metodo: "DELETE"}) : pedir("/rest/v1/stock?on_conflict=id", {metodo: "POST", cuerpo: {id, cantidad: v}, prefer: "resolution=merge-duplicates"});
-l.onclick = e => { const b = e.target.closest("button"); if (!b) return; const f = b.closest(".f"), id = f.dataset.id, d = +b.dataset.d, v = s[id];
-  if (v === undefined) { if (d > 0) { s[id] = 1; ver(f); encolar(() => fijar(id, 1)); } return; }
-  s[id] = Math.max(0, Math.min(999, v + d)); ver(f);
-  encolar(async () => { const r = await pedir("/rest/v1/rpc/mover_stock", {metodo: "POST", cuerpo: {producto: id, cuanto: d}}); if (!Number.isInteger(r)) throw new Error("fila"); if (faltan === 1) { s[id] = r; ver(f); } }); };
-l.oninput = e => { const f = e.target.closest(".f"), t = e.target.value, v = t === "" ? undefined : Math.max(0, Math.min(999, Math.trunc(+t) || 0)); if (v === undefined) delete s[f.dataset.id]; else s[f.dataset.id] = v; ver(f); };
-l.onchange = e => { const id = e.target.closest(".f").dataset.id, v = s[id]; encolar(() => fijar(id, v)); }; // guarda al salir del casillero
-$("todo").onclick = () => { if (confirm("¿Vaciar todos los números? Todo queda a la venta sin límite.")) { s = {}; todos(); encolar(() => pedir("/rest/v1/stock?cantidad=gte.0", {metodo: "DELETE"})); } };
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !faltan && sesion && !$("dentro").hidden && !l.contains(document.activeElement)) cargar(); });
+const encolar = tarea => { faltan++; cola = cola.then(tarea).then(() => { $("av").textContent = ""; avisar(); }).catch(async e => { error(e); if (PRUEBA || sesion) try { await leer(); } catch {} }).finally(() => faltan--); return cola; };
+function cambiar(f, c, v) { const id = f.dataset.id, i = f.querySelector(`input[data-c="${c}"]`), ok = c === "p" ? okPrecio(v) : v === undefined || okCant(v);
+  i.setAttribute("aria-invalid", !ok); f.querySelector(".er").textContent = ok ? "" : c === "p" ? "Poné un precio entero, de 1 a 9999. No se guardó." : "Poné un número entero, de 0 a 999. No se guardó."; if (!ok) return;
+  if (c === "p" && v === PROD(id).p) v = undefined; const t = c === "p" ? pre : s; if (v === undefined) delete t[id]; else t[id] = v;
+  i.value = c === "p" ? precio(id) : v ?? ""; ver(f); encolar(() => (c === "p" ? guardarPrecio : guardarStock)(id, v)); }
+l.onclick = e => { const b = e.target.closest("button"); if (!b) return; const f = b.closest(".f"), id = f.dataset.id;
+  if (b.matches(".sw")) return cambiar(f, "s", s[id] === 0 ? undefined : 0);
+  if (b.matches(".abre")) { const d = f.querySelector(".det"); d.hidden = !d.hidden; b.setAttribute("aria-expanded", !d.hidden); return; }
+  const d = +b.dataset.d; if (b.dataset.c === "p") return cambiar(f, "p", Math.max(1, Math.min(9999, precio(id) + d)));
+  if (s[id] === undefined && d < 0) return; cambiar(f, "s", Math.max(0, Math.min(999, (s[id] ?? 0) + d))); };
+l.onchange = e => { const t = e.target.value.trim(), c = e.target.dataset.c; cambiar(e.target.closest(".f"), c, t === "" && c === "s" ? undefined : /^\d+$/.test(t) ? +t : NaN); }; // guarda al salir del casillero
+const llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+$("b").oninput = () => { const q = llano($("b").value.trim()); let n = 0; l.querySelectorAll("section").forEach(x => { let k = 0; x.querySelectorAll(".f").forEach(f => { const si = llano(PROD(f.dataset.id).n + " " + x.firstChild.textContent).includes(q); f.hidden = !si; k += si; }); x.hidden = !k; n += k; }); $("nada").hidden = !!n; };
+$("todo").onclick = () => { if (confirm("¿Volver a los precios originales y poner todo a la venta?")) { s = {}; pre = {}; l.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); l.querySelectorAll(".er").forEach(x => x.textContent = ""); todos(); encolar(volverTodo); } };
+$("ver").onclick = () => { cargaVista(); const m = document.body.classList.toggle("mira"); $("ver").textContent = m ? "Volver al panel" : "Ver cómo queda"; $("ver").setAttribute("aria-expanded", m); document.querySelector("main").inert = m; };
+document.addEventListener("visibilitychange", () => { if (!PRUEBA && !document.hidden && !faltan && sesion && !$("dentro").hidden && !l.contains(document.activeElement)) cargar(); });
 
-const subirQR = async q => { const r = await pedir("/rest/v1/ajustes?id=eq.true&select=id", {metodo: "PATCH", cuerpo: {qr: q || null}, prefer: "return=representation"}); if (r?.length !== 1) throw new Error("fila"); qr = q; verQR(); };
+const subirQR = async q => { await guardarQR(q); qr = q; verQR(); };
 $("qf").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("qe").textContent = "Subiendo…"; let q;
   try { // se achica a 800 px y se guarda en PNG para que el QR no pierda nitidez
     const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode();
