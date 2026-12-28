@@ -20,6 +20,9 @@ button,input{font:800 17px Figtree,system-ui,sans-serif;color:inherit}button{cur
 .qr{margin-top:36px;padding:18px;border-radius:16px;background:#f1d058}.qr h2{margin:0 0 6px}.qr img{display:block;width:min(100%,260px);margin:14px 0;border-radius:12px;background:#fff}
 .qr label,.qr button{display:inline-flex;align-items:center;min-height:50px;margin:12px 8px 0 0;padding:0 18px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer}.qr label{background:#2a0d25;color:#fff6e2}.qr label:focus-within{outline:3px solid #d41c75;outline-offset:2px}.qr button,.lin{border:2px solid #2a0d25;background:none}
 .qr input{position:absolute;opacity:0;width:1px;height:1px}#qe{margin-top:10px;font-weight:600}#qe:empty{display:none}
+.qr #lf{border-top:2px solid #2a0d2533;margin-top:20px;padding-top:4px}.qr #lf label{display:block;min-height:0;padding:0;margin-top:14px;background:none;color:inherit}.qr #lf label:focus-within{outline:0}.qr #lf input{position:static;opacity:1;width:100%;height:50px;margin-top:8px;padding:0 14px;border:2px solid #4d2145;border-radius:12px;background:#fff;font-weight:600}#le{margin-top:10px;font-weight:600}#le:empty{display:none}
+.pe{background:#fff;border-radius:16px;padding:16px;margin-top:12px}.pe.ok{background:#dff0dc}.pe h3{font-size:20px;line-height:1.2;display:flex;justify-content:space-between;gap:10px}.pe h3 span{white-space:nowrap}.pe ul{padding:0;list-style:none;margin:8px 0}.pe p{margin-top:4px}
+.pe .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pe button,.pe a{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;border-radius:12px;border:2px solid #2a0d25;background:none;font-weight:800;font-size:16px;color:inherit;text-decoration:none}.pe .si{flex:1;background:#17693a;border-color:#17693a;color:#fff;white-space:nowrap}.pe .av{font-weight:800;color:#a3123f}
 .lin{min-height:50px;border-radius:12px;padding:0 18px;margin:24px 8px 0 0}
 #entrar{display:grid;gap:8px;margin-top:28px;max-width:420px}#entrar label{font-weight:800;margin-top:8px}#entrar input{height:50px;padding:0 14px;border:2px solid #4d2145;border-radius:12px;background:#fff;font-weight:600}#entrar button{min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#2a0d25;color:#fff6e2}
 #av{position:sticky;top:78px;z-index:3;margin-top:14px;padding:12px 14px;border-radius:12px;background:#a3123f;color:#fff;font-weight:600}#av:empty{display:none}
@@ -29,16 +32,18 @@ aside{position:fixed;z-index:5;inset:0;background:#2a0d25;visibility:hidden;tran
 @media(max-width:359px){.n button{width:44px}.n input{width:62px}}
 @media(min-width:900px){header{margin-right:470px;padding-left:36px}header>*{margin-left:0}main{margin:0 470px 0 0;padding-left:36px;padding-right:36px}aside,.mira aside{visibility:visible;transform:none;transition:none;inset:0 0 0 auto;width:470px;display:grid;place-items:center}aside iframe{width:390px;height:min(820px,calc(100svh - 40px));border-radius:28px;outline:8px solid #4d2145}#ver{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#alta input{display:block;width:100%;box-sizing:border-box;margin:6px 0 10px}
 </style></head><body>
 <header><h1>Tu panel</h1><p id="res" role="status"></p><p id="pru" hidden>Muestra: lo que cambies se ve solo en este teléfono. En la página final lo ven todos y se entra con clave.</p></header>
 <main><form id="entrar" hidden><h2>Entrar</h2>
-<label for="co">Correo</label><input id="co" type="email" autocomplete="username" required>
+<label for="co">Nombre de usuario</label><input id="co" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" minlength="3" maxlength="200" required>
 <label for="cl">Clave</label><input id="cl" type="password" autocomplete="current-password" required>
+<div id="alta" hidden><label for="cd">Código de alta</label><input id="cd" autocomplete="off" aria-describedby="ct"><p id="ct">Es la primera vez: inventá un nombre de usuario (3 letras o más), elegí una clave de 10 letras o más y escribí el código que te pasaron. Se usa una sola vez.</p></div>
 <button>Entrar</button></form>
 <p id="av" role="status"></p>
-<div id="dentro" hidden><div class="bus"><input id="b" type="search" placeholder="Buscar un postre" aria-label="Buscar un postre"></div><p id="nada" hidden>No hay ningún producto con ese nombre.</p><div id="l"></div>
-<section class="qr"><h2>Tu QR de cobro</h2><p>Subí la imagen del QR de tu banco. El cliente la ve al hacer el pedido.</p>
-<img id="qi" alt="Tu QR de cobro actual" hidden><label><span id="qt">Subir mi QR</span><input type="file" id="qf" accept="image/*"></label><button id="qx" type="button" hidden>Quitar</button><p id="qe" role="status"></p></section>
+<div id="dentro" hidden><section id="peds"><h2>Pedidos</h2><div id="pl"></div></section><h2 id="inv">Inventario y precios</h2><div class="bus"><input id="b" type="search" placeholder="Buscar un postre" aria-label="Buscar un postre"></div><p id="nada" hidden>No hay ningún producto con ese nombre.</p><div id="l"></div>
+<section class="qr" hidden><h2>Cobrar con Yolo</h2><p>Subí el QR de cobro de tu app Yolo Pago, sin monto fijo. El cliente lo ve al hacer el pedido.</p>
+<img id="qi" alt="Tu QR de cobro actual" hidden><label><span id="qt">Subir mi QR</span><input type="file" id="qf" accept="image/*"></label><button id="qx" type="button" hidden>Quitar</button><p id="qe" role="status"></p><form id="lf" novalidate><label for="lk">Link de cobro de Yolo (opcional)</label><input id="lk" type="url" inputmode="url" autocomplete="off" maxlength="399" placeholder="https://" aria-describedby="le"><button>Guardar link</button><p id="le" role="status"></p></form></section>
 <button class="lin" id="todo" type="button">Volver todo como al principio</button><button class="lin" id="salir" type="button">Salir</button></div></main>
 <aside id="vista" hidden aria-label="Así se ve tu página"><iframe id="fr" title="Tu página"></iframe></aside><button id="ver" aria-expanded="false" hidden>Ver cómo queda</button>
 <script src="menu.js"></script><script src="base.js"></script>
@@ -59,21 +64,37 @@ const ancha = matchMedia("(min-width:900px)"), cargaVista = () => { if (!$("fr")
 const pantalla = d => { $("entrar").hidden = d; $("dentro").hidden = $("vista").hidden = $("ver").hidden = !d; if (!d) $("res").textContent = ""; else if (ancha.matches) cargaVista(); };
 ancha.onchange = () => { if (ancha.matches && !$("dentro").hidden) cargaVista(); };
 const error = e => { if (!PRUEBA && !sesion) { pantalla(false); $("av").textContent = "Tu sesión venció. Entrá de nuevo."; } else $("av").textContent = PRUEBA ? "No se guardó. El teléfono no tiene lugar o está en modo privado." : "No se guardó. Revisá tu internet y probá otra vez."; };
-const leer = async () => { [s, pre] = await Promise.all([traerStock({}), traerPrecios({})]); todos(); };
+const leer = async () => { let t; [s, pre, t] = await Promise.all([traerStock(), traerPrecios(), traerPedidos()]); todos(); verPedidos(t); };
+const lim = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), dia = f => String(f).split("-").reverse().join("/");
+const cosas = x => x.lineas.map(l => `${l.q} × ${PROD(l.id).n}`);
+const aviso = x => "https://wa.me/?text=" + encodeURIComponent(`¡Pago recibido, ${x.nombre}! Tu pedido ${x.num} está confirmado:\n${cosas(x).join("\n")}\nTotal pagado: Bs ${x.total}\n${x.entrega}: ${dia(x.fecha)}${x.hora ? " a las " + x.hora : ""}`);
+let pintado = "";
+function verPedidos(t) { const esp = t.filter(x => x.estado === "espera"), ok = t.filter(x => x.estado === "pagado").slice(0, 20);
+  const h = [...esp, ...ok].map(x => { const es = x.estado === "espera", baja = Object.entries(x.baja || {}).filter(([, d]) => d);
+    return `<article class="pe${es ? "" : " ok"}" data-num="${lim(x.num)}"><h3>${lim(x.nombre)}, pedido ${lim(x.num)}<span>Bs ${lim(x.total)}</span></h3><ul>${cosas(x).map(c => `<li>${lim(c)}</li>`).join("")}</ul><p>${lim(x.entrega)}, ${lim(dia(x.fecha))}${x.hora ? " a las " + lim(x.hora) : ""}${x.zona ? ". " + lim(x.zona) : ""}</p>${x.nota ? `<p>Nota: ${lim(x.nota)}</p>` : ""}${es ? `<p><b>Esperando el pago</b></p><div class="bt"><button class="si" data-a="pago">Pago recibido</button><button data-a="fuera">Descartar</button></div>` : `<p><b>Pagado y confirmado</b></p><p>${baja.length ? "Se descontó: " + lim(baja.map(([id, d]) => `${d} de ${PROD(id).n}`).join(", ")) + "." : "No se descontó nada: estos productos no tienen cantidad cargada."}</p><div class="bt"><a class="si" target="_blank" rel="noopener" href="${lim(aviso(x))}">Avisar por WhatsApp</a><button data-a="deshacer">Me equivoqué</button></div>`}</article>`; }).join("") || "<p>Todavía no hay pedidos. Cuando un cliente envía uno, aparece acá.</p>"; if (h !== pintado) $("pl").innerHTML = pintado = h; }
+$("pl").onclick = e => { const b = e.target.closest("[data-a]"); if (!b) return; const num = b.closest(".pe").dataset.num, a = b.dataset.a;
+  encolar(async () => { if (a === "pago") { if (!confirm("¿Ya viste el pago, con el monto exacto?")) return; const r = await confirmarPedido(num);
+      if (r.faltan) { if (!confirm("No alcanza el stock:\n" + r.faltan.map(f => `${PROD(f.id).n}: pidieron ${f.q}, ${f.quedan === 1 ? "queda 1" : "quedan " + f.quedan}`).join("\n") + "\n\n¿Confirmar igual? Queda en 0.")) return; await confirmarPedido(num, true); } }
+    else if (a === "deshacer") { if (!confirm("¿Volver a \"Esperando el pago\"? Se devuelve lo descontado.")) return; await deshacerPago(num); }
+    else { if (!confirm("¿Descartar este pedido? No se puede recuperar.")) return; await descartarPedido(num); }
+    await leer(); }); };
+addEventListener("storage", e => { if (PRUEBA && e.key === "imperioPrueba") leer(); });
 $("pru").hidden = !PRUEBA; $("salir").hidden = PRUEBA;
 
 async function cargar() { // solo pasa quien está anotado como dueño en la base
-  if (!PRUEBA && !sesion) return pantalla(false);
   try {
-    if (!PRUEBA && !(await pedir("/rest/v1/duenos?select=usuario")).length) { guardarSesion(null); pantalla(false); $("av").textContent = "Este usuario no tiene permiso para el panel."; return; }
-    await leer(); qr = await traerQR({}); verQR(); pantalla(true); $("av").textContent = "";
-  } catch (e) { pantalla(!$("dentro").hidden); $("av").textContent = sesion ? "No se pudo conectar. Revisá tu internet y recargá." : "Tu sesión venció. Entrá de nuevo."; }
+    if (!PRUEBA && !sesion) { try { await pedir("yo"); } catch (e) { if (e.message !== "401") throw 0; return pantalla(false); } sesion = true; }
+    await leer(); qr = await traerQR(); verQR(); if (document.activeElement !== $("lk")) $("lk").value = await traerLink(); pantalla(true); $("av").textContent = "";
+  } catch (e) { pantalla(!$("dentro").hidden); $("av").textContent = e.message === "401" ? "Tu sesión venció. Entrá de nuevo." : "No se pudo conectar. Revisá tu internet y recargá."; }
 }
 $("entrar").onsubmit = async e => { e.preventDefault(); const b = e.target.querySelector("button"); b.disabled = true; $("av").textContent = "";
-  try { guardarSesion(await pedir("/auth/v1/token?grant_type=password", {metodo: "POST", cuerpo: {email: $("co").value.trim(), password: $("cl").value}, conSesion: false})); $("cl").value = ""; await cargar(); }
-  catch (x) { $("av").textContent = x.message === "400" ? "Correo o clave incorrectos." : x.message === "429" ? "Demasiados intentos. Esperá unos minutos." : "No se pudo conectar. Probá otra vez."; }
+  const alta = !$("alta").hidden;
+  if (alta && $("cl").value.length < 10) { $("av").textContent = "La clave tiene que tener 10 letras o más."; b.disabled = false; return; }
+  try { await entrar($("co").value, $("cl").value, alta && ($("cd").value.trim() || "-")); $("cl").value = $("cd").value = ""; $("alta").hidden = true; await cargar(); }
+  catch (x) { if (x.message === "409") { $("alta").hidden = false; $("cd").focus(); }
+    else $("av").textContent = x.message === "403" ? alta ? "Ese código no sirve o ya se usó." : "Nombre o clave incorrectos." : x.message === "429" ? "Demasiados intentos. Esperá unos minutos." : "No se pudo conectar. Probá otra vez."; }
   b.disabled = false; };
-$("salir").onclick = async () => { try { await pedir("/auth/v1/logout?scope=local", {metodo: "POST"}); } catch {} guardarSesion(null); location.reload(); };
+$("salir").onclick = async () => { try { await pedir("salir", {}); location.reload(); } catch { $("av").textContent = "No se pudo salir. Revisá tu internet y probá otra vez."; } };
 
 // los cambios van uno atrás del otro; si alguno falla se avisa y se vuelve a mostrar lo que quedó guardado
 let cola = Promise.resolve(), faltan = 0;
@@ -92,16 +113,20 @@ const llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCas
 $("b").oninput = () => { const q = llano($("b").value.trim()); let n = 0; l.querySelectorAll("section").forEach(x => { let k = 0; x.querySelectorAll(".f").forEach(f => { const si = llano(PROD(f.dataset.id).n + " " + x.firstChild.textContent).includes(q); f.hidden = !si; k += si; }); x.hidden = !k; n += k; }); $("nada").hidden = !!n; };
 $("todo").onclick = () => { if (confirm("¿Volver a los precios originales y poner todo a la venta?")) { s = {}; pre = {}; l.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); l.querySelectorAll(".er").forEach(x => x.textContent = ""); todos(); encolar(volverTodo); } };
 $("ver").onclick = () => { cargaVista(); const m = document.body.classList.toggle("mira"); $("ver").textContent = m ? "Volver al panel" : "Ver cómo queda"; $("ver").setAttribute("aria-expanded", m); document.querySelector("main").inert = m; };
+// pedidos nuevos: se miran cada 30 segundos mientras el panel está a la vista
+if (!PRUEBA) setInterval(async () => { if (document.hidden || faltan || !sesion || $("dentro").hidden) return; try { const t = await traerPedidos(); if (!faltan) verPedidos(t); } catch {} }, 30000);
 document.addEventListener("visibilitychange", () => { if (!PRUEBA && !document.hidden && !faltan && sesion && !$("dentro").hidden && !l.contains(document.activeElement)) cargar(); });
 
-const subirQR = async q => { await guardarQR(q); qr = q; verQR(); };
+const subirQR = async q => { await guardarCobro("qr", q); qr = q; verQR(); };
+$("lf").onsubmit = async e => { e.preventDefault(); const t = $("lk").value.trim(), ok = !t || okLink(t); $("lk").setAttribute("aria-invalid", !ok); if (!ok) { $("le").textContent = "Ese link no sirve. Copialo entero desde Yolo: empieza con https://"; return; }
+  try { await guardarCobro("link", t); $("le").textContent = t ? "Listo. Abrilo desde la página y revisá que salga tu nombre." : "Link quitado."; } catch (x) { $("le").textContent = "No se guardó el link."; error(x); } };
 $("qf").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("qe").textContent = "Subiendo…"; let q;
   try { // se achica a 800 px y se guarda en PNG para que el QR no pierda nitidez
     const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode();
     const k = Math.min(1, 800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas"); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
     const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); q = c.toDataURL("image/png");
   } catch { $("qe").textContent = "No se pudo abrir esa imagen. Probá con una captura del QR en JPG o PNG."; return; }
-  if (q.length >= 2000000) { $("qe").textContent = "Esa foto es muy pesada. Usá una captura de pantalla del QR."; return; }
+  if (q.length > 1500000) { $("qe").textContent = "Esa foto es muy pesada. Usá una captura de pantalla del QR."; return; }
   try { await subirQR(q); $("qe").textContent = "Listo. Escanealo desde la página con otro celular y revisá que salga tu nombre."; } catch (x) { $("qe").textContent = "No se guardó el QR."; error(x); } };
 $("qx").onclick = async () => { if (!confirm("¿Quitar tu QR de la página?")) return; try { await subirQR(""); $("qe").textContent = "QR quitado."; } catch (x) { $("qe").textContent = "No se quitó el QR."; error(x); } };
 verQR(); cargar();

@@ -1,33 +1,54 @@
-// PRUEBA = true: el panel guarda en este navegador, sin usuario ni base. Para la versión final: reactivar la base, correr precios.sql, crear el usuario del dueño y poner false.
+// PRUEBA = true: el panel guarda en este navegador, sin clave ni base (para mostrar la página en otro lado, como GitHub).
 const PRUEBA = true;
-// Conexión con la base de datos (Supabase). Esta clave es pública a propósito: solo permite leer.
-// Cambiar el stock o el QR exige entrar con el usuario del dueño; lo controla la base, no esta página.
-const BASE = "https://ekiqjajhhwnbbesfonrw.supabase.co", CLAVE_PUBLICA = "sb_publishable_G2mWwlUWXbnADiTO10A-Ow_NiCiIFIW";
-let sesion = null; try { sesion = JSON.parse(localStorage.imperioSesion || "null"); } catch {}
-const guardarSesion = s => { sesion = s && s.access_token ? {access_token: s.access_token, refresh_token: s.refresh_token} : null; if (sesion) localStorage.imperioSesion = JSON.stringify(sesion); else localStorage.removeItem("imperioSesion"); };
-async function pedir(ruta, {metodo = "GET", cuerpo, prefer, conSesion = true, otra} = {}) {
-  const h = {apikey: CLAVE_PUBLICA, "Content-Type": "application/json"}; if (prefer) h.Prefer = prefer;
-  if (conSesion && sesion) h.Authorization = "Bearer " + sesion.access_token;
-  const r = await fetch(BASE + ruta, {method: metodo, headers: h, body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo), signal: AbortSignal.timeout(12000), cache: "no-store"});
-  if (r.status === 401 && conSesion && sesion && !otra) { // la sesión dura una hora: se renueva sola una vez
-    const n = await fetch(BASE + "/auth/v1/token?grant_type=refresh_token", {method: "POST", headers: {apikey: CLAVE_PUBLICA, "Content-Type": "application/json"}, body: JSON.stringify({refresh_token: sesion.refresh_token}), signal: AbortSignal.timeout(12000)});
-    if (!n.ok) { if (n.status < 500 && n.status !== 429) guardarSesion(null); throw new Error("sesion"); }
-    guardarSesion(await n.json()); return pedir(ruta, {metodo, cuerpo, prefer, conSesion, otra: true});
-  }
+// Dos pedidos de ejemplo la primera vez, para que el panel no se vea vacío.
+const EJEMPLO = () => { const f = new Date(Date.now() + 864e5).toLocaleDateString("sv"), x = (num, nombre, lineas, total) => ({num, nombre, lineas, total, entrega: "Recojo en el local", fecha: f, hora: "", zona: "", nota: "", clave: "ejemplo-" + num, estado: "espera"});
+  return {s: {fla: 5, que: 8}, p: {}, ped: [x("50002", "Luis (ejemplo)", [{id: "que", q: 1}], 20), x("50001", "Ana (ejemplo)", [{id: "fla", q: 2}], 70)]}; };
+// La base está en el mismo sitio (/api/, ver servidor.js). La sesión del dueño es una cookie que la página no puede leer.
+let sesion = false;
+async function pedir(ruta, cuerpo) {
+  const r = await fetch("/api/" + ruta, {method: cuerpo ? "POST" : "GET", headers: cuerpo ? {"Content-Type": "application/json"} : {}, body: cuerpo && JSON.stringify(cuerpo), signal: AbortSignal.timeout(12000), cache: "no-store"});
+  if (r.status === 401) sesion = false;
   if (!r.ok) throw new Error(String(r.status));
-  return r.status === 204 ? null : r.json().catch(() => null);
+  return r.json();
 }
-// La página del cliente lee siempre como público (conSesion: false).
+// La clave nunca sale del teléfono: se transforma acá (lento a propósito) y viaja solo el resultado.
+async function transformar(correo, clave) { const e = new TextEncoder(), k = await crypto.subtle.importKey("raw", e.encode(clave.normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+  return [...new Uint8Array(await crypto.subtle.deriveBits({name: "PBKDF2", hash: "SHA-256", iterations: 600000, salt: e.encode("imperio-de-los-dulces:" + correo.trim().toLowerCase())}, k, 256))].map(b => b.toString(16).padStart(2, "0")).join(""); }
+const entrar = async (correo, clave, codigo) => { await pedir(codigo ? "alta" : "entrar", {correo, clave: await transformar(correo, clave), ...(codigo && {codigo})}); sesion = true; };
 const okPrecio = n => Number.isInteger(n) && n > 0 && n < 10000, okCant = n => Number.isInteger(n) && n >= 0 && n < 1000;
 const filtrar = (o, ok) => Object.fromEntries(Object.entries(o || {}).filter(([id, v]) => PROD(id) && ok(v)));
-const local = () => { try { return JSON.parse(localStorage.imperioPrueba || "{}") || {}; } catch { return {}; } };
+const local = () => { try { return JSON.parse(localStorage.imperioPrueba || "null") || EJEMPLO(); } catch { return {}; } };
 const ponerLocal = cambio => { const o = local(); cambio(o.s ??= {}, o.p ??= {}, o); localStorage.imperioPrueba = JSON.stringify(o); };
-const traerStock = async (o = {conSesion: false}) => filtrar(PRUEBA ? local().s : Object.fromEntries((await pedir("/rest/v1/stock?select=id,cantidad", o)).map(f => [f.id, f.cantidad])), okCant);
-const traerPrecios = async (o = {conSesion: false}) => filtrar(PRUEBA ? local().p : Object.fromEntries((await pedir("/rest/v1/precios?select=id,precio", o)).map(f => [f.id, f.precio])), okPrecio);
-const traerQR = async (o = {conSesion: false}) => { const q = (PRUEBA ? local().qr : (await pedir("/rest/v1/ajustes?select=qr", o))[0]?.qr) || ""; return q.startsWith("data:image/png;base64,") ? q : ""; };
+// Dos lecturas juntas salen en un solo pedido
+const juntar = ruta => { let p; return () => p ??= pedir(ruta).finally(() => p = null); }, base = juntar("base"), cobro = juntar("cobro");
+const traerStock = async () => filtrar(PRUEBA ? local().s : (await base()).s, okCant);
+const traerPrecios = async () => filtrar(PRUEBA ? local().p : (await base()).p, okPrecio);
+const traerQR = async () => { const q = (PRUEBA ? local() : await cobro()).qr || ""; return q.startsWith("data:image/png;base64,") ? q : ""; };
+// Link de cobro de Yolo Pago (opcional): solo https
+const okLink = t => { try { const u = new URL(t); return u.protocol === "https:" && u.hostname.includes(".") && !u.username && t.length < 400; } catch { return false; } };
+const traerLink = async () => { const t = (PRUEBA ? local() : await cobro()).link || ""; return okLink(t) ? t : ""; };
 // Guardar: v sin definir = vuelve a lo original (sin límite, o el precio de menu.js)
-const guardarFila = async (tabla, campo, id, v) => { if (PRUEBA) return ponerLocal((s, p) => { const t = tabla === "stock" ? s : p; if (v === undefined) delete t[id]; else t[id] = v; });
-  return v === undefined ? pedir(`/rest/v1/${tabla}?id=eq.${id}`, {metodo: "DELETE"}) : pedir(`/rest/v1/${tabla}?on_conflict=id`, {metodo: "POST", cuerpo: {id, [campo]: v}, prefer: "resolution=merge-duplicates"}); };
-const guardarStock = (id, v) => guardarFila("stock", "cantidad", id, v), guardarPrecio = (id, v) => guardarFila("precios", "precio", id, v);
-const volverTodo = async () => { if (PRUEBA) return ponerLocal((s, p, o) => { o.s = {}; o.p = {}; }); await pedir("/rest/v1/stock?cantidad=gte.0", {metodo: "DELETE"}); await pedir("/rest/v1/precios?precio=gte.0", {metodo: "DELETE"}); };
-const guardarQR = async q => { if (PRUEBA) return ponerLocal((s, p, o) => { o.qr = q; }); const r = await pedir("/rest/v1/ajustes?id=eq.true&select=id", {metodo: "PATCH", cuerpo: {qr: q || null}, prefer: "return=representation"}); if (r?.length !== 1) throw new Error("fila"); };
+const guardarFila = async (tabla, id, v) => { if (PRUEBA) return ponerLocal((s, p) => { const t = tabla === "stock" ? s : p; if (v === undefined) delete t[id]; else t[id] = v; });
+  return pedir("guardar", {tabla, id, v: v ?? null}); };
+const guardarStock = (id, v) => guardarFila("stock", id, v), guardarPrecio = (id, v) => guardarFila("precios", id, v);
+const volverTodo = async () => { if (PRUEBA) return ponerLocal((s, p, o) => { o.s = {}; o.p = {}; }); await pedir("volver", {}); };
+const guardarCobro = async (campo, v) => { if (PRUEBA) return ponerLocal((s, p, o) => { o[campo] = v; }); await pedir("cobro", {campo, v}); };
+
+// Pedidos. En PRUEBA quedan en este navegador; si no, en la base, que calcula el total y descuenta ella misma.
+const traerPedidos = async () => { const t = PRUEBA ? local().ped : await pedir("pedidos");
+  return (Array.isArray(t) ? t : []).filter(x => x && Array.isArray(x.lineas) && x.lineas.every(l => PROD(l.id))); };
+// Anota el pedido y devuelve {num, error}. Con la misma clave no se duplica aunque se reintente.
+async function crearPedido(clave, datos, num) {
+  for (let i = 0; i < 5; i++) { num ||= String(crypto.getRandomValues(new Uint32Array(1))[0] % 90000 + 10000); let r = {ok: true};
+    if (PRUEBA) try { ponerLocal((s, p, o) => { o.ped ??= []; if (o.ped.some(x => x.clave === clave)) return; if (o.ped.some(x => x.num === num)) { r = {error: "repetido"}; return; } o.ped = [{...datos, clave, num, estado: "espera"}, ...o.ped].slice(0, 200); }); } catch { r = {error: "red"}; }
+    else try { r = await Promise.race([pedir("pedido", {clave, num, ...datos}), new Promise((_, mal) => setTimeout(mal, 5000))]) || {}; } catch { r = {error: "red"}; }
+    if (r.error !== "repetido") return {num, error: r.error}; num = ""; }
+  return {num: String(Date.now()).slice(-5), error: "repetido"}; }
+// Confirma una sola vez y baja el stock. Si no alcanza, avisa y no toca nada, salvo que el dueño diga "igual".
+const confirmarPedido = async (num, igual = false) => { if (!PRUEBA) return await pedir("confirmar", {num, igual}); let r = {}; ponerLocal((s, p, o) => { const x = o.ped?.find(x => x.num === num); if (x?.estado !== "espera") return;
+  const faltan = x.lineas.filter(l => s[l.id] !== undefined && s[l.id] < l.q).map(l => ({...l, quedan: s[l.id]})); if (faltan.length && !igual) { r = {faltan}; return; }
+  x.baja = {}; for (const {id, q} of x.lineas) if (s[id] !== undefined) { const d = Math.min(s[id], q); s[id] -= d; x.baja[id] = d; }
+  x.estado = "pagado"; r = {ok: true}; }); return r; };
+const deshacerPago = async num => PRUEBA ? ponerLocal((s, p, o) => { const x = o.ped?.find(x => x.num === num); if (x?.estado !== "pagado") return;
+  for (const id in x.baja) if (s[id] !== undefined) s[id] = Math.min(999, s[id] + x.baja[id]); delete x.baja; x.estado = "espera"; }) : pedir("deshacer", {num});
+const descartarPedido = async num => PRUEBA ? ponerLocal((s, p, o) => { o.ped = (o.ped || []).filter(x => !(x.num === num && x.estado === "espera")); }) : pedir("descartar", {num});

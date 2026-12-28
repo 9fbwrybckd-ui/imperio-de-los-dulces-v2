@@ -245,6 +245,7 @@ dialog :focus-visible{outline-color:var(--rosa)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 @media(max-width:430px){#top img{width:88px}#redes summary,#carro{padding:0 12px}}
 @media(max-width:374px){#top img{width:72px}#redes{margin-right:6px}#redes summary,#carro{padding:0 9px;font-size:15px;gap:6px}#redes nav{right:-60px}}
+.qr #lk{margin-top:10px}[hidden]{display:none!important}
 data[data-pr]{white-space:nowrap}
 </style>
 </head>
@@ -347,7 +348,7 @@ data[data-pr]{white-space:nowrap}
     <dl>
       <div><dt>Envío a domicilio</dt><dd>Escribí tu dirección en el pedido y te confirmamos por WhatsApp si llegamos y cuánto cuesta.</dd></div>
       <div><dt>Recoger en el local</dt><dd>Zona Norte, 7º anillo entre Beni y Banzer.</dd></div>
-      <div><dt>Pago por QR</dt><dd>Pagás desde la app de tu banco, cuando te confirmamos el pedido por WhatsApp.</dd></div>
+      <div><dt>Pago por QR</dt><dd>Pagás cuando te confirmamos el pedido por WhatsApp.</dd></div>
       <div><dt>Tortas enteras</dt><dd>Poné la fecha y la hora en tu pedido y coordinamos por WhatsApp.</dd></div>
     </dl>
     <div class="mapa"><iframe title="Mapa: Imperio de los Dulces, 7º anillo y Av. Beni" loading="lazy" referrerpolicy="no-referrer" src="https://maps.google.com/maps?cid=6468530997386709401&amp;z=16&amp;hl=es&amp;output=embed"></iframe></div>
@@ -370,16 +371,17 @@ data[data-pr]{white-space:nowrap}
   <div class="total"><span>Total</span><span id="tot">Bs 0</span></div>
   <p class="envio">El total no incluye el envío. Te confirmamos el costo por WhatsApp.</p>
   <form id="f" novalidate>
-    <label for="n">Tu nombre</label><input id="n" required autocomplete="name" aria-describedby="n-e"><p class="error" id="n-e"></p>
+    <label for="n">Tu nombre</label><input id="n" maxlength="80" required autocomplete="name" aria-describedby="n-e"><p class="error" id="n-e"></p>
     <label for="e">¿Cómo lo recibís?</label>
     <select id="e"><option>Recojo en el local</option><option>Envío a domicilio</option></select>
-    <div id="dir" hidden><label for="d">Zona o dirección</label><input id="d" autocomplete="street-address" aria-describedby="d-e"><p class="error" id="d-e"></p></div>
+    <div id="dir" hidden><label for="d">Zona o dirección</label><input id="d" maxlength="200" autocomplete="street-address" aria-describedby="d-e"><p class="error" id="d-e"></p></div>
     <div class="dos"><div><label for="fe">Fecha</label><input id="fe" type="date" required aria-describedby="fe-e"><p class="error" id="fe-e"></p></div><div><label for="ho">Hora</label><input id="ho" type="time" min="10:00" max="23:30" aria-describedby="ho-e"><p class="error" id="ho-e"></p></div></div>
-    <label for="o" id="lo">Algo más (opcional)</label><textarea id="o" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
+    <label for="o" id="lo">Algo más (opcional)</label><textarea id="o" maxlength="500" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
     <div class="qr"><b>Pago por QR.</b> <span id="qr-t"></span>
-      <details id="qr-d" hidden><summary>Ver el QR</summary><img id="qr-i" alt="QR de cobro de Imperio de los Dulces"><a class="btn osc" id="qr-b" download="qr-imperio-de-los-dulces.png">Guardar el QR</a></details></div>
+      <details id="qr-d" hidden><summary>Ver el QR</summary><img id="qr-i" alt="QR de cobro de Imperio de los Dulces"><a class="btn osc" id="qr-b" download="qr-imperio-de-los-dulces.png">Guardar el QR</a></details><a class="btn osc" id="lk" target="_blank" rel="noopener noreferrer" hidden>Pagar con el link de Yolo</a></div>
+    <p class="error" id="f-e" role="alert"></p>
     <button class="enviar" type="submit">Enviar pedido por WhatsApp</button>
-    <p class="nota">Se abre WhatsApp con el pedido escrito. No se manda nada hasta que vos toques enviar.</p>
+    <p class="nota" id="nota"></p>
   </form>
 </dialog>
 
@@ -389,7 +391,7 @@ data[data-pr]{white-space:nowrap}
 document.documentElement.classList.add("js");
 const WA = "59179022255", TRIO = 70;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n, pr = p => `<data data-pr="${p.id}">${bs(p.p)}</data>`;
-const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "";
+const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "", link = "";
 const tope = k => stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
 try { const g = JSON.parse(localStorage.imperio || "{}");
   if (Date.now() - g.t < 864e5) for (const k in g.c) if (PROD(k) && Number.isInteger(g.c[k]) && g.c[k] > 0) cart[k] = Math.min(99, g.c[k]);
@@ -458,9 +460,10 @@ addEventListener("storage", e => { if (PRUEBA && e.key === "imperioPrueba") { le
 addEventListener("message", e => { if (e.origin === location.origin && e.data === "leer") leerBase(); }); // aviso del panel: hubo cambios
 leerBase(); setInterval(() => document.hidden || leerBase(), 60000); document.addEventListener("visibilitychange", () => document.hidden || leerBase());
 $("#carro").addEventListener("click", abreBase); $("#barra").addEventListener("click", abreBase);
-async function abreBase() { leerBase(); try { qr = await traerQR(); } catch { qr = ""; } pintarQR(); } // el QR nunca se guarda en el equipo: siempre el de la base
+async function abreBase() { leerBase(); [qr, link] = (await Promise.allSettled([traerQR(), traerLink()])).map(r => r.value || ""); pintarQR(); } // el QR nunca se guarda en el equipo: siempre el de la base
 function pintarQR() { const q = qr; $("#qr-d").hidden = !q; if (q) { $("#qr-i").src = q; $("#qr-b").href = q; } else { $("#qr-i").removeAttribute("src"); $("#qr-b").removeAttribute("href"); }
-  $("#qr-t").textContent = q ? "Esperá a que te confirmemos el pedido por WhatsApp y recién ahí pagá el total. Poné tu número de pedido en la referencia: sale en el mensaje de WhatsApp." : "Te lo mandamos por WhatsApp cuando confirmamos el pedido."; }
+  $("#lk").hidden = !link; if (link) $("#lk").href = link; else $("#lk").removeAttribute("href");
+  $("#qr-t").textContent = q || link ? "Esperá a que te confirmemos el pedido por WhatsApp y recién ahí pagá el total. Poné tu número de pedido en la referencia: sale en el mensaje de WhatsApp." : "Te mandamos el QR por WhatsApp cuando confirmamos el pedido."; }
 pintarQR();
 const redes = $("#redes"); // se cierra al tocar afuera, al elegir una red o con Escape
 document.addEventListener("click", e => { if (!e.target.closest("#redes summary")) redes.open = false; });
@@ -480,14 +483,24 @@ const REGLAS = {
 const revisar = id => { const c = $("#" + id), m = REGLAS[id](c.value); $("#" + id + "-e").textContent = m; c.setAttribute("aria-invalid", !!m); return !m; };
 for (const id in REGLAS) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
 $("#fe").addEventListener("change", () => $("#ho").value && revisar("ho")); // la hora depende del día elegido
-$("#f").onsubmit = e => { e.preventDefault(); const {lineas, total, n} = calcular(); if (!n) return;
+let enviado = {}, enviando = false;
+$("#f").onsubmit = async e => { e.preventDefault(); if (enviando || !calcular().n) return;
   const mal = Object.keys(REGLAS).filter(id => !revisar(id)); if (mal.length) return $("#" + mal[0]).focus();
-  const num = String(crypto.getRandomValues(new Uint32Array(1))[0] % 9000 + 1000); // para reconocer el pago; ponytail: puede repetirse, usar un contador cuando haya base de datos
-  const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "Pedido " + num, "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", "Total: " + bs(total), "Nombre: " + $("#n").value.trim(), "Entrega: " + $("#e").value, "Pago: QR (pongo " + num + " en la referencia)"];
+  const {lineas, total} = calcular();
+  const datos = {nombre: $("#n").value.trim(), entrega: $("#e").value, zona: $("#dir").hidden ? "" : $("#d").value.trim(), fecha: $("#fe").value, hora: $("#ho").value, nota: $("#o").value.trim(), total, lineas: Object.keys(cart).map(id => ({id, q: cart[id]}))};
+  const igual = JSON.stringify(datos); if (enviado.igual !== igual) enviado = {igual, clave: crypto.randomUUID()}; // si toca enviar dos veces, es el mismo pedido
+  const bot = $("#f .enviar"), dice = bot.textContent; enviando = bot.disabled = true; bot.textContent = "Anotando el pedido…"; $("#f-e").textContent = "";
+  try { const r = await crearPedido(enviado.clave, datos, enviado.num);
+    if (r.error === "precio") { await leerBase(); if (calcular().total !== total) { $("#f-e").textContent = `Cambió un precio mientras armabas tu pedido. Ahora el total es ${bs(calcular().total)}. Si estás de acuerdo, tocá enviar de nuevo.`; return; } }
+    enviado.num = r.num; // si no se pudo anotar, el pedido igual sale por WhatsApp
+  } finally { enviando = bot.disabled = false; bot.textContent = dice; }
+  const num = enviado.num;
+  const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "Pedido " + num, "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", "Total: " + bs(total), "Nombre: " + $("#n").value.trim(), "Entrega: " + $("#e").value, "Pago: por QR (pongo " + num + " en la referencia)"];
   if (!$("#dir").hidden) l.push("Zona: " + $("#d").value.trim());
   l.push("Fecha: " + $("#fe").value.split("-").reverse().join("/") + ($("#ho").value ? " a las " + $("#ho").value : ""));
   if ($("#o").value.trim()) l.push("Nota: " + $("#o").value.trim());
-  location.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")); };
+  const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")); if (top === window) location.href = url; else open(url, "_blank", "noopener"); }; // dentro del panel abre aparte
+$("#nota").textContent = PRUEBA ? "Se abre WhatsApp con el pedido escrito. No se manda nada hasta que vos toques enviar." : "Imperio recibe tu pedido en su panel y se abre WhatsApp con el mensaje escrito para que lo envíes.";
 pintar();
 
 setTimeout(() => $("h1").classList.add("ya"), 1500); // el título queda visible aunque el navegador pause la animación

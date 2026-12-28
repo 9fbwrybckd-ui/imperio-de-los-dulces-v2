@@ -43,3 +43,4 @@ const MENU = [
  {id:"e-que",cat:"ent",n:"Quesillo venezolano entero",d:"Molde de 18 cm, rinde 15 porciones",p:120}
 ];
 const PROD = id => MENU.find(p => p.id === id);
+globalThis.MENU = MENU; // el servidor usa esta misma lista para calcular los totales
