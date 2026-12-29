@@ -1,6 +1,7 @@
 // Menú de Imperio de los Dulces: catálogo de WhatsApp del 23/12/2026 y cambios que pidió el 29/12/2026.
 // Lo usan la página y el panel.
 const CATS = {cuch: "Cuchareables", vit: "Tortas por porción y postres", vaso: "Vasos y conos", brow: "Brownies", chup: "Chupchup gourmet", emp: "Empanadas fritas", ent: "Tortas enteras"};
+const TRIO = 80; // promo: 3 cuchareables por este precio. La usan la página y el servidor.
 const MENU = [
  {id:"c-choc",cat:"cuch",n:"Chocolate, Nido y brigadeiro",d:"Torta húmeda de chocolate con Nido cremoso y brigadeiro de chocolate",p:30,k:["#4a2216","#f8e6b4","#4a2216","#6d3622"]},
  {id:"c-bom",cat:"cuch",n:"Bombón de frutilla",d:"Brigadeiro de Nido y frutilla fresca, con brigadeiro arriba",p:30,k:["#f8e6b4","#e0314b","#f8e6b4","#6d3622"]},
@@ -10,6 +11,8 @@ const MENU = [
  {id:"c-pin",cat:"cuch",n:"Mousse de Nido con piña",d:"Torta blanca con piña caramelizada",p:30,k:["#fbefcf","#f3cf5b","#fbefcf","#f3cf5b"]},
  {id:"c-bri",cat:"cuch",n:"Brigadeiro",d:"Torta húmeda de chocolate con brigadeiro de chocolate y manjar",p:30,k:["#4a2216","#6d3622","#4a2216","#8a4a2f"]},
  {id:"c-nut",cat:"cuch",n:"Nutella cremoso",d:"Torta de chocolate con Nutella cremosa y brigadeiro de chocolate",p:30,k:["#3a1a10","#8a4a2f","#3a1a10","#fff"]},
+ {id:"c-duo",cat:"cuch",n:"Nido duplo con frutilla",p:30,k:["#fbefcf","#e0314b","#fbefcf","#e0314b"]},
+ {id:"c-bfr",cat:"cuch",n:"Brigadeiro con frutilla",p:30,k:["#4a2216","#e0314b","#6d3622","#e0314b"]},
  {id:"v-cap",cat:"cuch",n:"Capuchino con chocolate",d:"Mousse de capuchino con brigadeiro de chocolate",p:30,k:["#4a2216","#c9a27a","#4a2216","#ead6b8"]},
  {id:"fla",cat:"vit",n:"Flan felicidad",d:"Frutilla, brigadeiro de Nido, brigadeiro de chocolate y un flan entero arriba.",v:"flan",u:"el vaso",p:35,c:"g xl",tag:"Postre estrella"},
  {id:"que",cat:"vit",n:"Quesillo venezolano",d:"“El postre más polémico”: flan, pudim o quesillo.",v:"quesillo",u:"la porción",p:20},
@@ -46,4 +49,4 @@ const PROD = id => MENU.find(p => p.id === id);
 // Productos que la dueña agrega desde el panel. Sin < > ni comillas dobles: así el texto se puede poner en la página tal cual.
 const okNom = (t, a, b) => typeof t === "string" && t.trim().length >= a && t.length <= b && !/[<>"\u0000-\u001f]/.test(t);
 const okNuevo = x => !!x && /^x-[0-9a-f]{8}$/.test(x.id) && Object.hasOwn(CATS, x.cat) && okNom(x.n, 2, 60) && okNom(x.d, 0, 120) && Number.isInteger(x.p) && x.p > 0 && x.p < 10000;
-globalThis.okNuevo = okNuevo; globalThis.MENU = MENU; // el servidor usa esta misma lista para calcular los totales
+globalThis.okNuevo = okNuevo; globalThis.MENU = MENU; globalThis.TRIO = TRIO; // el servidor usa esta misma lista para calcular los totales

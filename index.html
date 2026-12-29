@@ -291,7 +291,7 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <div class="izq">
       <h2 class="rv">Armá tu trío de cuchareables</h2>
-      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, <data data-rango="cuch">Bs 30</data>.</p>
+      <p class="guia">Elegí tres sabores y pagás Bs 80. Sueltos, <data data-rango="cuch">Bs 30</data>.</p>
       <div class="vasos" id="vasos" aria-hidden="true"></div>
       <p class="estado" id="estado" aria-live="polite"></p>
     </div>
@@ -390,7 +390,7 @@ data[data-pr]{white-space:nowrap}
 <script src="base.js"></script>
 <script>
 document.documentElement.classList.add("js");
-const WA = "59179022255", TRIO = 70;
+const WA = "59179022255";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n, pr = p => `<data data-pr="${p.id}">${bs(p.p)}</data>`;
 let guardado = {}; const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "", link = "";
 const tope = k => PROD(k).fuera ? 0 : stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
