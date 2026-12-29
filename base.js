@@ -28,7 +28,7 @@ function ponerProductos(lista) { for (let i = MENU.length; i--;) if (MENU[i].id.
   for (const x of Array.isArray(lista) ? lista : []) { const p = PROD(x?.id); if (p) p.fuera = !!x.fuera;
     else if (okNuevo(x)) MENU.push({id: x.id, cat: x.cat, n: x.n, d: x.d, p: x.p, o: x.p, fuera: !!x.fuera, k: ["#6d3622", "#f8e6b4", "#b3155f", "#fbefcf"]}); } }
 const traerBase = async () => { const b = PRUEBA ? local() : await base(); ponerProductos(b.m); return {s: filtrar(b.s, okCant), p: filtrar(b.p, okPrecio)}; };
-const agregarProducto = async x => { if (PRUEBA) return ponerLocal((s, p, o) => { (o.m ??= []).push(x); }); await pedir("agregar", x); };
+const agregarProducto = async x => { if (PRUEBA) return ponerLocal((s, p, o) => { const i = (o.m ??= []).findIndex(y => y.id === x.id); if (i < 0) o.m.push(x); else o.m[i] = {...o.m[i], ...x}; }); await pedir("agregar", x); };
 const quitarProducto = async (id, fuera) => { if (PRUEBA) return ponerLocal((s, p, o) => { const x = (o.m ??= []).find(x => x.id === id); if (x) x.fuera = fuera; else o.m.push({id, fuera}); }); await pedir("quitar", {id, fuera}); };
 const traerQR = async () => { const q = (PRUEBA ? local() : await cobro()).qr || ""; return q.startsWith("data:image/png;base64,") ? q : ""; };
 // Link de cobro de Yolo Pago (opcional): solo https

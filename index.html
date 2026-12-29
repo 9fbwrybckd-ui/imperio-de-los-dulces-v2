@@ -411,7 +411,7 @@ $("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || 
 const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${pr(p)}</i></span>${hueco(p)}</div>`;
 // Lo que cambia cuando en el panel se agrega o se quita un producto. Los videos no se rehacen: solo se esconden.
 let dibujo = "";
-function dibujar() { const f = JSON.stringify(MENU.map(p => [p.id, p.fuera])); if (f === dibujo) return; dibujo = f;
+function dibujar() { const f = JSON.stringify(MENU.map(p => [p.id, p.fuera, p.cat, p.n, p.d])); if (f === dibujo) return; dibujo = f;
   const lista = (c, t, ps) => ps.length ? `<h4 id="l-${c.slice(0, 3)}">${t}</h4>${ps.map(fila).join("")}` : "";
   $("#listas").innerHTML = [["cuch", "vaso", "brow"], ["vit", "chup", "emp"]].map(g => `<div>${g.map(c => lista(c, CATS[c], de(c))).join("")}</div>`).join("");
   $("#otras").innerHTML = lista("ent", "Más tortas enteras", nuevos("ent"));
