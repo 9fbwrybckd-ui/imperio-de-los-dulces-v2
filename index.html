@@ -291,7 +291,7 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <div class="izq">
       <h2 class="rv">Armá tu trío de cuchareables</h2>
-      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, <data data-rango="cuch">de Bs 28 a Bs 30</data>.</p>
+      <p class="guia">Elegí tres sabores y pagás Bs 70. Sueltos, <data data-rango="cuch">Bs 30</data>.</p>
       <div class="vasos" id="vasos" aria-hidden="true"></div>
       <p class="estado" id="estado" aria-live="polite"></p>
     </div>
@@ -303,11 +303,11 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <h2 class="rv">La vitrina</h2>
     <p class="sub">Lo que más sale. Más abajo está el menú completo.</p>
-    <nav class="ircat" aria-label="Secciones del menú"><a href="#trio">Cuchareables</a><a href="#l-vas">Vasos</a><a href="#l-bro">Brownies</a><a href="#l-chu">Chupchup</a><a href="#l-emp">Empanadas</a><a href="#enteras">Tortas enteras</a></nav>
+    <nav class="ircat" aria-label="Secciones del menú"><a href="#l-cuc">Cuchareables</a><a href="#l-vit">Tortas por porción</a><a href="#l-vas">Vasos</a><a href="#l-bro">Brownies</a><a href="#l-chu">Chupchup</a><a href="#l-emp">Empanadas</a><a href="#enteras">Tortas enteras</a></nav>
     <div class="vitrina" id="vitrina"></div>
     <h3 class="todo" id="menu">Todo el menú</h3>
     <div class="listas" id="listas"></div>
-    <p class="aclara">Precios del catálogo de WhatsApp de Imperio, 23 de diciembre de 2026.</p>
+    <p class="aclara">Precios de Imperio de los Dulces al 29 de diciembre de 2026.</p>
   </div>
 </main>
 
@@ -316,6 +316,7 @@ data[data-pr]{white-space:nowrap}
     <h2 class="rv">Tortas enteras</h2>
     <p class="sub">Para cumpleaños y reuniones. Elegí la fecha al hacer el pedido y te confirmamos por WhatsApp.</p>
     <div class="grandes" id="grandes"></div>
+    <div id="otras"></div>
     <a class="btn linea-b" href="https://wa.me/59179022255?text=Hola%2C%20quiero%20consultar%20por%20la%20mesa%20de%20dulces" target="_blank" rel="noopener">Consultar por mesa de dulces</a>
   </div>
 </section>
@@ -391,25 +392,36 @@ data[data-pr]{white-space:nowrap}
 document.documentElement.classList.add("js");
 const WA = "59179022255", TRIO = 70;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n, pr = p => `<data data-pr="${p.id}">${bs(p.p)}</data>`;
-const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "", link = "";
-const tope = k => stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
+let guardado = {}; const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "", link = "";
+const tope = k => PROD(k).fuera ? 0 : stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
 try { const g = JSON.parse(localStorage.imperio || "{}");
-  if (Date.now() - g.t < 864e5) for (const k in g.c) if (PROD(k) && Number.isInteger(g.c[k]) && g.c[k] > 0) cart[k] = Math.min(99, g.c[k]);
+  if (Date.now() - g.t < 864e5) { guardado = g.c || {}; retomar(); }
 } catch {}
 
-const hueco = p => `<span data-slot="${p.id}"></span>`, de = c => MENU.filter(p => p.cat === c);
-$("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || ""}">
+// lo elegido antes; los productos agregados en el panel se conocen recién cuando contesta la base
+function retomar() { for (const k in guardado) if (PROD(k)) { if (Number.isInteger(guardado[k]) && guardado[k] > 0) cart[k] ??= Math.min(99, guardado[k]); delete guardado[k]; } }
+const hueco = p => `<span data-slot="${p.id}"></span>`, de = c => MENU.filter(p => p.cat === c && !p.fuera), nuevos = c => de(c).filter(p => p.id.startsWith("x-"));
+$("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || ""}" data-de="${p.id}">
   <video data-v="${p.v}" muted loop playsinline preload="none" poster="video/${p.v}.jpg" aria-hidden="true"></video>
   ${p.tag ? `<span class="estrella">${p.tag}</span>` : ""}
   <div class="p"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${pr(p)}<small>${p.u}</small></span>${hueco(p)}</div></div></article>`).join("")
-  + [["chupchup", "Chupchup gourmet", "Ocho sabores", "chup"], ["empanada", "Empanadas fritas", "Pizza, pollo o charque", "emp"]].map(([v, n, d, p]) => `<article class="pieza rv">
+  + [["chupchup", "Chupchup gourmet", "chup"], ["empanada", "Empanadas fritas", "emp"]].map(([v, n, p]) => `<article class="pieza rv" data-de="${p}">
   <video data-v="${v}" muted loop playsinline preload="none" poster="video/${v}.jpg" aria-hidden="true"></video>
-  <div class="p"><h3>${n}</h3><p>${d}</p><div class="pie"><span class="precio"><data data-desde="${p}"></data><small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
+  <div class="p"><h3>${n}</h3><p data-sabores="${p}"></p><div class="pie"><span class="precio"><data data-desde="${p}"></data><small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
 const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${pr(p)}</i></span>${hueco(p)}</div>`;
-$("#listas").innerHTML = [["vaso", "brow"], ["chup", "emp"]].map(g => `<div>${g.map(c => `<h4 id="l-${c.slice(0, 3)}">${CATS[c]}</h4>${de(c).map(fila).join("")}`).join("")}</div>`).join("");
-$("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${pr(p)}</small></span>${hueco(p)}</div>`).join("");
+// Lo que cambia cuando en el panel se agrega o se quita un producto. Los videos no se rehacen: solo se esconden.
+let dibujo = "";
+function dibujar() { const f = JSON.stringify(MENU.map(p => [p.id, p.fuera])); if (f === dibujo) return; dibujo = f;
+  const lista = (c, t, ps) => ps.length ? `<h4 id="l-${c.slice(0, 3)}">${t}</h4>${ps.map(fila).join("")}` : "";
+  $("#listas").innerHTML = [["cuch", "vaso", "brow"], ["vit", "chup", "emp"]].map(g => `<div>${g.map(c => lista(c, CATS[c], de(c))).join("")}</div>`).join("");
+  $("#otras").innerHTML = lista("ent", "Más tortas enteras", nuevos("ent"));
+  $("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${pr(p)}</small></span>${hueco(p)}</div>`).join("");
+  $$("[data-de]").forEach(e => { const k = e.dataset.de; e.hidden = CATS[k] ? !de(k).length : PROD(k).fuera; });
+  $$("[data-sabores]").forEach(e => { const n = de(e.dataset.sabores).length; e.textContent = n + (n === 1 ? " sabor" : " sabores"); });
+  $$(".grande").forEach(e => { e.hidden = ![...e.querySelectorAll(".op")].filter(o => !(o.hidden = PROD(o.dataset.op).fuera)).length; });
+  $$("#carta .ircat a").forEach(a => { const id = a.hash.slice(1); if (id.startsWith("l-")) a.hidden = !$("#" + id); }); }
 $("#grandes").innerHTML = [["Torta merengue", "fotos/torta-merengue.jpg", [["De frutilla", "e-mf"], ["De durazno", "e-md"]]], ["Pie de limón premium", "fotos/limon.jpg", [["Entero", "e-lim"]]], ["Quesillo venezolano", "fotos/quesillo.jpg", [["Entero", "e-que"]]]].map(([n, f, op], i) => { const p = PROD(op[0][1]);
-  return `<article class="grande rv${i ? "" : " entera-top"}"><img src="${f}" alt="${i ? n : "Torta merengue entera, cubierta de frutillas y salsa de chocolate"}" loading="lazy"><div><h3>${n}</h3><p>${p.d}</p><span class="val"><data data-desde="${op.map(o => o[1])}"></data></span>${op.map(([t, id]) => `<div class="op"><span>${t}${op[1] ? " " + pr(PROD(id)) : ""}</span>${hueco(PROD(id))}</div>`).join("")}</div></article>`; }).join("");
+  return `<article class="grande rv${i ? "" : " entera-top"}"><img src="${f}" alt="${i ? n : "Torta merengue entera, cubierta de frutillas y salsa de chocolate"}" loading="lazy"><div><h3>${n}</h3><p>${p.d}</p><span class="val"><data data-desde="${op.map(o => o[1])}"></data></span>${op.map(([t, id]) => `<div class="op" data-op="${id}"><span>${t}${op[1] ? " " + pr(PROD(id)) : ""}</span>${hueco(PROD(id))}</div>`).join("")}</div></article>`; }).join("");
 $("#vasos").innerHTML = [0,1,2].map(i => `<div class="vaso"><svg viewBox="0 0 100 126"><defs><clipPath id="k${i}"><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z"/></clipPath></defs><g clip-path="url(#k${i})"><rect x="0" y="94" width="100" height="32"/><rect x="0" y="68" width="100" height="27"/><rect x="0" y="42" width="100" height="27"/><rect x="0" y="18" width="100" height="25"/></g><path d="M10 8h80l-9 106q-1 8-9 8H28q-8 0-9-8z" fill="#ffffff1f" stroke="#fff" stroke-width="3"/><path d="M5 8h90" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg><span></span></div>`).join("");
 
 function calcular() {
@@ -429,7 +441,7 @@ function pintar() {
     const foco = e.contains(document.activeElement); e.dataset.q = q + "/" + t;
     e.innerHTML = !t ? `<span class="no">Sin stock</span>` : (q ? `<span class="cta"><button data-m="${k}" aria-label="Quitar ${n}">−</button><output>${q}</output><button data-p="${k}" ${q >= t ? "disabled" : ""} aria-label="Agregar otro ${n}">+</button></span>` : `<button class="add" data-p="${k}" aria-label="Agregar ${n}">Agregar</button>`) + (t <= 5 ? `<span class="quedan">${t === 1 ? "Queda 1" : "Quedan " + t}</span>` : "");
     if (foco) e.querySelector("button:not(:disabled)")?.focus({preventScroll: true}); });
-  $$('.paso-t [data-p="fla"]').forEach(b => { b.disabled = cant("fla") >= tope("fla"); b.textContent = tope("fla") ? "Agregar flan felicidad" : "Sin stock por hoy"; });
+  $$('.paso-t [data-p="fla"]').forEach(b => { b.hidden = PROD("fla").fuera; b.disabled = cant("fla") >= tope("fla"); b.textContent = tope("fla") ? "Agregar flan felicidad" : "Sin stock por hoy"; });
   if (enL) ($(enL.p ? `#lineas [data-p="${enL.p}"]:not(:disabled)` : `#lineas [data-m="${enL.m}"]`) || $("#x")).focus({preventScroll: true}); // la lista se rehace: el foco vuelve a su botón
   $("#lo").textContent = Object.keys(cart).some(k => /elección/.test(PROD(k).d)) ? "¿Qué topping querés en tus brownies?" : "Algo más (opcional)";
   // los vasos muestran el trío que se está armando
@@ -448,14 +460,13 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-p],[
   const k = b.dataset.p || b.dataset.m; cart[k] = Math.max(0, Math.min(tope(k), cant(k) + (b.dataset.p ? 1 : -1))); if (!cart[k]) delete cart[k]; try { localStorage.imperio = JSON.stringify({t: Date.now(), c: cart}); } catch {} pintar();
   if (b.dataset.p) { const c = $("#carro"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); } });
 // el stock se relee al entrar, al volver, al abrir el pedido y cada minuto; si la base no responde, la página sigue vendiendo y el dueño confirma por WhatsApp
-const ORIGINAL = Object.fromEntries(MENU.map(p => [p.id, p.p]));
-function ponerPrecios(nuevos) { MENU.forEach(p => p.p = nuevos[p.id] ?? ORIGINAL[p.id]);
-  const lim = x => { const v = (CATS[x] ? de(x) : x.split(",").map(PROD)).map(p => p.p); return [Math.min(...v), Math.max(...v)]; };
+function ponerPrecios(nuevos) { MENU.forEach(p => p.p = nuevos[p.id] ?? p.o);
+  const lim = x => { const v = (CATS[x] ? de(x) : x.split(",").map(PROD).filter(p => !p.fuera)).map(p => p.p); if (!v.length) return [0, 0]; return [Math.min(...v), Math.max(...v)]; };
   $$("[data-pr]").forEach(e => e.textContent = bs(PROD(e.dataset.pr).p));
   $$("[data-desde]").forEach(e => { const [a, b] = lim(e.dataset.desde); e.textContent = (a < b ? "Desde " : "") + bs(a); });
   $$("[data-rango]").forEach(e => { const [a, b] = lim(e.dataset.rango); e.textContent = a < b ? `de ${bs(a)} a ${bs(b)}` : bs(a); }); }
-ponerPrecios({});
-const leerBase = async () => { const [s, p] = await Promise.allSettled([traerStock(), traerPrecios()]); if (s.value) stock = s.value; if (p.value) ponerPrecios(p.value); pintar(); };
+dibujar(); ponerPrecios({});
+const leerBase = async () => { try { const b = await traerBase(); stock = b.s; dibujar(); ponerPrecios(b.p); retomar(); } catch {} pintar(); };
 addEventListener("storage", e => { if (PRUEBA && e.key === "imperioPrueba") { leerBase(); if (hoja.open) abreBase(); } });
 addEventListener("message", e => { if (e.origin === location.origin && e.data === "leer") leerBase(); }); // aviso del panel: hubo cambios
 leerBase(); setInterval(() => document.hidden || leerBase(), 60000); document.addEventListener("visibilitychange", () => document.hidden || leerBase());
@@ -491,7 +502,7 @@ $("#f").onsubmit = async e => { e.preventDefault(); if (enviando || !calcular().
   const igual = JSON.stringify(datos); if (enviado.igual !== igual) enviado = {igual, clave: crypto.randomUUID()}; // si toca enviar dos veces, es el mismo pedido
   const bot = $("#f .enviar"), dice = bot.textContent; enviando = bot.disabled = true; bot.textContent = "Anotando el pedido…"; $("#f-e").textContent = "";
   try { const r = await crearPedido(enviado.clave, datos, enviado.num);
-    if (r.error === "precio") { await leerBase(); if (calcular().total !== total) { $("#f-e").textContent = `Cambió un precio mientras armabas tu pedido. Ahora el total es ${bs(calcular().total)}. Si estás de acuerdo, tocá enviar de nuevo.`; return; } }
+    if (r.error === "precio") { await leerBase(); if (calcular().total !== total) { $("#f-e").textContent = calcular().n ? `Cambió la carta o un precio mientras armabas tu pedido. Ahora el total es ${bs(calcular().total)}. Miralo y, si estás de acuerdo, tocá enviar de nuevo.` : ""; return; } }
     enviado.num = r.num; // si no se pudo anotar, el pedido igual sale por WhatsApp
   } finally { enviando = bot.disabled = false; bot.textContent = dice; }
   const num = enviado.num;

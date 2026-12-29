@@ -32,6 +32,10 @@ aside{position:fixed;z-index:5;inset:0;background:#2a0d25;visibility:hidden;tran
 @media(max-width:359px){.n button{width:44px}.n input{width:62px}}
 @media(min-width:900px){header{margin-right:470px;padding-left:36px}header>*{margin-left:0}main{margin:0 470px 0 0;padding-left:36px;padding-right:36px}aside,.mira aside{visibility:visible;transform:none;transition:none;inset:0 0 0 auto;width:470px;display:grid;place-items:center}aside iframe{width:390px;height:min(820px,calc(100svh - 40px));border-radius:28px;outline:8px solid #4d2145}#ver{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.mas{width:100%;min-height:56px;border:0;border-radius:14px;background:#b3155f;color:#fff;margin-top:6px}
+#nf{background:#fbe3ea;border-radius:16px;padding:16px;margin-top:10px}#nf label{display:block;font-weight:800;margin-top:12px}#nf label:first-of-type{margin-top:0}#nf input,#nf select{width:100%;height:50px;margin-top:6px;padding:0 14px;border:2px solid #4d2145;border-radius:12px;background:#fff;color:inherit;font:600 17px Figtree,system-ui,sans-serif}#nf [aria-invalid=true]{border-color:#a3123f}
+.bt2{display:flex;gap:8px;margin-top:16px}.bt2 button,.fu button,.saca{min-height:50px;border-radius:12px;padding:0 18px;border:2px solid #2a0d25;background:none;font-size:16px}.bt2 .si{flex:1;background:#17693a;border-color:#17693a;color:#fff}
+.saca{margin-top:16px;border-color:#a3123f;color:#a3123f}.fu{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #2a0d2533}.fu span{flex:1;min-width:0;overflow-wrap:anywhere}.fu button{flex:none}.abre span{overflow-wrap:anywhere;min-width:0}
 #alta input{display:block;width:100%;box-sizing:border-box;margin:6px 0 10px}
 </style></head><body>
 <header><h1>Tu panel</h1><p id="res" role="status"></p><p id="pru" hidden>Muestra: lo que cambies se ve solo en este teléfono. En la página final lo ven todos y se entra con clave.</p></header>
@@ -41,30 +45,37 @@ aside{position:fixed;z-index:5;inset:0;background:#2a0d25;visibility:hidden;tran
 <div id="alta" hidden><label for="cd">Código de alta</label><input id="cd" autocomplete="off" aria-describedby="ct"><p id="ct">Es la primera vez: inventá un nombre de usuario (3 letras o más), elegí una clave de 10 letras o más y escribí el código que te pasaron. Se usa una sola vez.</p></div>
 <button>Entrar</button></form>
 <p id="av" role="status"></p>
-<div id="dentro" hidden><section id="peds"><h2>Pedidos</h2><div id="pl"></div></section><h2 id="inv">Inventario y precios</h2><div class="bus"><input id="b" type="search" placeholder="Buscar un postre" aria-label="Buscar un postre"></div><p id="nada" hidden>No hay ningún producto con ese nombre.</p><div id="l"></div>
+<div id="dentro" hidden><section id="peds"><h2>Pedidos</h2><div id="pl"></div></section><h2 id="inv">Inventario y precios</h2><button class="mas" id="nb" type="button" aria-expanded="false" aria-controls="nf">Agregar un producto</button>
+<form id="nf" novalidate hidden><label for="nn">Nombre</label><input id="nn" maxlength="60" autocomplete="off"><label for="nc">¿En qué sección va?</label><select id="nc"></select><label for="np">Precio en Bs</label><input id="np" inputmode="numeric" maxlength="4" autocomplete="off"><label for="nd">Descripción (opcional)</label><input id="nd" maxlength="120" autocomplete="off" placeholder="Qué lleva"><p class="er" id="ne" role="alert"></p><div class="bt2"><button class="si">Agregar</button><button type="button" id="nx">Cancelar</button></div></form><p id="nok" role="status"></p>
+<div class="bus"><input id="b" type="search" placeholder="Buscar un postre" aria-label="Buscar un postre"></div><p id="nada" hidden>No hay ningún producto con ese nombre.</p><div id="l"></div><section id="qs" hidden><h2>Quitados de la página</h2><p>Tus clientes no los ven.</p><div id="ql"></div></section>
 <section class="qr" hidden><h2>Cobrar con Yolo</h2><p>Subí el QR de cobro de tu app Yolo Pago, sin monto fijo. El cliente lo ve al hacer el pedido.</p>
 <img id="qi" alt="Tu QR de cobro actual" hidden><label><span id="qt">Subir mi QR</span><input type="file" id="qf" accept="image/*"></label><button id="qx" type="button" hidden>Quitar</button><p id="qe" role="status"></p><form id="lf" novalidate><label for="lk">Link de cobro de Yolo (opcional)</label><input id="lk" type="url" inputmode="url" autocomplete="off" maxlength="399" placeholder="https://" aria-describedby="le"><button>Guardar link</button><p id="le" role="status"></p></form></section>
-<button class="lin" id="todo" type="button">Volver todo como al principio</button><button class="lin" id="salir" type="button">Salir</button></div></main>
+<button class="lin" id="todo" type="button">Volver a los precios y cantidades del principio</button><button class="lin" id="salir" type="button">Salir</button></div></main>
 <aside id="vista" hidden aria-label="Así se ve tu página"><iframe id="fr" title="Tu página"></iframe></aside><button id="ver" aria-expanded="false" hidden>Ver cómo queda</button>
 <script src="menu.js"></script><script src="base.js"></script>
 <script>
 const $ = id => document.getElementById(id), l = $("l"); let s = {}, pre = {}, qr = "";
 const pasos = (t, c, n, max) => `<div class="n"><span>${t}</span><button data-c="${c}" data-d="-1" aria-label="${n}: uno menos">−</button><input inputmode="numeric" maxlength="${max}" data-c="${c}" aria-label="${n}"><button data-c="${c}" data-d="1" aria-label="${n}: uno más">+</button></div>`;
-l.innerHTML = Object.entries(CATS).map(([c, t]) => `<section><h2>${t}</h2>` + MENU.filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><div class="cab"><button class="abre" aria-expanded="false" aria-controls="d-${p.id}"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${p.n}<small></small></span></button><button class="sw" role="switch" aria-label="${p.n}"></button></div><div class="det" id="d-${p.id}" hidden>${pasos("Precio en Bs", "p", "Precio de " + p.n, 4)}${pasos("Cuántos quedan<small>Vacío: sin límite</small>", "s", "Cuántos quedan de " + p.n, 3)}<p class="er" role="alert"></p></div></div>`).join("") + "</section>").join("");
+const vivos = () => MENU.filter(p => !p.fuera); let dibujo = "";
+function dibujar() { const firma = JSON.stringify(MENU.map(p => [p.id, p.fuera])); if (firma === dibujo) return; dibujo = firma; const abiertos = [...l.querySelectorAll(".abre[aria-expanded=true]")].map(b => b.closest(".f").dataset.id);
+l.innerHTML = Object.entries(CATS).filter(([c]) => vivos().some(p => p.cat === c)).map(([c, t]) => `<section><h2>${t}</h2>` + vivos().filter(p => p.cat === c).map(p => `<div class="f" data-id="${p.id}"><div class="cab"><button class="abre" aria-expanded="false" aria-controls="d-${p.id}"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${p.n}<small></small></span></button><button class="sw" role="switch" aria-label="${p.n}"></button></div><div class="det" id="d-${p.id}" hidden>${pasos("Precio en Bs", "p", "Precio de " + p.n, 4)}${pasos("Cuántos quedan<small>Vacío: sin límite</small>", "s", "Cuántos quedan de " + p.n, 3)}<p class="er" role="alert"></p><button class="saca" type="button">Quitar de la página</button></div></div>`).join("") + "</section>").join("");
+abiertos.forEach(id => l.querySelector(`[data-id="${id}"] .abre`)?.click()); const q = MENU.filter(p => p.fuera); $("qs").hidden = !q.length;
+$("ql").innerHTML = q.map(p => `<div class="fu"><span><b>${p.n}</b><br>${CATS[p.cat]}</span><button type="button" data-id="${p.id}" aria-label="Volver a poner ${p.n}">Volver a poner</button></div>`).join(""); $("b").oninput?.(); }
 const precio = id => pre[id] ?? PROD(id).p;
 const ver = f => { const id = f.dataset.id, v = s[id], on = v !== 0, sw = f.querySelector(".sw");
   f.classList.toggle("no", !on); sw.setAttribute("aria-checked", on); sw.textContent = on ? "Hay" : "No hay";
   f.querySelector("small").textContent = `Bs ${precio(id)}, ${!on ? "sin stock" : v === undefined ? "sin límite" : v === 1 ? "queda 1" : "quedan " + v}`;
   const [ip, is] = f.querySelectorAll("input"); for (const [i, x] of [[ip, precio(id)], [is, v ?? ""]]) if (document.activeElement !== i && i.getAttribute("aria-invalid") !== "true") i.value = x;
-  const n = MENU.filter(p => s[p.id] === 0).length; $("res").textContent = n ? `${MENU.length - n} productos a la venta, ${n} sin stock.` : `Los ${MENU.length} productos están a la venta.`; };
-const todos = () => document.querySelectorAll(".f").forEach(ver);
+  resumen(); };
+const resumen = () => { const t = vivos().length, n = vivos().filter(p => s[p.id] === 0).length; $("res").textContent = n ? `${t - n} productos a la venta, ${n} sin stock.` : `Los ${t} productos están a la venta.`; };
+const todos = () => { dibujar(); document.querySelectorAll(".f").forEach(ver); };
 const avisar = () => $("fr").contentWindow?.postMessage("leer", location.origin);
 const verQR = () => { $("qi").hidden = $("qx").hidden = !qr; if (qr) $("qi").src = qr; else $("qi").removeAttribute("src"); $("qt").textContent = qr ? "Cambiar mi QR" : "Subir mi QR"; };
 const ancha = matchMedia("(min-width:900px)"), cargaVista = () => { if (!$("fr").src) $("fr").src = "index.html#carta"; };
 const pantalla = d => { $("entrar").hidden = d; $("dentro").hidden = $("vista").hidden = $("ver").hidden = !d; if (!d) $("res").textContent = ""; else if (ancha.matches) cargaVista(); };
 ancha.onchange = () => { if (ancha.matches && !$("dentro").hidden) cargaVista(); };
 const error = e => { if (!PRUEBA && !sesion) { pantalla(false); $("av").textContent = "Tu sesión venció. Entrá de nuevo."; } else $("av").textContent = PRUEBA ? "No se guardó. El teléfono no tiene lugar o está en modo privado." : "No se guardó. Revisá tu internet y probá otra vez."; };
-const leer = async () => { let t; [s, pre, t] = await Promise.all([traerStock(), traerPrecios(), traerPedidos()]); todos(); verPedidos(t); };
+const leer = async () => { const b = await traerBase(), t = await traerPedidos(); s = b.s; pre = b.p; todos(); verPedidos(t); };
 const lim = t => String(t ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), dia = f => String(f).split("-").reverse().join("/");
 const cosas = x => x.lineas.map(l => `${l.q} × ${PROD(l.id).n}`);
 const aviso = x => "https://wa.me/?text=" + encodeURIComponent(`¡Pago recibido, ${x.nombre}! Tu pedido ${x.num} está confirmado:\n${cosas(x).join("\n")}\nTotal pagado: Bs ${x.total}\n${x.entrega}: ${dia(x.fecha)}${x.hora ? " a las " + x.hora : ""}`);
@@ -106,12 +117,25 @@ function cambiar(f, c, v) { const id = f.dataset.id, i = f.querySelector(`input[
 l.onclick = e => { const b = e.target.closest("button"); if (!b) return; const f = b.closest(".f"), id = f.dataset.id;
   if (b.matches(".sw")) return cambiar(f, "s", s[id] === 0 ? undefined : 0);
   if (b.matches(".abre")) { const d = f.querySelector(".det"); d.hidden = !d.hidden; b.setAttribute("aria-expanded", !d.hidden); return; }
+  if (b.matches(".saca")) { if (confirm(`¿Quitar "${PROD(id).n}" de la página? Lo podés volver a poner cuando quieras.\n\nSi solo se acabó por hoy, mejor tocá el botón "Hay".`)) mover(id, true); return; }
   const d = +b.dataset.d; if (b.dataset.c === "p") return cambiar(f, "p", Math.max(1, Math.min(9999, precio(id) + d)));
   if (s[id] === undefined && d < 0) return; cambiar(f, "s", Math.max(0, Math.min(999, (s[id] ?? 0) + d))); };
 l.onchange = e => { const t = e.target.value.trim(), c = e.target.dataset.c; cambiar(e.target.closest(".f"), c, t === "" && c === "s" ? undefined : /^\d+$/.test(t) ? +t : NaN); }; // guarda al salir del casillero
+const mover = (id, fuera) => encolar(async () => { await quitarProducto(id, fuera); await leer(); $("nok").textContent = fuera ? `"${PROD(id).n}" ya no está en la página.` : `"${PROD(id).n}" volvió a la página.`; });
+$("ql").onclick = e => { const b = e.target.closest("button"); if (b) mover(b.dataset.id, false); };
+$("nc").innerHTML = Object.entries(CATS).map(([c, t]) => `<option value="${c}">${t}</option>`).join("");
+const abrirNuevo = si => { $("nf").hidden = !si; $("nb").setAttribute("aria-expanded", si); if (si) { $("nok").textContent = ""; $("nn").focus(); } else { $("nf").reset(); $("ne").textContent = ""; $("nf").querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); } };
+$("nb").onclick = () => abrirNuevo($("nf").hidden); $("nx").onclick = () => { abrirNuevo(false); $("nb").focus(); };
+let nuevo = {}; // el mismo producto conserva su número si hay que reintentar: no se duplica
+$("nf").onsubmit = async e => { e.preventDefault(); const n = $("nn").value.trim().replace(/\s+/g, " "), d = $("nd").value.trim(), t = $("np").value.trim(), p = /^\d+$/.test(t) ? +t : 0, cat = $("nc").value;
+  const mal = n.length < 2 ? ["nn", "Escribí el nombre."] : !okNom(n, 2, 60) ? ["nn", "El nombre no puede llevar comillas dobles ni los signos < >."] : vivos().some(x => x.cat === cat && llano(x.n) === llano(n)) ? ["nn", "Ya hay un producto con ese nombre en esa sección."] : !okPrecio(p) ? ["np", "Poné un precio entero, de 1 a 9999."] : !okNom(d, 0, 120) ? ["nd", "La descripción no puede llevar comillas dobles ni los signos < >."] : null;
+  for (const i of ["nn", "np", "nd"]) $(i).setAttribute("aria-invalid", mal?.[0] === i); $("ne").textContent = mal ? mal[1] : ""; if (mal) return $(mal[0]).focus();
+  const igual = JSON.stringify([n, d, p, cat]); if (nuevo.igual !== igual) nuevo = {igual, id: "x-" + [...crypto.getRandomValues(new Uint8Array(4))].map(b => b.toString(16).padStart(2, "0")).join("")};
+  const b = e.target.querySelector(".si"); b.disabled = true;
+  await encolar(async () => { await agregarProducto({id: nuevo.id, cat, n, d, p}); await leer(); nuevo = {}; abrirNuevo(false); $("nok").textContent = `Listo: "${n}" ya está en ${CATS[cat]}.`; $("nb").focus(); }); b.disabled = false; };
 const llano = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 $("b").oninput = () => { const q = llano($("b").value.trim()); let n = 0; l.querySelectorAll("section").forEach(x => { let k = 0; x.querySelectorAll(".f").forEach(f => { const si = llano(PROD(f.dataset.id).n + " " + x.firstChild.textContent).includes(q); f.hidden = !si; k += si; }); x.hidden = !k; n += k; }); $("nada").hidden = !!n; };
-$("todo").onclick = () => { if (confirm("¿Volver a los precios originales y poner todo a la venta?")) { s = {}; pre = {}; l.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); l.querySelectorAll(".er").forEach(x => x.textContent = ""); todos(); encolar(volverTodo); } };
+$("todo").onclick = () => { if (confirm("¿Volver a los precios originales y poner todo a la venta? Los productos que agregaste o quitaste quedan como están.")) { s = {}; pre = {}; l.querySelectorAll("[aria-invalid]").forEach(i => i.removeAttribute("aria-invalid")); l.querySelectorAll(".er").forEach(x => x.textContent = ""); todos(); encolar(volverTodo); } };
 $("ver").onclick = () => { cargaVista(); const m = document.body.classList.toggle("mira"); $("ver").textContent = m ? "Volver al panel" : "Ver cómo queda"; $("ver").setAttribute("aria-expanded", m); document.querySelector("main").inert = m; };
 // pedidos nuevos: se miran cada 30 segundos mientras el panel está a la vista
 if (!PRUEBA) setInterval(async () => { if (document.hidden || faltan || !sesion || $("dentro").hidden) return; try { const t = await traerPedidos(); if (!faltan) verPedidos(t); } catch {} }, 30000);

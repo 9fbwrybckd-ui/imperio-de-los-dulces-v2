@@ -21,8 +21,15 @@ const local = () => { try { return JSON.parse(localStorage.imperioPrueba || "nul
 const ponerLocal = cambio => { const o = local(); cambio(o.s ??= {}, o.p ??= {}, o); localStorage.imperioPrueba = JSON.stringify(o); };
 // Dos lecturas juntas salen en un solo pedido
 const juntar = ruta => { let p; return () => p ??= pedir(ruta).finally(() => p = null); }, base = juntar("base"), cobro = juntar("cobro");
-const traerStock = async () => filtrar(PRUEBA ? local().s : (await base()).s, okCant);
-const traerPrecios = async () => filtrar(PRUEBA ? local().p : (await base()).p, okPrecio);
+// Suma a MENU los productos agregados y marca los quitados ("fuera"). Los quitados siguen en la lista para poder leer pedidos viejos. "o" es el precio original.
+MENU.forEach(p => p.o = p.p);
+function ponerProductos(lista) { for (let i = MENU.length; i--;) if (MENU[i].id.startsWith("x-")) MENU.splice(i, 1);
+  MENU.forEach(p => p.fuera = false);
+  for (const x of Array.isArray(lista) ? lista : []) { const p = PROD(x?.id); if (p) p.fuera = !!x.fuera;
+    else if (okNuevo(x)) MENU.push({id: x.id, cat: x.cat, n: x.n, d: x.d, p: x.p, o: x.p, fuera: !!x.fuera, k: ["#6d3622", "#f8e6b4", "#b3155f", "#fbefcf"]}); } }
+const traerBase = async () => { const b = PRUEBA ? local() : await base(); ponerProductos(b.m); return {s: filtrar(b.s, okCant), p: filtrar(b.p, okPrecio)}; };
+const agregarProducto = async x => { if (PRUEBA) return ponerLocal((s, p, o) => { (o.m ??= []).push(x); }); await pedir("agregar", x); };
+const quitarProducto = async (id, fuera) => { if (PRUEBA) return ponerLocal((s, p, o) => { const x = (o.m ??= []).find(x => x.id === id); if (x) x.fuera = fuera; else o.m.push({id, fuera}); }); await pedir("quitar", {id, fuera}); };
 const traerQR = async () => { const q = (PRUEBA ? local() : await cobro()).qr || ""; return q.startsWith("data:image/png;base64,") ? q : ""; };
 // Link de cobro de Yolo Pago (opcional): solo https
 const okLink = t => { try { const u = new URL(t); return u.protocol === "https:" && u.hostname.includes(".") && !u.username && t.length < 400; } catch { return false; } };
@@ -36,6 +43,7 @@ const guardarCobro = async (campo, v) => { if (PRUEBA) return ponerLocal((s, p, 
 
 // Pedidos. En PRUEBA quedan en este navegador; si no, en la base, que calcula el total y descuenta ella misma.
 const traerPedidos = async () => { const t = PRUEBA ? local().ped : await pedir("pedidos");
+  if (Array.isArray(t) && t.some(x => x?.lineas?.some?.(l => !PROD(l.id)))) await traerBase(); // producto agregado desde otro teléfono
   return (Array.isArray(t) ? t : []).filter(x => x && Array.isArray(x.lineas) && x.lineas.every(l => PROD(l.id))); };
 // Anota el pedido y devuelve {num, error}. Con la misma clave no se duplica aunque se reintente.
 async function crearPedido(clave, datos, num) {

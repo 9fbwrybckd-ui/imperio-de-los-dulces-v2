@@ -1,15 +1,16 @@
-// Menú de Imperio de los Dulces, leído de su catálogo de WhatsApp el 23/12/2026.
+// Menú de Imperio de los Dulces: catálogo de WhatsApp del 23/12/2026 y cambios que pidió el 29/12/2026.
 // Lo usan la página y el panel.
 const CATS = {cuch: "Cuchareables", vit: "Tortas por porción y postres", vaso: "Vasos y conos", brow: "Brownies", chup: "Chupchup gourmet", emp: "Empanadas fritas", ent: "Tortas enteras"};
 const MENU = [
- {id:"c-choc",cat:"cuch",n:"Chocolate, Nido y brigadeiro",p:30,k:["#4a2216","#f8e6b4","#4a2216","#6d3622"]},
- {id:"c-bom",cat:"cuch",n:"Bombón de frutilla",p:28,k:["#f8e6b4","#e0314b","#f8e6b4","#6d3622"]},
- {id:"c-pave",cat:"cuch",n:"Pavé de Nido",p:30,k:["#e2b97a","#fbefcf","#e2b97a","#fff"]},
- {id:"c-mar",cat:"cuch",n:"Chocolate y maracuyá",p:30,k:["#4a2216","#f5c02e","#4a2216","#f5c02e"]},
- {id:"c-pre",cat:"cuch",n:"Prestigio",p:30,k:["#5a2c1c","#fff","#5a2c1c","#fff"]},
- {id:"c-pin",cat:"cuch",n:"Mousse de Nido con piña",p:30,k:["#fbefcf","#f3cf5b","#fbefcf","#f3cf5b"]},
- {id:"c-bri",cat:"cuch",n:"Brigadeiro",p:30,k:["#4a2216","#6d3622","#4a2216","#8a4a2f"]},
- {id:"c-nut",cat:"cuch",n:"Nutella cremoso",p:28,k:["#3a1a10","#8a4a2f","#3a1a10","#fff"]},
+ {id:"c-choc",cat:"cuch",n:"Chocolate, Nido y brigadeiro",d:"Torta húmeda de chocolate con Nido cremoso y brigadeiro de chocolate",p:30,k:["#4a2216","#f8e6b4","#4a2216","#6d3622"]},
+ {id:"c-bom",cat:"cuch",n:"Bombón de frutilla",d:"Brigadeiro de Nido y frutilla fresca, con brigadeiro arriba",p:30,k:["#f8e6b4","#e0314b","#f8e6b4","#6d3622"]},
+ {id:"c-pave",cat:"cuch",n:"Pavé de Nido",d:"Con galletas saladas",p:30,k:["#e2b97a","#fbefcf","#e2b97a","#fff"]},
+ {id:"c-mar",cat:"cuch",n:"Chocolate y maracuyá",d:"Mousse y jalea casera de maracuyá con torta de chocolate",p:30,k:["#4a2216","#f5c02e","#4a2216","#f5c02e"]},
+ {id:"c-pre",cat:"cuch",n:"Prestigio",d:"Torta de chocolate con brigadeiro de coco y de chocolate",p:30,k:["#5a2c1c","#fff","#5a2c1c","#fff"]},
+ {id:"c-pin",cat:"cuch",n:"Mousse de Nido con piña",d:"Torta blanca con piña caramelizada",p:30,k:["#fbefcf","#f3cf5b","#fbefcf","#f3cf5b"]},
+ {id:"c-bri",cat:"cuch",n:"Brigadeiro",d:"Torta húmeda de chocolate con brigadeiro de chocolate y manjar",p:30,k:["#4a2216","#6d3622","#4a2216","#8a4a2f"]},
+ {id:"c-nut",cat:"cuch",n:"Nutella cremoso",d:"Torta de chocolate con Nutella cremosa y brigadeiro de chocolate",p:30,k:["#3a1a10","#8a4a2f","#3a1a10","#fff"]},
+ {id:"v-cap",cat:"cuch",n:"Capuchino con chocolate",d:"Mousse de capuchino con brigadeiro de chocolate",p:30,k:["#4a2216","#c9a27a","#4a2216","#ead6b8"]},
  {id:"fla",cat:"vit",n:"Flan felicidad",d:"Frutilla, brigadeiro de Nido, brigadeiro de chocolate y un flan entero arriba.",v:"flan",u:"el vaso",p:35,c:"g xl",tag:"Postre estrella"},
  {id:"que",cat:"vit",n:"Quesillo venezolano",d:"“El postre más polémico”: flan, pudim o quesillo.",v:"quesillo",u:"la porción",p:20},
  {id:"nid",cat:"vit",n:"Brownie, Nido y Nutella",d:"Torta por porción.",v:"nido",u:"la porción",p:45},
@@ -21,7 +22,6 @@ const MENU = [
  {id:"v-mar",cat:"vaso",n:"Mousse de maracuyá con brownie",d:"Con brigadeiro de chocolate",p:45},
  {id:"v-esc",cat:"vaso",n:"Escondidinho de brownie",d:"Mini brownie, frutilla y brigadeiro de Nido y de chocolate",p:50},
  {id:"v-cono",cat:"vaso",n:"Cono brownie",d:"Relleno de brigadeiro de Nido con mini brownie",p:25},
- {id:"v-cap",cat:"vaso",n:"Capuchino con chocolate",d:"Mousse de capuchino con brigadeiro de chocolate",p:25},
  {id:"b-per",cat:"brow",n:"Brownie personal premium",d:"6 × 6 cm, con topping a elección",p:15},
  {id:"b-pack",cat:"brow",n:"Pack brownie",d:"Topping a elección",p:45},
  {id:"b-sup",cat:"brow",n:"Brownie supremo",d:"Dos discos de brownie",p:60},
@@ -43,4 +43,7 @@ const MENU = [
  {id:"e-que",cat:"ent",n:"Quesillo venezolano entero",d:"Molde de 18 cm, rinde 15 porciones",p:120}
 ];
 const PROD = id => MENU.find(p => p.id === id);
-globalThis.MENU = MENU; // el servidor usa esta misma lista para calcular los totales
+// Productos que la dueña agrega desde el panel. Sin < > ni comillas dobles: así el texto se puede poner en la página tal cual.
+const okNom = (t, a, b) => typeof t === "string" && t.trim().length >= a && t.length <= b && !/[<>"\u0000-\u001f]/.test(t);
+const okNuevo = x => !!x && /^x-[0-9a-f]{8}$/.test(x.id) && Object.hasOwn(CATS, x.cat) && okNom(x.n, 2, 60) && okNom(x.d, 0, 120) && Number.isInteger(x.p) && x.p > 0 && x.p < 10000;
+globalThis.okNuevo = okNuevo; globalThis.MENU = MENU; // el servidor usa esta misma lista para calcular los totales
