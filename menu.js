@@ -1,7 +1,7 @@
-// Menú de Imperio de los Dulces: catálogo de WhatsApp del 23/12/2026 y cambios que pidió el 29/12/2026.
+// Menú de Imperio de los Dulces: catálogo de WhatsApp del 23/12/2026 y cambios que pidió el 29 y el 30/12/2026.
 // Lo usan la página y el panel.
-const CATS = {cuch: "Cuchareables", vit: "Tortas por porción y postres", vaso: "Vasos y conos", brow: "Brownies", chup: "Chupchup gourmet", emp: "Empanadas fritas", ent: "Tortas enteras"};
-const TRIO = 80; // promo: 3 cuchareables por este precio. La usan la página y el servidor.
+const CATS = {cuch: "Cuchareables", vit: "Tortas por porción y postres", vaso: "Mousse de brownies", brow: "Brownies", chup: "Chupchup gourmet", emp: "Empanadas fritas", ent: "Tortas enteras"};
+const TRIO = 80; // promo: 3 cuchareables por este precio. Los que dicen solo:1 no entran (cuestan más de Bs 30). La usan la página y el servidor.
 const MENU = [
  {id:"c-choc",cat:"cuch",n:"Chocolate, Nido y brigadeiro",d:"Torta húmeda de chocolate con Nido cremoso y brigadeiro de chocolate",p:30,k:["#4a2216","#f8e6b4","#4a2216","#6d3622"]},
  {id:"c-bom",cat:"cuch",n:"Bombón de frutilla",d:"Brigadeiro de Nido y frutilla fresca, con brigadeiro arriba",p:30,k:["#f8e6b4","#e0314b","#f8e6b4","#6d3622"]},
@@ -13,8 +13,11 @@ const MENU = [
  {id:"c-nut",cat:"cuch",n:"Nutella cremoso",d:"Torta de chocolate con Nutella cremosa y brigadeiro de chocolate",p:30,k:["#3a1a10","#8a4a2f","#3a1a10","#fff"]},
  {id:"c-duo",cat:"cuch",n:"Nido duplo con frutilla",p:30,k:["#fbefcf","#e0314b","#fbefcf","#e0314b"]},
  {id:"c-bfr",cat:"cuch",n:"Brigadeiro con frutilla",p:30,k:["#4a2216","#e0314b","#6d3622","#e0314b"]},
- {id:"v-cap",cat:"cuch",n:"Capuchino con chocolate",d:"Mousse de capuchino con brigadeiro de chocolate",p:30,k:["#4a2216","#c9a27a","#4a2216","#ead6b8"]},
- {id:"fla",cat:"vit",n:"Flan felicidad",d:"Frutilla, brigadeiro de Nido, brigadeiro de chocolate y un flan entero arriba.",v:"flan",u:"el vaso",p:35,c:"g xl",tag:"Postre estrella"},
+ {id:"v-cap",cat:"cuch",n:"Moca y Brigadeiro",d:"Mousse de capuchino con brigadeiro de chocolate",p:30,k:["#4a2216","#c9a27a","#4a2216","#ead6b8"]},
+ {id:"c-coc",cat:"cuch",n:"Manjar de coco",d:"Torta blanca con relleno de brigadeiro de coco",p:30,k:["#fbefcf","#fff","#fbefcf","#fff"]},
+ {id:"c-cru",cat:"cuch",n:"Crunky de oblea",d:"Torta de chocolate con crunky de oblea y brigadeiro de chocolate",p:30,k:["#4a2216","#e2b97a","#4a2216","#6d3622"]},
+ {id:"c-zan",cat:"cuch",solo:1,n:"Torta de zanahoria",d:"Con almendras y canela",p:35,k:["#c9783a","#fff","#c9783a","#fff"]},
+ {id:"fla",cat:"cuch",solo:1,n:"Flan felicidad",d:"Frutilla, brigadeiro de Nido, brigadeiro de chocolate y un flan entero arriba.",v:"flan",u:"el vaso",p:35,c:"g xl",tag:"Postre estrella"},
  {id:"que",cat:"vit",n:"Quesillo venezolano",d:"“El postre más polémico”: flan, pudim o quesillo.",v:"quesillo",u:"la porción",p:20},
  {id:"nid",cat:"vit",n:"Brownie, Nido y Nutella",d:"Torta por porción.",v:"nido",u:"la porción",p:45},
  {id:"ore",cat:"vit",n:"Brownie Oreo gelada",d:"Brownie, mousse de brigadeiro de Nido con Oreo y ganache.",v:"oreo",u:"la porción",p:45},
@@ -24,7 +27,6 @@ const MENU = [
  {id:"v-brow",cat:"vaso",n:"Copo mousse brownie",d:"Brigadeiro de Nido y de chocolate, brownie y mousse de Nido",p:45},
  {id:"v-mar",cat:"vaso",n:"Mousse de maracuyá con brownie",d:"Con brigadeiro de chocolate",p:45},
  {id:"v-esc",cat:"vaso",n:"Escondidinho de brownie",d:"Mini brownie, frutilla y brigadeiro de Nido y de chocolate",p:50},
- {id:"v-cono",cat:"vaso",n:"Cono brownie",d:"Relleno de brigadeiro de Nido con mini brownie",p:25},
  {id:"b-per",cat:"brow",n:"Brownie personal premium",d:"6 × 6 cm, con topping a elección",p:15},
  {id:"b-pack",cat:"brow",n:"Pack brownie",d:"Topping a elección",p:45},
  {id:"b-sup",cat:"brow",n:"Brownie supremo",d:"Dos discos de brownie",p:60},

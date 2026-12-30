@@ -303,11 +303,11 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <h2 class="rv">La vitrina</h2>
     <p class="sub">Lo que más sale. Más abajo está el menú completo.</p>
-    <nav class="ircat" aria-label="Secciones del menú"><a href="#l-cuc">Cuchareables</a><a href="#l-vit">Tortas por porción</a><a href="#l-vas">Vasos</a><a href="#l-bro">Brownies</a><a href="#l-chu">Chupchup</a><a href="#l-emp">Empanadas</a><a href="#enteras">Tortas enteras</a></nav>
+    <nav class="ircat" aria-label="Secciones del menú"><a href="#l-cuc">Cuchareables</a><a href="#l-vit">Tortas por porción</a><a href="#l-vas">Mousse de brownies</a><a href="#l-bro">Brownies</a><a href="#l-chu">Chupchup</a><a href="#l-emp">Empanadas</a><a href="#enteras">Tortas enteras</a></nav>
     <div class="vitrina" id="vitrina"></div>
     <h3 class="todo" id="menu">Todo el menú</h3>
     <div class="listas" id="listas"></div>
-    <p class="aclara">Precios de Imperio de los Dulces al 29 de diciembre de 2026.</p>
+    <p class="aclara">Precios de Imperio de los Dulces al 30 de diciembre de 2026.</p>
   </div>
 </main>
 
@@ -393,7 +393,7 @@ document.documentElement.classList.add("js");
 const WA = "59179022255";
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], bs = n => "Bs " + n, pr = p => `<data data-pr="${p.id}">${bs(p.p)}</data>`;
 let guardado = {}; const cart = {}, cant = k => cart[k] || 0; let stock = {}, qr = "", link = "";
-const tope = k => PROD(k).fuera ? 0 : stock[k] ?? 99, esC = k => PROD(k).cat === "cuch";
+const tope = k => PROD(k).fuera ? 0 : stock[k] ?? 99, esC = k => PROD(k).cat === "cuch", enTrio = k => esC(k) && !PROD(k).solo;
 try { const g = JSON.parse(localStorage.imperio || "{}");
   if (Date.now() - g.t < 864e5) { guardado = g.c || {}; retomar(); }
 } catch {}
@@ -401,21 +401,22 @@ try { const g = JSON.parse(localStorage.imperio || "{}");
 // lo elegido antes; los productos agregados en el panel se conocen recién cuando contesta la base
 function retomar() { for (const k in guardado) if (PROD(k)) { if (Number.isInteger(guardado[k]) && guardado[k] > 0) cart[k] ??= Math.min(99, guardado[k]); delete guardado[k]; } }
 const hueco = p => `<span data-slot="${p.id}"></span>`, de = c => MENU.filter(p => p.cat === c && !p.fuera), nuevos = c => de(c).filter(p => p.id.startsWith("x-"));
-$("#vitrina").innerHTML = de("vit").map(p => `<article class="pieza rv ${p.c || ""}" data-de="${p.id}">
+$("#vitrina").innerHTML = MENU.filter(p => p.v && !p.fuera).map(p => `<article class="pieza rv ${p.c || ""}" data-de="${p.id}">
   <video data-v="${p.v}" muted loop playsinline preload="none" poster="video/${p.v}.jpg" aria-hidden="true"></video>
   ${p.tag ? `<span class="estrella">${p.tag}</span>` : ""}
   <div class="p"><h3>${p.n}</h3><p>${p.d}</p><div class="pie"><span class="precio">${pr(p)}<small>${p.u}</small></span>${hueco(p)}</div></div></article>`).join("")
   + [["chupchup", "Chupchup gourmet", "chup"], ["empanada", "Empanadas fritas", "emp"]].map(([v, n, p]) => `<article class="pieza rv" data-de="${p}">
   <video data-v="${v}" muted loop playsinline preload="none" poster="video/${v}.jpg" aria-hidden="true"></video>
   <div class="p"><h3>${n}</h3><p data-sabores="${p}"></p><div class="pie"><span class="precio"><data data-desde="${p}"></data><small>la unidad</small></span><a class="btn add" href="#l-${v.slice(0, 3)}">Elegir</a></div></div></article>`).join("");
-const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}<i>${pr(p)}</i></span>${hueco(p)}</div>`;
+const fila = p => `<div class="fila"><span><b>${p.n}</b>${p.d ? `<small>${p.d}</small>` : ""}${p.solo ? "<small>No entra en la promo de 3.</small>" : ""}<i>${pr(p)}</i></span>${hueco(p)}</div>`;
 // Lo que cambia cuando en el panel se agrega o se quita un producto. Los videos no se rehacen: solo se esconden.
 let dibujo = "";
 function dibujar() { const f = JSON.stringify(MENU.map(p => [p.id, p.fuera, p.cat, p.n, p.d])); if (f === dibujo) return; dibujo = f;
   const lista = (c, t, ps) => ps.length ? `<h4 id="l-${c.slice(0, 3)}">${t}</h4>${ps.map(fila).join("")}` : "";
   $("#listas").innerHTML = [["cuch", "vaso", "brow"], ["vit", "chup", "emp"]].map(g => `<div>${g.map(c => lista(c, CATS[c], de(c))).join("")}</div>`).join("");
   $("#otras").innerHTML = lista("ent", "Más tortas enteras", nuevos("ent"));
-  $("#sabores").innerHTML = de("cuch").map(p => `<div class="sabor"><span>${p.n}<small> ${pr(p)}</small></span>${hueco(p)}</div>`).join("");
+  const trio = de("cuch").filter(p => !p.solo); $("[data-rango]").dataset.rango = trio.map(p => p.id).join() || "cuch";
+  $("#sabores").innerHTML = trio.map(p => `<div class="sabor"><span>${p.n}<small> ${pr(p)}</small></span>${hueco(p)}</div>`).join("");
   $$("[data-de]").forEach(e => { const k = e.dataset.de; e.hidden = CATS[k] ? !de(k).length : PROD(k).fuera; });
   $$("[data-sabores]").forEach(e => { const n = de(e.dataset.sabores).length; e.textContent = n + (n === 1 ? " sabor" : " sabores"); });
   $$(".grande").forEach(e => { e.hidden = ![...e.querySelectorAll(".op")].filter(o => !(o.hidden = PROD(o.dataset.op).fuera)).length; });
@@ -427,7 +428,7 @@ $("#vasos").innerHTML = [0,1,2].map(i => `<div class="vaso"><svg viewBox="0 0 10
 function calcular() {
   const lineas = [], cu = []; let total = 0, n = 0;
   for (const k in cart) { const q = cart[k], p = PROD(k); n += q; total += q * p.p;
-    if (esC(k)) cu.push(...Array(q).fill(p.p));
+    if (enTrio(k)) cu.push(...Array(q).fill(p.p));
     const nom = (esC(k) ? "Cuchareable " : "") + p.n; lineas.push({k, nom, t: `${q} × ${nom}`, s: bs(p.p) + " cada uno", v: q * p.p}); }
   const nc = cu.length, packs = Math.floor(nc / 3), ahorro = cu.sort((a, b) => b - a).slice(0, packs * 3).reduce((a, b) => a + b, 0) - packs * TRIO;
   if (packs && ahorro > 0) { lineas.push({t: `Promo 3 por ${bs(TRIO)} × ${packs}`, s: "Descuento en cuchareables", v: -ahorro}); total -= ahorro; }
@@ -445,7 +446,7 @@ function pintar() {
   if (enL) ($(enL.p ? `#lineas [data-p="${enL.p}"]:not(:disabled)` : `#lineas [data-m="${enL.m}"]`) || $("#x")).focus({preventScroll: true}); // la lista se rehace: el foco vuelve a su botón
   $("#lo").textContent = Object.keys(cart).some(k => /elección/.test(PROD(k).d)) ? "¿Qué topping querés en tus brownies?" : "Algo más (opcional)";
   // los vasos muestran el trío que se está armando
-  const elegidos = Object.keys(cart).filter(esC).flatMap(k => Array(cart[k]).fill(PROD(k)));
+  const elegidos = Object.keys(cart).filter(enTrio).flatMap(k => Array(cart[k]).fill(PROD(k)));
   const trio = elegidos.slice(nc ? Math.floor((nc - 1) / 3) * 3 : 0);
   $$(".vaso").forEach((v, i) => { const s = trio[i]; v.classList.toggle("lleno", !!s); v.lastElementChild.textContent = s ? s.n : "";
     if (s) v.querySelectorAll("rect").forEach((r, j) => r.setAttribute("fill", s.k[j])); });
