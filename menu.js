@@ -51,4 +51,14 @@ const PROD = id => MENU.find(p => p.id === id);
 // Productos que la dueña agrega desde el panel. Sin < > ni comillas dobles: así el texto se puede poner en la página tal cual.
 const okNom = (t, a, b) => typeof t === "string" && t.trim().length >= a && t.length <= b && !/[<>"\u0000-\u001f]/.test(t);
 const okNuevo = x => !!x && /^x-[0-9a-f]{8}$/.test(x.id) && Object.hasOwn(CATS, x.cat) && okNom(x.n, 2, 60) && okNom(x.d, 0, 120) && Number.isInteger(x.p) && x.p > 0 && x.p < 10000;
+// Envío. tramos: [hasta cuántos km, Bs], de menor a mayor. Ej: [[3, 10], [6, 15]]. Vacío = la página muestra la distancia y el costo se confirma por WhatsApp.
+const ENVIO = {punto: [-17.7269658, -63.1597922], tramos: []}; // punto: el local en Google Maps
+// ponytail: línea recta × 1,3 para acercarse al camino por calles; si hace falta exacto, usar un servicio de rutas.
+const kmEnvio = ([a, b]) => { const r = Math.PI / 180, [c, d] = ENVIO.punto, h = Math.sin((a - c) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((b - d) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h)) * 13) / 10; };
+const okUbic = u => Array.isArray(u) && u.length === 2 && u.every((n, i) => Number.isFinite(n) && Math.abs(n - ENVIO.punto[i]) < .6);
+const bsEnvio = u => okUbic(u) ? ENVIO.tramos.find(([km]) => kmEnvio(u) <= km)?.[1] ?? null : null; // null = a confirmar
+const textoEnvio = u => (bsEnvio(u) === null ? "a confirmar" : "Bs " + bsEnvio(u)) + (okUbic(u) ? ` (unos ${String(kmEnvio(u)).replace(".", ",")} km)` : "");
+const mapaEnvio = u => "https://www.google.com/maps?q=" + u.map(n => n.toFixed(6)).join();
+const zonaEnvio = (zona, u) => `${zona}. Envío: ${textoEnvio(u)}${okUbic(u) ? ". Mapa: " + mapaEnvio(u) : ""}`; // lo que ve la dueña en el panel
+Object.assign(globalThis, {ENVIO, okUbic, bsEnvio, zonaEnvio});
 globalThis.okNuevo = okNuevo; globalThis.MENU = MENU; globalThis.TRIO = TRIO; // el servidor usa esta misma lista para calcular los totales

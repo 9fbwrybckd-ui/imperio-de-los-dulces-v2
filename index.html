@@ -207,7 +207,16 @@ dialog h2{font-size:34px;display:flex;justify-content:space-between;align-items:
 .ircat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}.ircat a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--noche);font-weight:800;text-decoration:none}.ircat a:hover{background:var(--oro)}
 .linea b{white-space:nowrap}.linea.menos{color:#a80f58}
 .total{display:flex;justify-content:space-between;font:400 30px var(--t);padding:14px 0 4px}
-.envio{font-size:15px;font-weight:600}
+.parte{display:flex;justify-content:space-between;gap:12px;font-weight:600;padding-top:8px}
+.como{border:0;padding:0;margin:18px 0 0;min-width:0}.como legend{font:400 24px var(--t);padding:0 0 10px}.modo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modo label{position:relative;margin:0;padding:16px 10px 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #4d214566;text-align:center;cursor:pointer;transition:transform .15s var(--sale)}.modo label:active{transform:scale(.97)}
+.modo label b,.modo label small{display:block}.modo label b{font-size:18px;line-height:1.15}.modo label small{font-size:14px;font-weight:600;margin-top:4px}
+.modo input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}.modo svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.modo label:has(:checked){background:var(--rosa);color:#fff;box-shadow:none}.modo label:has(:focus-visible){outline:3px solid var(--noche);outline-offset:3px}
+.donde{position:relative;height:250px;margin-top:8px;border-radius:16px;overflow:hidden;background:#e6dccb;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.donde:active{cursor:grabbing}
+.donde img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.donde>svg{position:absolute;left:50%;top:50%;width:44px;height:54px;margin:-52px 0 0 -22px;pointer-events:none;filter:drop-shadow(0 4px 4px #0006)}
+.donde button{position:absolute;right:10px;width:46px;height:46px;border-radius:12px;background:#fff;color:var(--noche);font-size:26px;line-height:1;box-shadow:0 2px 8px #0005}.donde a{position:absolute;left:0;bottom:0;padding:3px 8px;background:#fffd;font-size:12px;color:var(--noche)}
+.gps{width:100%;margin-top:10px}.cotiza{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--oro);font-weight:800}
 label{display:block;font-weight:800;font-size:15px;margin:14px 0 5px}
 input,select,textarea{width:100%;min-height:50px;padding:11px 13px;border:2px solid #4d214566;border-radius:12px;background:#fff;font-size:16px}
 dialog :focus-visible{outline-color:var(--rosa)}
@@ -347,8 +356,8 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <h2 class="rv">Para que te llegue</h2>
     <dl>
-      <div><dt>Envío a domicilio</dt><dd>Escribí tu dirección en el pedido y te confirmamos por WhatsApp si llegamos y cuánto cuesta.</dd></div>
-      <div><dt>Recoger en el local</dt><dd>Zona Norte, 7º anillo entre Beni y Banzer.</dd></div>
+      <div><dt>Envío a domicilio</dt><dd>Marcá tu ubicación en el pedido y cotizá el envío ahí mismo.</dd></div>
+      <div><dt>Recoger en el local</dt><dd>Elegí “Paso a recoger” en tu pedido. Zona Norte, 7º anillo entre Beni y Banzer.</dd></div>
       <div><dt>Pago por QR</dt><dd>Pagás cuando te confirmamos el pedido por WhatsApp.</dd></div>
       <div><dt>Tortas enteras</dt><dd>Poné la fecha y la hora en tu pedido y coordinamos por WhatsApp.</dd></div>
     </dl>
@@ -369,17 +378,24 @@ data[data-pr]{white-space:nowrap}
 <dialog id="hoja" aria-labelledby="th">
   <h2 id="th">Tu pedido <button class="cerrar" id="x" aria-label="Cerrar">×</button></h2>
   <div id="lineas"></div>
-  <div class="total"><span>Total</span><span id="tot">Bs 0</span></div>
-  <p class="envio">El total no incluye el envío. Te confirmamos el costo por WhatsApp.</p>
   <form id="f" novalidate>
+    <fieldset class="como" aria-describedby="e-e"><legend>¿Cómo recibís tu pedido?</legend>
+      <div class="modo"><label><input type="radio" name="e" value="Recojo en el local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/></svg><b>Paso a recoger</b><small>7º anillo, Beni y Banzer</small></label><label><input type="radio" name="e" value="Envío a domicilio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg><b>Quiero envío</b><small>Cotizalo acá mismo</small></label></div>
+      <p class="error" id="e-e" role="alert"></p>
+      <div id="dir" hidden>
+        <button type="button" class="btn osc gps" id="gps">Usar mi ubicación</button>
+        <label id="mt">O mové el mapa hasta tu puerta</label>
+        <div class="donde" id="mapa" tabindex="0" role="application" aria-labelledby="mt" aria-describedby="cot"><div></div><svg viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C10 36 4 28 4 20a18 18 0 0 1 36 0c0 8-6 16-18 32z" fill="#d41c75" stroke="#fff" stroke-width="3"/><circle cx="22" cy="20" r="6" fill="#fff"/></svg><button type="button" id="mas" style="top:10px" aria-label="Acercar el mapa">+</button><button type="button" id="men" style="top:64px" aria-label="Alejar el mapa">−</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+        <p class="cotiza" id="cot" role="status"></p><p class="error" id="ub-e"></p>
+        <label for="d">Dirección y referencia</label><input id="d" maxlength="200" autocomplete="street-address" placeholder="Calle, número, color del portón" aria-describedby="d-e"><p class="error" id="d-e"></p>
+      </div></fieldset>
     <label for="n">Tu nombre</label><input id="n" maxlength="80" required autocomplete="name" aria-describedby="n-e"><p class="error" id="n-e"></p>
-    <label for="e">¿Cómo lo recibís?</label>
-    <select id="e"><option>Recojo en el local</option><option>Envío a domicilio</option></select>
-    <div id="dir" hidden><label for="d">Zona o dirección</label><input id="d" maxlength="200" autocomplete="street-address" aria-describedby="d-e"><p class="error" id="d-e"></p></div>
     <div class="dos"><div><label for="fe">Fecha</label><input id="fe" type="date" required aria-describedby="fe-e"><p class="error" id="fe-e"></p></div><div><label for="ho">Hora</label><input id="ho" type="time" min="10:00" max="23:30" aria-describedby="ho-e"><p class="error" id="ho-e"></p></div></div>
     <label for="o" id="lo">Algo más (opcional)</label><textarea id="o" maxlength="500" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
     <div class="qr"><b>Pago por QR.</b> <span id="qr-t"></span>
       <details id="qr-d" hidden><summary>Ver el QR</summary><img id="qr-i" alt="QR de cobro de Imperio de los Dulces"><a class="btn osc" id="qr-b" download="qr-imperio-de-los-dulces.png">Guardar el QR</a></details><a class="btn osc" id="lk" target="_blank" rel="noopener noreferrer" hidden>Pagar con el link de Yolo</a></div>
+    <div id="partes" hidden><p class="parte"><span>Productos</span><span id="t-p"></span></p><p class="parte"><span>Envío</span><span id="t-e"></span></p></div>
+    <div class="total"><span>Total</span><span id="tot">Bs 0</span></div>
     <p class="error" id="f-e" role="alert"></p>
     <button class="enviar" type="submit">Enviar pedido por WhatsApp</button>
     <p class="nota" id="nota"></p>
@@ -434,6 +450,11 @@ function calcular() {
   if (packs && ahorro > 0) { lineas.push({t: `Promo 3 por ${bs(TRIO)} × ${packs}`, s: "Descuento en cuchareables", v: -ahorro}); total -= ahorro; }
   return {lineas, total, n, nc};
 }
+const ENV = "Envío a domicilio", entrega = () => $("[name=e]:checked")?.value || ""; let ubic = null;
+const costo = () => entrega() === ENV ? bsEnvio(ubic) ?? 0 : 0;
+function pintarEnvio() { const p = calcular().total, env = entrega() === ENV, sin = env && ubic && bsEnvio(ubic) === null, km = ubic && String(kmEnvio(ubic)).replace(".", ",");
+  $("#partes").hidden = !env; $("#t-p").textContent = bs(p); $("#t-e").textContent = ubic ? textoEnvio(ubic) : "Marcá tu ubicación"; $("#tot").textContent = bs(p + costo()) + (sin ? " + envío" : "");
+  $("#cot").textContent = !ubic ? "Marcá tu ubicación y mirá cuánto cuesta el envío." : !sin ? `Envío a unos ${km} km: ${bs(bsEnvio(ubic))}` : `Estás a unos ${km} km. ${ENVIO.tramos.length ? "Queda lejos: te" : "Te"} confirmamos el costo por WhatsApp.`; }
 function pintar() {
   for (const k in cart) { cart[k] = Math.min(cart[k], tope(k)); if (!cart[k]) delete cart[k]; }
   const {lineas, total, n, nc} = calcular(), act = document.activeElement, enL = $("#lineas").contains(act) && act.dataset;
@@ -454,7 +475,7 @@ function pintar() {
   $("#estado").textContent = !nc ? "Tocá un sabor para empezar." : f ? `Te ${f === 2 ? "falta 1" : "faltan 2"} para pagar ${bs(TRIO)} el trío.` : `¡Trío listo! ${bs(TRIO)} los tres.`;
   $("#nc").textContent = n; $("#barra").hidden = !n;
   $("#cant").textContent = n + (n === 1 ? " producto" : " productos"); $("#sub").textContent = "Ver pedido, " + bs(total);
-  $("#tot").textContent = bs(total);
+  pintarEnvio();
   $("#f").hidden = $(".total").hidden = !n; document.documentElement.style.scrollPaddingBottom = n ? "90px" : "";
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-p],[data-m]"); if (!b) return;
@@ -482,36 +503,58 @@ document.addEventListener("click", e => { if (!e.target.closest("#redes summary"
 document.addEventListener("keydown", e => { if (e.key === "Escape" && redes.open) { redes.open = false; redes.firstElementChild.focus(); } });
 const hoja = $("#hoja"); $("#carro").onclick = $("#barra").onclick = () => hoja.showModal();
 $("#x").onclick = () => hoja.close(); hoja.onclick = e => { if (e.target === hoja || e.target.closest("[data-cerrar]")) hoja.close(); };
-$("#e").onchange = () => { const env = $("#e").selectedIndex === 1; $("#dir").hidden = $(".envio").hidden = !env; $("#d").required = env; $("#d-e").textContent = ""; };
-$("#e").onchange(); // el navegador puede recordar la opción al volver
+// recoger o envío
+$(".como").onchange = e => { if (e.target.name !== "e") return; const env = entrega() === ENV; $("#dir").hidden = !env; $("#d").required = env; ["#e-e", "#d-e", "#ub-e"].forEach(i => $(i).textContent = ""); pintarEnvio(); if (env) mover(); };
+// mapa: el pin queda quieto en el centro y se mueve el fondo
+const mapa = $("#mapa"), T = 256; let zoom = 13, cen = [...ENVIO.punto];
+const aXY = ([a, b]) => { const n = T * 2 ** zoom, s = Math.sin(a * Math.PI / 180); return [(b + 180) / 360 * n, (.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * n]; };
+const aGeo = (x, y) => { const n = T * 2 ** zoom; return [Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) * 180 / Math.PI, x / n * 360 - 180]; };
+function mover() { const [x, y] = aXY(cen), w = mapa.clientWidth, h = mapa.clientHeight, l = x - w / 2, t = y - h / 2, caja = mapa.firstElementChild, van = new Set();
+  for (let i = Math.floor(l / T); i * T < l + w; i++) for (let j = Math.floor(t / T); j * T < t + h; j++) { const k = zoom + "/" + i + "/" + j; van.add(k);
+    let g = caja.querySelector(`[data-k="${k}"]`); if (!g) { g = new Image(); g.alt = ""; g.dataset.k = k; g.src = "https://tile.openstreetmap.org/" + k + ".png"; caja.append(g); } g.style.transform = `translate(${i * T - l}px,${j * T - t}px)`; }
+  [...caja.children].forEach(g => van.has(g.dataset.k) || g.remove()); }
+function marcar(u) { if (!okUbic(u)) return $("#ub-e").textContent = "Ese punto queda fuera de Santa Cruz. Mové el mapa hasta tu puerta."; cen = ubic = u; $("#ub-e").textContent = ""; mover(); pintarEnvio(); }
+const correr = (dx, dy) => { const [x, y] = aXY(cen); marcar(aGeo(x + dx, y + dy)); };
+let dedo; mapa.onpointerdown = e => { if (e.target.closest("button,a")) return; dedo = [e.clientX, e.clientY]; mapa.setPointerCapture(e.pointerId); };
+mapa.onpointermove = e => { if (!dedo) return; correr(dedo[0] - e.clientX, dedo[1] - e.clientY); dedo = [e.clientX, e.clientY]; };
+mapa.onpointerup = mapa.onpointercancel = () => dedo = null;
+mapa.onkeydown = e => { const p = {ArrowLeft: [-40, 0], ArrowRight: [40, 0], ArrowUp: [0, -40], ArrowDown: [0, 40]}[e.key]; if (p && e.target === mapa) { e.preventDefault(); correr(...p); } };
+const acercar = n => { zoom = Math.max(11, Math.min(18, zoom + n)); mover(); }; $("#mas").onclick = () => acercar(1); $("#men").onclick = () => acercar(-1); addEventListener("resize", () => $("#dir").hidden || mover());
+$("#gps").onclick = () => { const b = $("#gps"), fin = t => { b.disabled = false; b.textContent = "Usar mi ubicación"; if (t) $("#ub-e").textContent = t; }, no = () => fin("No pudimos leer tu ubicación. Mové el mapa hasta tu puerta.");
+  if (!navigator.geolocation) return no(); b.disabled = true; b.textContent = "Buscando tu ubicación…";
+  navigator.geolocation.getCurrentPosition(({coords: c}) => { fin(); zoom = 16; marcar([c.latitude, c.longitude]); }, no, {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000}); };
 const ahora = () => new Date().toLocaleString("sv", {timeZone: "America/La_Paz"}).split(" "); // [fecha, hora] de Santa Cruz
 $("#fe").min = ahora()[0];
 const REGLAS = {
+  e: () => entrega() ? "" : "Elegí si pasás a recoger o querés envío.",
+  ub: () => entrega() !== ENV || ubic ? "" : "Marcá dónde te lo llevamos: usá tu ubicación o mové el mapa.",
   n: v => v.trim() ? "" : "Escribí tu nombre.",
   d: v => $("#dir").hidden || v.trim() ? "" : "Escribí tu zona o dirección.",
   fe: v => !v ? "Elegí una fecha." : v < ahora()[0] ? "Elegí de hoy en adelante." : v === ahora()[0] && ahora()[1] >= "23:30" ? "Hoy ya cerramos. Elegí otro día." : "",
   ho: v => v && (v < "10:00" || v > "23:30") ? "Atendemos de 10:00 a 23:30." : v && $("#fe").value === ahora()[0] && v <= ahora()[1].slice(0, 5) ? "Esa hora ya pasó. Elegí otra." : ""
 };
-const revisar = id => { const c = $("#" + id), m = REGLAS[id](c.value); $("#" + id + "-e").textContent = m; c.setAttribute("aria-invalid", !!m); return !m; };
-for (const id in REGLAS) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
+const CAMPO = id => $({e: "[name=e]", ub: "#gps"}[id] || "#" + id);
+const revisar = id => { const c = CAMPO(id), m = REGLAS[id](c.value); $("#" + id + "-e").textContent = m; if (c.id === id) c.setAttribute("aria-invalid", !!m); return !m; };
+for (const id of ["n", "d", "fe", "ho"]) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
 $("#fe").addEventListener("change", () => $("#ho").value && revisar("ho")); // la hora depende del día elegido
 let enviado = {}, enviando = false;
 $("#f").onsubmit = async e => { e.preventDefault(); if (enviando || !calcular().n) return;
-  const mal = Object.keys(REGLAS).filter(id => !revisar(id)); if (mal.length) return $("#" + mal[0]).focus();
-  const {lineas, total} = calcular();
-  const datos = {nombre: $("#n").value.trim(), entrega: $("#e").value, zona: $("#dir").hidden ? "" : $("#d").value.trim(), fecha: $("#fe").value, hora: $("#ho").value, nota: $("#o").value.trim(), total, lineas: Object.keys(cart).map(id => ({id, q: cart[id]}))};
+  const mal = Object.keys(REGLAS).filter(id => !revisar(id)); if (mal.length) return CAMPO(mal[0]).focus();
+  const {lineas, total: prod} = calcular(), env = entrega() === ENV, total = prod + costo();
+  const datos = {nombre: $("#n").value.trim(), entrega: entrega(), zona: env ? $("#d").value.trim() : "", ubic: env ? ubic : null, fecha: $("#fe").value, hora: $("#ho").value, nota: $("#o").value.trim(), total, lineas: Object.keys(cart).map(id => ({id, q: cart[id]}))};
   const igual = JSON.stringify(datos); if (enviado.igual !== igual) enviado = {igual, clave: crypto.randomUUID()}; // si toca enviar dos veces, es el mismo pedido
   const bot = $("#f .enviar"), dice = bot.textContent; enviando = bot.disabled = true; bot.textContent = "Anotando el pedido…"; $("#f-e").textContent = "";
   try { const r = await crearPedido(enviado.clave, datos, enviado.num);
-    if (r.error === "precio") { await leerBase(); if (calcular().total !== total) { $("#f-e").textContent = calcular().n ? `Cambió la carta o un precio mientras armabas tu pedido. Ahora el total es ${bs(calcular().total)}. Miralo y, si estás de acuerdo, tocá enviar de nuevo.` : ""; return; } }
+    if (r.error === "precio") { await leerBase(); if (calcular().total !== prod) { $("#f-e").textContent = calcular().n ? `Cambió la carta o un precio mientras armabas tu pedido. Ahora el total es ${bs(calcular().total + costo())}. Miralo y, si estás de acuerdo, tocá enviar de nuevo.` : ""; return; } }
     enviado.num = r.num; // si no se pudo anotar, el pedido igual sale por WhatsApp
   } finally { enviando = bot.disabled = false; bot.textContent = dice; }
   const num = enviado.num;
-  const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "Pedido " + num, "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", "Total: " + bs(total), "Nombre: " + $("#n").value.trim(), "Entrega: " + $("#e").value, "Pago: por QR (pongo " + num + " en la referencia)"];
-  if (!$("#dir").hidden) l.push("Zona: " + $("#d").value.trim());
+  const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "Pedido " + num, env ? "*ENVÍO A DOMICILIO*" : "*PASO A RECOGER AL LOCAL*", "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", ...(env ? ["Productos: " + bs(prod), "Envío: " + textoEnvio(ubic)] : []), "Total: " + bs(total) + (env && bsEnvio(ubic) === null ? " + envío" : ""), "Nombre: " + $("#n").value.trim(), "Pago: por QR (pongo " + num + " en la referencia)"];
+  if (env) l.push("Dirección: " + $("#d").value.trim(), "Ubicación: " + mapaEnvio(ubic));
   l.push("Fecha: " + $("#fe").value.split("-").reverse().join("/") + ($("#ho").value ? " a las " + $("#ho").value : ""));
   if ($("#o").value.trim()) l.push("Nota: " + $("#o").value.trim());
   const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")); if (top === window) location.href = url; else open(url, "_blank", "noopener"); }; // dentro del panel abre aparte
+if (entrega()) $("[name=e]:checked").dispatchEvent(new Event("change", {bubbles: true})); // el navegador puede recordar la opción al volver
 $("#nota").textContent = PRUEBA ? "Se abre WhatsApp con el pedido escrito. No se manda nada hasta que vos toques enviar." : "Imperio recibe tu pedido en su panel y se abre WhatsApp con el mensaje escrito para que lo envíes.";
 pintar();
 

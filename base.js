@@ -48,7 +48,7 @@ const traerPedidos = async () => { const t = PRUEBA ? local().ped : await pedir(
 // Anota el pedido y devuelve {num, error}. Con la misma clave no se duplica aunque se reintente.
 async function crearPedido(clave, datos, num) {
   for (let i = 0; i < 5; i++) { num ||= String(crypto.getRandomValues(new Uint32Array(1))[0] % 90000 + 10000); let r = {ok: true};
-    if (PRUEBA) try { ponerLocal((s, p, o) => { o.ped ??= []; if (o.ped.some(x => x.clave === clave)) return; if (o.ped.some(x => x.num === num)) { r = {error: "repetido"}; return; } o.ped = [{...datos, clave, num, estado: "espera"}, ...o.ped].slice(0, 200); }); } catch { r = {error: "red"}; }
+    if (PRUEBA) try { ponerLocal((s, p, o) => { o.ped ??= []; if (o.ped.some(x => x.clave === clave)) return; if (o.ped.some(x => x.num === num)) { r = {error: "repetido"}; return; } o.ped = [{...datos, zona: datos.zona && zonaEnvio(datos.zona, datos.ubic), clave, num, estado: "espera"}, ...o.ped].slice(0, 200); }); } catch { r = {error: "red"}; }
     else try { r = await Promise.race([pedir("pedido", {clave, num, ...datos}), new Promise((_, mal) => setTimeout(mal, 5000))]) || {}; } catch { r = {error: "red"}; }
     if (r.error !== "repetido") return {num, error: r.error}; num = ""; }
   return {num: String(Date.now()).slice(-5), error: "repetido"}; }
