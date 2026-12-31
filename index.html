@@ -216,7 +216,18 @@ dialog h2{font-size:34px;display:flex;justify-content:space-between;align-items:
 .donde{position:relative;height:250px;margin-top:8px;border-radius:16px;overflow:hidden;background:#e6dccb;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.donde:active{cursor:grabbing}
 .donde img{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.donde>svg{position:absolute;left:50%;top:50%;width:44px;height:54px;margin:-52px 0 0 -22px;pointer-events:none;filter:drop-shadow(0 4px 4px #0006)}
 .donde button{position:absolute;right:10px;width:46px;height:46px;border-radius:12px;background:#fff;color:var(--noche);font-size:26px;line-height:1;box-shadow:0 2px 8px #0005}.donde a{position:absolute;left:0;bottom:0;padding:3px 8px;background:#fffd;font-size:12px;color:var(--noche)}
-.gps{width:100%;margin-top:10px}.cotiza{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--oro);font-weight:800}
+.gps{width:100%;margin-top:10px}
+.pedir{background:var(--rosa);color:#fff;padding:clamp(48px,8vw,96px) var(--m)}.pedir .caja{max-width:1240px;margin:auto}
+.pedir h2{margin-bottom:22px}.vias{display:grid;gap:12px}
+.vias button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;width:100%;min-height:92px;padding:16px 18px;border-radius:18px;background:var(--crema);color:var(--noche);text-align:left;transition:transform .15s var(--sale)}
+.vias button:active{transform:scale(.98)}.vias button:first-child{background:var(--oro)}
+.vias b,.vias small{display:block}.vias b{font:400 23px/1.1 var(--t)}.vias small{font-size:16px;font-weight:600;margin-top:4px}
+.vias svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.vias i{font:400 30px/1 var(--t)}
+@media(min-width:860px){.vias{grid-template-columns:repeat(3,1fr);gap:16px}.vias button{grid-template-columns:1fr;align-content:start;gap:14px;padding:26px 24px 28px}.vias svg{width:56px;height:56px}.vias b{font-size:30px}.vias i{display:none}}
+.buscar{display:grid;grid-template-columns:1fr auto;gap:8px}.buscar button{min-height:50px;padding:0 16px;border-radius:12px;background:var(--noche);color:var(--crema);font-weight:800}
+#hallados button{display:block;width:100%;min-height:48px;padding:10px 13px;margin-top:6px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2px #4d214566;text-align:left;font-size:15px;font-weight:600}
+.regalo{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:12px;cursor:pointer;font-size:17px}.regalo input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--rosa)}
+#lineas{margin-top:20px;border-top:1px solid #2a0d2526}.cotiza{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--oro);font-weight:800}
 label{display:block;font-weight:800;font-size:15px;margin:14px 0 5px}
 input,select,textarea{width:100%;min-height:50px;padding:11px 13px;border:2px solid #4d214566;border-radius:12px;background:#fff;font-size:16px}
 dialog :focus-visible{outline-color:var(--rosa)}
@@ -272,10 +283,21 @@ data[data-pr]{white-space:nowrap}
   <div class="txt">
     <h1><span><i>Lo mejor de</i></span><span><i>la repostería</i></span><span><i>brasilera</i></span></h1>
     <p>Hecha en casa, en Santa Cruz. Elegí tus postres acá y el pedido nos llega escrito por WhatsApp.</p>
-    <div class="ir"><a class="btn" href="#carta">Ver la carta</a><a class="btn linea-b" href="#trio">Armar un trío</a></div>
+    <div class="ir"><a class="btn" href="#pedir">Hacer mi pedido</a><a class="btn linea-b" href="#trio">Armar un trío</a></div>
     <nav class="atajos" aria-label="Redes, ubicación y PedidosYa"><a href="https://www.instagram.com/imperio_delosdulces/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@imperiodelosdulces" target="_blank" rel="noopener">TikTok</a><a href="https://www.google.com/maps?cid=6468530997386709401" target="_blank" rel="noopener">Cómo llegar</a><a href="https://www.pedidosya.com.bo/restaurantes/santa-cruz-de-la-sierra/imperio-de-los-dulces-3017925a-7729-4b69-8516-78e0bb4af227-menu" target="_blank" rel="noopener">PedidosYa</a></nav>
     <div class="abierto" id="abierto">Todos los días de 10:00 a 23:30</div>
     <button class="pausa" id="pausa" type="button">Pausar los videos</button>
+  </div>
+</section>
+
+<section class="pedir" id="pedir">
+  <div class="caja">
+    <h2>¿Para cuándo es tu antojo?</h2>
+    <div class="vias">
+      <button type="button" data-via="ya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM8.5 8V6.5a3.5 3.5 0 0 1 7 0V8M9 13c1.5 2 4.5 2 6 0"/></svg><span><b>Lo quiero ahora</b><small>Con envío o para recoger</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" data-via="dia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v15H4zM4 10.5h16M8 3v5M16 3v5M8 14.5h.01M12 14.5h.01M16 14.5h.01M8 17.5h.01M12 17.5h.01"/></svg><span><b>Lo quiero para otro día</b><small>Elegís la fecha y la hora</small></span><i aria-hidden="true">→</i></button>
+      <button type="button" data-via="regalo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 7 7 6 7 4.5S9.5 2 12 7c2.5-5 5-4 5-2.5S15 7 12 7"/></svg><span><b>Es para regalar</b><small>Con dedicatoria, a otra persona</small></span><i aria-hidden="true">→</i></button>
+    </div>
   </div>
 </section>
 
@@ -356,7 +378,7 @@ data[data-pr]{white-space:nowrap}
   <div class="caja">
     <h2 class="rv">Para que te llegue</h2>
     <dl>
-      <div><dt>Envío a domicilio</dt><dd>Marcá tu ubicación en el pedido y cotizá el envío ahí mismo.</dd></div>
+      <div><dt>Envío a domicilio</dt><dd>Marcá la ubicación en el pedido y cotizá el envío ahí mismo.</dd></div>
       <div><dt>Recoger en el local</dt><dd>Elegí “Paso a recoger” en tu pedido. Zona Norte, 7º anillo entre Beni y Banzer.</dd></div>
       <div><dt>Pago por QR</dt><dd>Pagás cuando te confirmamos el pedido por WhatsApp.</dd></div>
       <div><dt>Tortas enteras</dt><dd>Poné la fecha y la hora en tu pedido y coordinamos por WhatsApp.</dd></div>
@@ -377,21 +399,33 @@ data[data-pr]{white-space:nowrap}
 
 <dialog id="hoja" aria-labelledby="th">
   <h2 id="th">Tu pedido <button class="cerrar" id="x" aria-label="Cerrar">×</button></h2>
-  <div id="lineas"></div>
-  <form id="f" novalidate>
+  <div id="antes">
     <fieldset class="como" aria-describedby="e-e"><legend>¿Cómo recibís tu pedido?</legend>
       <div class="modo"><label><input type="radio" name="e" value="Recojo en el local"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0M10 20v-5h4v5"/></svg><b>Paso a recoger</b><small>7º anillo, Beni y Banzer</small></label><label><input type="radio" name="e" value="Envío a domicilio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4M18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/></svg><b>Quiero envío</b><small>Cotizalo acá mismo</small></label></div>
       <p class="error" id="e-e" role="alert"></p>
       <div id="dir" hidden>
         <button type="button" class="btn osc gps" id="gps">Usar mi ubicación</button>
-        <label id="mt">O mové el mapa hasta tu puerta</label>
+        <label for="bus" id="lb">O buscá la dirección</label><div class="buscar"><input id="bus" type="search" maxlength="400" autocomplete="off" enterkeyhint="search" placeholder="Calle, lugar o link de Google Maps" aria-describedby="ub-e"><button type="button" id="busca">Buscar</button></div><div id="hallados" role="status"></div>
+        <label id="mt">Y ajustá el mapa hasta la puerta</label>
         <div class="donde" id="mapa" tabindex="0" role="application" aria-labelledby="mt" aria-describedby="cot"><div></div><svg viewBox="0 0 44 54" aria-hidden="true"><path d="M22 52C10 36 4 28 4 20a18 18 0 0 1 36 0c0 8-6 16-18 32z" fill="#d41c75" stroke="#fff" stroke-width="3"/><circle cx="22" cy="20" r="6" fill="#fff"/></svg><button type="button" id="mas" style="top:10px" aria-label="Acercar el mapa">+</button><button type="button" id="men" style="top:64px" aria-label="Alejar el mapa">−</button><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
-        <p class="cotiza" id="cot" role="status"></p><p class="error" id="ub-e"></p>
+        <p class="error" id="ub-e" role="alert"></p><p class="cotiza" id="cot" role="status"></p>
         <label for="d">Dirección y referencia</label><input id="d" maxlength="200" autocomplete="street-address" placeholder="Calle, número, color del portón" aria-describedby="d-e"><p class="error" id="d-e"></p>
       </div></fieldset>
+    <fieldset class="como" id="cuando" aria-describedby="m-e"><legend>¿Para cuándo?</legend>
+      <div class="modo"><label><input type="radio" name="m" value="ya"><b>Ahora</b><small>Lo antes posible</small></label><label><input type="radio" name="m" value="dia"><b>Otro momento</b><small>Elegís día y hora</small></label></div>
+      <p class="error" id="m-e" role="alert"></p>
+      <div class="dos" id="dia" hidden><div><label for="fe">Fecha</label><input id="fe" type="date" required aria-describedby="fe-e"><p class="error" id="fe-e"></p></div><div><label for="ho">Hora</label><input id="ho" type="time" min="10:00" max="23:30" aria-describedby="ho-e"><p class="error" id="ho-e"></p></div></div>
+      <label class="regalo"><input type="checkbox" id="re">Es un regalo para otra persona</label>
+      <div id="para" hidden>
+        <label for="pa">¿Para quién es?</label><input id="pa" maxlength="80" autocomplete="off" aria-describedby="pa-e"><p class="error" id="pa-e"></p>
+        <label for="ce">Celular de quien lo recibe</label><input id="ce" type="tel" inputmode="tel" maxlength="20" autocomplete="off" aria-describedby="ce-e"><p class="error" id="ce-e"></p>
+        <label for="de">Dedicatoria (opcional)</label><input id="de" maxlength="150" autocomplete="off" placeholder="Ej: ¡Feliz cumple, Ana!">
+      </div></fieldset>
+  </div>
+  <div id="lineas"></div>
+  <form id="f" novalidate>
     <label for="n">Tu nombre</label><input id="n" maxlength="80" required autocomplete="name" aria-describedby="n-e"><p class="error" id="n-e"></p>
-    <div class="dos"><div><label for="fe">Fecha</label><input id="fe" type="date" required aria-describedby="fe-e"><p class="error" id="fe-e"></p></div><div><label for="ho">Hora</label><input id="ho" type="time" min="10:00" max="23:30" aria-describedby="ho-e"><p class="error" id="ho-e"></p></div></div>
-    <label for="o" id="lo">Algo más (opcional)</label><textarea id="o" maxlength="500" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
+    <label for="o" id="lo">Algo más (opcional)</label><textarea id="o" maxlength="190" rows="2" placeholder="Ej: es para un cumpleaños"></textarea>
     <div class="qr"><b>Pago por QR.</b> <span id="qr-t"></span>
       <details id="qr-d" hidden><summary>Ver el QR</summary><img id="qr-i" alt="QR de cobro de Imperio de los Dulces"><a class="btn osc" id="qr-b" download="qr-imperio-de-los-dulces.png">Guardar el QR</a></details><a class="btn osc" id="lk" target="_blank" rel="noopener noreferrer" hidden>Pagar con el link de Yolo</a></div>
     <div id="partes" hidden><p class="parte"><span>Productos</span><span id="t-p"></span></p><p class="parte"><span>Envío</span><span id="t-e"></span></p></div>
@@ -454,7 +488,7 @@ const ENV = "Envío a domicilio", entrega = () => $("[name=e]:checked")?.value |
 const costo = () => entrega() === ENV ? bsEnvio(ubic) ?? 0 : 0;
 function pintarEnvio() { const p = calcular().total, env = entrega() === ENV, sin = env && ubic && bsEnvio(ubic) === null, km = ubic && String(kmEnvio(ubic)).replace(".", ",");
   $("#partes").hidden = !env; $("#t-p").textContent = bs(p); $("#t-e").textContent = ubic ? textoEnvio(ubic) : "Marcá tu ubicación"; $("#tot").textContent = bs(p + costo()) + (sin ? " + envío" : "");
-  $("#cot").textContent = !ubic ? "Marcá tu ubicación y mirá cuánto cuesta el envío." : !sin ? `Envío a unos ${km} km: ${bs(bsEnvio(ubic))}` : `Estás a unos ${km} km. ${ENVIO.tramos.length ? "Queda lejos: te" : "Te"} confirmamos el costo por WhatsApp.`; }
+  $("#cot").textContent = !ubic ? "Marcá tu ubicación y mirá cuánto cuesta el envío." : !sin ? `Envío a unos ${km} km: ${bs(bsEnvio(ubic))}. Total con envío: ${bs(p + costo())}.` : `Estás a unos ${km} km. ${ENVIO.tramos.length ? "Queda lejos: te" : "Te"} confirmamos el costo por WhatsApp.`; }
 function pintar() {
   for (const k in cart) { cart[k] = Math.min(cart[k], tope(k)); if (!cart[k]) delete cart[k]; }
   const {lineas, total, n, nc} = calcular(), act = document.activeElement, enL = $("#lineas").contains(act) && act.dataset;
@@ -476,7 +510,7 @@ function pintar() {
   $("#nc").textContent = n; $("#barra").hidden = !n;
   $("#cant").textContent = n + (n === 1 ? " producto" : " productos"); $("#sub").textContent = "Ver pedido, " + bs(total);
   pintarEnvio();
-  $("#f").hidden = $(".total").hidden = !n; document.documentElement.style.scrollPaddingBottom = n ? "90px" : "";
+  $("#f").hidden = $("#antes").hidden = $(".total").hidden = !n; document.documentElement.style.scrollPaddingBottom = n ? "90px" : "";
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-p],[data-m]"); if (!b) return;
   const k = b.dataset.p || b.dataset.m; cart[k] = Math.max(0, Math.min(tope(k), cant(k) + (b.dataset.p ? 1 : -1))); if (!cart[k]) delete cart[k]; try { localStorage.imperio = JSON.stringify({t: Date.now(), c: cart}); } catch {} pintar();
@@ -523,25 +557,48 @@ const acercar = n => { zoom = Math.max(11, Math.min(18, zoom + n)); mover(); }; 
 $("#gps").onclick = () => { const b = $("#gps"), fin = t => { b.disabled = false; b.textContent = "Usar mi ubicación"; if (t) $("#ub-e").textContent = t; }, no = () => fin("No pudimos leer tu ubicación. Mové el mapa hasta tu puerta.");
   if (!navigator.geolocation) return no(); b.disabled = true; b.textContent = "Buscando tu ubicación…";
   navigator.geolocation.getCurrentPosition(({coords: c}) => { fin(); zoom = 16; marcar([c.latitude, c.longitude]); }, no, {enableHighAccuracy: true, timeout: 12000, maximumAge: 60000}); };
+// buscar la dirección: entiende un link de Google Maps con coordenadas; si no, busca en OpenStreetMap
+// ponytail: buscador gratis, sirve para pocos pedidos por minuto y solo al tocar Buscar; si queda corto, pasar a Google Places (pago).
+const enLink = v => { const m = v.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || v.match(/(?:@|[?&](?:q|query|ll|destination)=)(-?\d+\.\d+),\s*(-?\d+\.\d+)/) || v.match(/^\s*(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\s*$/); return m && [+m[1], +m[2]]; };
+async function buscar() { let v = $("#bus").value.trim(); if (!v) return $("#bus").focus(); const er = m => $("#ub-e").textContent = m, caja = $("#hallados"), b = $("#busca"), ir = u => { zoom = 16; marcar(u); };
+  er(""); caja.textContent = ""; try { v = decodeURIComponent(v); } catch {} const u = enLink(v); if (u) return ir(u);
+  if (/^https?:/i.test(v)) return er("Ese link no trae la ubicación. Escribí la calle o mové el mapa.");
+  if (b.disabled) return; b.disabled = true; b.textContent = "Buscando…";
+  try { const [a, o] = ENVIO.punto, r = await fetch("https://nominatim.openstreetmap.org/search?" + new URLSearchParams({format: "jsonv2", limit: 4, bounded: 1, viewbox: [o - .3, a + .3, o + .3, a - .3], "accept-language": "es", q: v}), {signal: AbortSignal.timeout(9000)}); if (!r.ok) throw 0;
+    const l = (await r.json()).map(x => ({u: [+x.lat, +x.lon], n: String(x.display_name).split(", ").slice(0, 3).join(", ")})).filter(x => okUbic(x.u));
+    if (!l.length) er("No encontramos esa dirección. Probá con la calle o un lugar cercano, o mové el mapa."); else if (l.length === 1) ir(l[0].u);
+    else for (const x of l) { const e = document.createElement("button"); e.type = "button"; e.textContent = x.n; e.onclick = () => { caja.textContent = ""; ir(x.u); mapa.focus(); }; caja.append(e); }
+  } catch { er("No pudimos buscar ahora. Mové el mapa hasta la puerta."); } finally { b.disabled = false; b.textContent = "Buscar"; } }
+$("#busca").onclick = buscar; $("#bus").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); buscar(); } };
+// para cuándo y para quién
+const ya = () => $("[name=m]:checked")?.value === "ya", regalo = () => $("#re").checked;
+function cuando() { $("#dia").hidden = $("[name=m]:checked")?.value !== "dia"; $("#para").hidden = !regalo(); $("#gps").hidden = regalo(); // en un regalo, la ubicación de quien pide no sirve
+  $("#lb").textContent = regalo() ? "¿Dónde lo entregamos?" : "O buscá la dirección"; ["m", "fe", "ho", "pa", "ce"].forEach(i => $("#" + i + "-e").textContent = ""); }
+$("#cuando").onchange = e => { if (e.target.name === "m" || e.target.id === "re") cuando(); };
+$$("[data-via]").forEach(b => b.onclick = () => { const v = b.dataset.via; if (v !== "regalo") $(`[name=m][value=${v}]`).checked = true; $("#re").checked = v === "regalo"; cuando(); $("#carta").scrollIntoView(); });
 const ahora = () => new Date().toLocaleString("sv", {timeZone: "America/La_Paz"}).split(" "); // [fecha, hora] de Santa Cruz
 $("#fe").min = ahora()[0];
 const REGLAS = {
   e: () => entrega() ? "" : "Elegí si pasás a recoger o querés envío.",
   ub: () => entrega() !== ENV || ubic ? "" : "Marcá dónde te lo llevamos: usá tu ubicación o mové el mapa.",
-  n: v => v.trim() ? "" : "Escribí tu nombre.",
-  d: v => $("#dir").hidden || v.trim() ? "" : "Escribí tu zona o dirección.",
-  fe: v => !v ? "Elegí una fecha." : v < ahora()[0] ? "Elegí de hoy en adelante." : v === ahora()[0] && ahora()[1] >= "23:30" ? "Hoy ya cerramos. Elegí otro día." : "",
-  ho: v => v && (v < "10:00" || v > "23:30") ? "Atendemos de 10:00 a 23:30." : v && $("#fe").value === ahora()[0] && v <= ahora()[1].slice(0, 5) ? "Esa hora ya pasó. Elegí otra." : ""
+  d: v => $("#dir").hidden || v.trim() ? "" : "Escribí la dirección o una referencia.",
+  m: () => !$("[name=m]:checked") ? "Elegí para cuándo lo querés." : !ya() ? "" : ahora()[1] < "10:00" ? "Abrimos a las 10:00. Elegí “Otro momento” y poné la hora." : ahora()[1] >= "23:30" ? "Hoy ya cerramos. Elegí “Otro momento” y poné el día." : "",
+  fe: v => $("#dia").hidden ? "" : !v ? "Elegí una fecha." : v < ahora()[0] ? "Elegí de hoy en adelante." : v === ahora()[0] && ahora()[1] >= "23:30" ? "Hoy ya cerramos. Elegí otro día." : "",
+  ho: v => $("#dia").hidden ? "" : v && (v < "10:00" || v > "23:30") ? "Atendemos de 10:00 a 23:30." : v && $("#fe").value === ahora()[0] && v <= ahora()[1].slice(0, 5) ? "Esa hora ya pasó. Elegí otra." : "",
+  pa: v => !regalo() || v.trim() ? "" : "Escribí para quién es.",
+  ce: v => !regalo() || v.replace(/\D/g, "").length >= 7 ? "" : "Escribí el celular de quien lo recibe.",
+  n: v => v.trim() ? "" : "Escribí tu nombre."
 };
-const CAMPO = id => $({e: "[name=e]", ub: "#gps"}[id] || "#" + id);
+const CAMPO = id => $({e: "[name=e]", m: "[name=m]", ub: "#bus"}[id] || "#" + id);
 const revisar = id => { const c = CAMPO(id), m = REGLAS[id](c.value); $("#" + id + "-e").textContent = m; if (c.id === id) c.setAttribute("aria-invalid", !!m); return !m; };
-for (const id of ["n", "d", "fe", "ho"]) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
+for (const id of ["n", "d", "fe", "ho", "pa", "ce"]) { $("#" + id).onblur = () => $("#" + id).value && revisar(id); $("#" + id).oninput = () => $("#" + id + "-e").textContent && revisar(id); }
 $("#fe").addEventListener("change", () => $("#ho").value && revisar("ho")); // la hora depende del día elegido
 let enviado = {}, enviando = false;
 $("#f").onsubmit = async e => { e.preventDefault(); if (enviando || !calcular().n) return;
   const mal = Object.keys(REGLAS).filter(id => !revisar(id)); if (mal.length) return CAMPO(mal[0]).focus();
-  const {lineas, total: prod} = calcular(), env = entrega() === ENV, total = prod + costo();
-  const datos = {nombre: $("#n").value.trim(), entrega: entrega(), zona: env ? $("#d").value.trim() : "", ubic: env ? ubic : null, fecha: $("#fe").value, hora: $("#ho").value, nota: $("#o").value.trim(), total, lineas: Object.keys(cart).map(id => ({id, q: cart[id]}))};
+  const {lineas, total: prod} = calcular(), env = entrega() === ENV, total = prod + costo(), hoy = ya(), fecha = hoy ? ahora()[0] : $("#fe").value, hora = hoy ? "" : $("#ho").value, val = id => $("#" + id).value.trim();
+  const extra = [hoy && "Lo antes posible", regalo() && `REGALO para ${val("pa")}, celular ${val("ce")}`, regalo() && val("de") && "Dedicatoria: " + val("de"), val("o")].filter(Boolean).join(". "); // la dueña lo ve como nota; entra en los 500 del servidor
+  const datos = {nombre: $("#n").value.trim(), entrega: entrega(), zona: env ? $("#d").value.trim() : "", ubic: env ? ubic : null, fecha, hora, nota: extra, total, lineas: Object.keys(cart).map(id => ({id, q: cart[id]}))};
   const igual = JSON.stringify(datos); if (enviado.igual !== igual) enviado = {igual, clave: crypto.randomUUID()}; // si toca enviar dos veces, es el mismo pedido
   const bot = $("#f .enviar"), dice = bot.textContent; enviando = bot.disabled = true; bot.textContent = "Anotando el pedido…"; $("#f-e").textContent = "";
   try { const r = await crearPedido(enviado.clave, datos, enviado.num);
@@ -551,10 +608,12 @@ $("#f").onsubmit = async e => { e.preventDefault(); if (enviando || !calcular().
   const num = enviado.num;
   const l = ["Hola Imperio de los Dulces, quiero hacer este pedido:", "Pedido " + num, env ? "*ENVÍO A DOMICILIO*" : "*PASO A RECOGER AL LOCAL*", "", ...lineas.map(x => `• ${x.t}: ${x.v < 0 ? "−" : ""}${bs(Math.abs(x.v))}`), "", ...(env ? ["Productos: " + bs(prod), "Envío: " + textoEnvio(ubic)] : []), "Total: " + bs(total) + (env && bsEnvio(ubic) === null ? " + envío" : ""), "Nombre: " + $("#n").value.trim(), "Pago: por QR (pongo " + num + " en la referencia)"];
   if (env) l.push("Dirección: " + $("#d").value.trim(), "Ubicación: " + mapaEnvio(ubic));
-  l.push("Fecha: " + $("#fe").value.split("-").reverse().join("/") + ($("#ho").value ? " a las " + $("#ho").value : ""));
+  l.push(hoy ? "Para: ahora, lo antes posible" : "Fecha: " + fecha.split("-").reverse().join("/") + (hora ? " a las " + hora : ""));
+  if (regalo()) { l.push("*ES UN REGALO* para " + val("pa"), "Celular de quien lo recibe: " + val("ce")); if (val("de")) l.push("Dedicatoria: " + val("de")); }
   if ($("#o").value.trim()) l.push("Nota: " + $("#o").value.trim());
   const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")); if (top === window) location.href = url; else open(url, "_blank", "noopener"); }; // dentro del panel abre aparte
 if (entrega()) $("[name=e]:checked").dispatchEvent(new Event("change", {bubbles: true})); // el navegador puede recordar la opción al volver
+cuando();
 $("#nota").textContent = PRUEBA ? "Se abre WhatsApp con el pedido escrito. No se manda nada hasta que vos toques enviar." : "Imperio recibe tu pedido en su panel y se abre WhatsApp con el mensaje escrito para que lo envíes.";
 pintar();
 
